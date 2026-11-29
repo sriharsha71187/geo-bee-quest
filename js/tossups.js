@@ -6759,5 +6759,100 @@ window.GEO_TOSSUPS = [
   "t": 2,
   "x": "In Mexico this river is called the Río Bravo. Its English name, Rio Grande, is Spanish for 'big river.'",
   "redset": ""
+ },
+ {
+  "id": "asia-mount-fuji",
+  "region": "asia",
+  "cat": "mountain",
+  "clues": [
+   "This volcano last erupted in 1707, dropping ash on the city then called Edo, which is now Tokyo.",
+   "Five lakes made by its old lava flows sit around its northern foot, and on clear days people in Tokyo can see its cone about 60 miles away.",
+   "For the point, name this snow-capped volcano, the highest mountain in Japan at 12,388 feet."
+  ],
+  "a": "Mount Fuji",
+  "alt": [
+   "Mount Fuji",
+   "Fuji",
+   "Mt Fuji",
+   "Mt. Fuji",
+   "Fujisan",
+   "Fujiyama"
+  ],
+  "prompt": [
+   "volcano"
+  ],
+  "t": 2,
+  "x": "In 2013 it joined the World Heritage list as a cultural site, because it has inspired Japanese art and poems for over a thousand years.",
+  "redset": ""
+ },
+ {
+  "id": "asia-caspian-sea",
+  "region": "asia",
+  "cat": "lake",
+  "clues": [
+   "Its surface lies about 90 feet below the level of the oceans, and the Volga River brings most of the water that flows into it.",
+   "Five countries touch its shores: Russia, Kazakhstan, Turkmenistan, Iran, and Azerbaijan, whose capital, Baku, sits on its western coast.",
+   "Sturgeon fish from these salty waters gave the world much of its caviar.",
+   "For the point, name this body of water, the largest lake on Earth even though its name calls it a sea."
+  ],
+  "a": "Caspian Sea",
+  "alt": [
+   "Caspian Sea",
+   "Caspian",
+   "the Caspian"
+  ],
+  "prompt": [
+   "sea",
+   "lake"
+  ],
+  "t": 3,
+  "x": "The Caspian is so big that it is larger than the country of Germany.",
+  "redset": ""
+ },
+ {
+  "id": "us-appalachian-mountains",
+  "region": "us",
+  "cat": "mountain",
+  "clues": [
+   "A famous hiking trail about 2,200 miles long follows this range all the way from Georgia to Maine.",
+   "Its Blue Ridge and Great Smoky ranges cross Virginia, North Carolina, and Tennessee, and the whole state of West Virginia lies inside it.",
+   "For the point, name this old, worn-down mountain range that runs along the eastern United States."
+  ],
+  "a": "Appalachian Mountains",
+  "alt": [
+   "Appalachian Mountains",
+   "Appalachians",
+   "the Appalachians",
+   "Appalachia",
+   "Appalachian"
+  ],
+  "prompt": [
+   "mountains"
+  ],
+  "t": 2,
+  "x": "These mountains are hundreds of millions of years old, far older than the Rockies, so wind and rain have rounded off their tops.",
+  "redset": ""
+ },
+ {
+  "id": "us-mount-rushmore",
+  "region": "us",
+  "cat": "landmark",
+  "clues": [
+   "Almost 400 workers spent 14 years, from 1927 to 1941, blasting and chiseling this giant sculpture, and not one of them died on the job.",
+   "Its sculptor, Gutzon Borglum, died months before it was done, so his son Lincoln finished the work in the Black Hills of South Dakota.",
+   "For the point, name this mountain carved with the faces of Washington, Jefferson, Theodore Roosevelt, and Abraham Lincoln."
+  ],
+  "a": "Mount Rushmore",
+  "alt": [
+   "Mount Rushmore",
+   "Rushmore",
+   "Mt Rushmore",
+   "Mt. Rushmore",
+   "Mount Rushmore National Memorial"
+  ],
+  "prompt": [],
+  "t": 2,
+  "x": "Each face is about 60 feet tall, as tall as a six-story building.",
+  "redset": ""
  }
 ];
