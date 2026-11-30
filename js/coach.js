@@ -12,10 +12,10 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-11-28",
+  updated: "2026-11-30",
   focusTopics: ["capitals", "worldphys", "worldmap", "landmarks", "uslandmarks"],
   tierFloor: { states: 4, usmap: 3 },
   tierCap: { capitals: 3, worldphys: 3, worldmap: 5, uslandmarks: 3, usphys: 3, regions: 3, relate: 3, explorers: 2 },
-  buzz: { targetTier: 2, regions: { us: 1.5, oceania: 1.4, asia: 1.5, europe: 1.3, canada: 1.3, world: 1.1, africa: 1.0, latam: 1.0 } },
-  note: "7 days to Dec 5. Nothing since 11/24 (4 days off), and the last full buzzer round was 11/22. Short daily sessions now beat one big one: 2 buzzer rounds a day, then 10 minutes of Review. New easy tossups on bee classics: Mount Fuji, Caspian Sea, Appalachians, Mount Rushmore.",
+  buzz: { targetTier: 2, regions: { us: 1.5, oceania: 1.5, asia: 1.3, europe: 1.5, canada: 1.3, world: 1.1, africa: 1.0, latam: 1.0 } },
+  note: "5 days to Dec 5 and nothing since 11/24 (6 days off). Please get him back on now: one full buzzer round plus 10 minutes of Review each day until the bee, no new material needed. Buzzer stays easy (tier 2) to rebuild speed. New tossups: Mediterranean Sea, Croatia, Vanuatu.",
 };

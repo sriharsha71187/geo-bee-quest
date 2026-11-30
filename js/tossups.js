@@ -6854,5 +6854,66 @@ window.GEO_TOSSUPS = [
   "t": 2,
   "x": "Each face is about 60 feet tall, as tall as a six-story building.",
   "redset": ""
+ },
+ {
+  "id": "europe-mediterranean-sea",
+  "region": "europe",
+  "cat": "water",
+  "clues": [
+   "Its name comes from old Latin words meaning in the middle of the land, because it is almost completely surrounded by land.",
+   "Sicily is its biggest island, and Sardinia, Crete and Cyprus sit in it too; the Suez Canal links it to the Red Sea.",
+   "For the point, name this big sea between southern Europe and northern Africa, which meets the Atlantic Ocean at the Strait of Gibraltar."
+  ],
+  "a": "Mediterranean Sea",
+  "alt": [
+   "Mediterranean Sea",
+   "Mediterranean",
+   "the Mediterranean"
+  ],
+  "prompt": [
+   "sea"
+  ],
+  "t": 2,
+  "x": "Ancient Romans liked this sea so much they called it Mare Nostrum, which means Our Sea.",
+  "redset": ""
+ },
+ {
+  "id": "europe-croatia",
+  "region": "europe",
+  "cat": "country",
+  "clues": [
+   "The necktie got its start with soldiers from this land, whose knotted scarves were copied in France in the 1600s and named cravats after them.",
+   "More than a thousand islands dot its long coast on the Adriatic Sea, and the old walled city of Dubrovnik sits near its southern tip.",
+   "For the point, name this boomerang-shaped country next to Slovenia whose capital is Zagreb."
+  ],
+  "a": "Croatia",
+  "alt": [
+   "Croatia",
+   "Republic of Croatia",
+   "Hrvatska"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Croatians celebrate Cravat Day every October 18 to remember that the necktie came from them.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-vanuatu",
+  "region": "oceania",
+  "cat": "country",
+  "clues": [
+   "Until 1980 it was called the New Hebrides, and Britain and France ruled it together, so it had two of everything, even two police forces.",
+   "Near its capital you can snorkel to an underwater post office, and on Tanna island you can peek into the glowing crater of Mount Yasur volcano.",
+   "For the point, name this Y-shaped chain of about 80 islands in the South Pacific whose capital is Port Vila."
+  ],
+  "a": "Vanuatu",
+  "alt": [
+   "Vanuatu",
+   "Republic of Vanuatu"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The land divers of Pentecost Island gave people the idea for bungee jumping.",
+  "redset": ""
  }
 ];
