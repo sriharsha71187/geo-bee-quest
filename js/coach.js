@@ -16,6 +16,6 @@ window.GBQ_COACH = {
   focusTopics: ["capitals", "worldphys", "worldmap", "landmarks", "uslandmarks"],
   tierFloor: { states: 4, usmap: 3 },
   tierCap: { capitals: 3, worldphys: 3, worldmap: 5, uslandmarks: 3, usphys: 3, regions: 3, relate: 3, explorers: 2 },
-  buzz: { targetTier: 2, regions: { us: 1.5, oceania: 1.5, asia: 1.3, europe: 1.5, canada: 1.3, world: 1.1, africa: 1.0, latam: 1.0 } },
-  note: "5 days to Dec 5 and nothing since 11/24 (6 days off). Please get him back on now: one full buzzer round plus 10 minutes of Review each day until the bee, no new material needed. Buzzer stays easy (tier 2) to rebuild speed. New tossups: Mediterranean Sea, Croatia, Vanuatu.",
+  buzz: { targetTier: 3, regions: { us: 1.2, oceania: 1.6, asia: 1.3, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.3, latam: 1.2 } },
+  note: "Great comeback on 11/30: 116 answers at 94%, and both buzzer rounds reached 5. Buzzer moves up to tier 3 (bee level) for the last 5 days. Keep one buzzer round plus one final-round practice a day. New tossups: Jordan, Lesotho, Suriname.",
 };

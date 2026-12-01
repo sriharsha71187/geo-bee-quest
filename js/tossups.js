@@ -6915,5 +6915,64 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "The land divers of Pentecost Island gave people the idea for bungee jumping.",
   "redset": ""
+ },
+ {
+  "id": "asia-jordan",
+  "region": "asia",
+  "cat": "country",
+  "clues": [
+   "A red-sand desert valley here called Wadi Rum looks so much like another planet that filmmakers used it to stand in for Mars.",
+   "Its one short stretch of coast is on the Gulf of Aqaba, and along its western edge lies the very salty Dead Sea, where people float.",
+   "For the point, name this kingdom with the ancient rose-red rock city of Petra, whose capital is Amman."
+  ],
+  "a": "Jordan",
+  "alt": [
+   "Jordan",
+   "Kingdom of Jordan",
+   "Hashemite Kingdom of Jordan"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Petra's buildings were carved straight into the cliffs more than 2,000 years ago.",
+  "redset": ""
+ },
+ {
+  "id": "africa-lesotho",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "Even the lowest spot in this country is about 1,400 meters above sea level, the highest 'lowest point' of any country on Earth.",
+   "A cone-shaped straw hat called a mokorotlo, shaped like a mountain peak, appears on its blue, white, and green flag.",
+   "For the point, name this mountain kingdom, nicknamed the Kingdom in the Sky, that is completely surrounded by South Africa."
+  ],
+  "a": "Lesotho",
+  "alt": [
+   "Lesotho",
+   "Kingdom of Lesotho"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Only three countries are completely surrounded by one other country: Lesotho, plus Vatican City and San Marino inside Italy.",
+  "redset": ""
+ },
+ {
+  "id": "latam-suriname",
+  "region": "latam",
+  "cat": "country",
+  "clues": [
+   "In 1667 the English handed this land to the Dutch, and in return the Dutch let the English keep New Amsterdam, which became New York City.",
+   "Most of this country is covered by thick rainforest, and because it was once a Dutch colony, its official language is Dutch.",
+   "For the point, name this smallest country in South America, between Guyana and French Guiana, whose capital is Paramaribo."
+  ],
+  "a": "Suriname",
+  "alt": [
+   "Suriname",
+   "Surinam",
+   "Republic of Suriname"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "You could say the Dutch swapped New York for this rainforest land!",
+  "redset": ""
  }
 ];
