@@ -12,10 +12,10 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-11-30",
+  updated: "2026-12-01",
   focusTopics: ["capitals", "worldphys", "worldmap", "landmarks", "uslandmarks"],
   tierFloor: { states: 4, usmap: 3 },
   tierCap: { capitals: 3, worldphys: 3, worldmap: 5, uslandmarks: 3, usphys: 3, regions: 3, relate: 3, explorers: 2 },
-  buzz: { targetTier: 3, regions: { us: 1.2, oceania: 1.6, asia: 1.3, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.3, latam: 1.2 } },
-  note: "Great comeback on 11/30: 116 answers at 94%, and both buzzer rounds reached 5. Buzzer moves up to tier 3 (bee level) for the last 5 days. Keep one buzzer round plus one final-round practice a day. New tossups: Jordan, Lesotho, Suriname.",
+  buzz: { targetTier: 3, regions: { us: 1.2, oceania: 1.6, asia: 1.3, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.3 } },
+  note: "4 days to the bee. No new practice since 11/30, so the tier-3 buzzer hasn't been tried yet. One buzzer round plus one final round each day; skip new material. New tossups: Panama, Bulgaria, Sierra Leone, Guinea.",
 };

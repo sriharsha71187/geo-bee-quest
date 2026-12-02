@@ -6974,5 +6974,82 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "You could say the Dutch swapped New York for this rainforest land!",
   "redset": ""
+ },
+ {
+  "id": "latam-panama",
+  "region": "latam",
+  "cat": "country",
+  "clues": [
+   "Famous woven straw hats carry this country's name, even though they are really made in Ecuador and were only shipped through here.",
+   "The long Pan-American Highway has just one break, a roadless jungle called the Darien Gap, on this country's border with Colombia.",
+   "For the point, name this S-shaped country joining Central and South America, whose famous canal lets ships cross between the Atlantic and Pacific."
+  ],
+  "a": "Panama",
+  "alt": [
+   "Panama",
+   "Republic of Panama"
+  ],
+  "prompt": [],
+  "t": 2,
+  "x": "The United States ran the canal for many years and handed it over to this country on the last day of 1999.",
+  "redset": ""
+ },
+ {
+  "id": "europe-bulgaria",
+  "region": "europe",
+  "cat": "country",
+  "clues": [
+   "The tiny helpful germ that turns milk into yogurt was discovered by a scientist from this country, and its science name honors his homeland.",
+   "Its Valley of Roses is famous for pink roses whose petals are pressed into precious oil for perfume.",
+   "For the point, name this Balkan country on the Black Sea, south of Romania, whose capital is Sofia."
+  ],
+  "a": "Bulgaria",
+  "alt": [
+   "Bulgaria",
+   "Republic of Bulgaria"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The yogurt germ is called Lactobacillus bulgaricus, after this country.",
+  "redset": ""
+ },
+ {
+  "id": "africa-sierra-leone",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "Portuguese sailors named this land for the hills around its harbor, calling them the Lion Mountains.",
+   "Its capital was settled more than 200 years ago by people who had escaped or been freed from slavery, which is how the city got its name.",
+   "For the point, name this West African country on the Atlantic, between Guinea and Liberia, whose capital is Freetown."
+  ],
+  "a": "Sierra Leone",
+  "alt": [
+   "Sierra Leone",
+   "Republic of Sierra Leone"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Some say the thunder rolling over its hills sounded like roaring lions.",
+  "redset": ""
+ },
+ {
+  "id": "africa-guinea",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "Its rainy Fouta Djallon highlands are called the water tower of West Africa because so many big rivers start there.",
+   "The mighty Niger River begins in the hills of this country before it curves through Mali and Niger.",
+   "For the point, name this West African country north of Sierra Leone and Liberia, whose capital is Conakry."
+  ],
+  "a": "Guinea",
+  "alt": [
+   "Guinea",
+   "Republic of Guinea",
+   "Guinea-Conakry"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Don't mix it up with its neighbors Guinea-Bissau or faraway Equatorial Guinea!",
+  "redset": ""
  }
 ];
