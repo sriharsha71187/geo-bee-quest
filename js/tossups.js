@@ -7051,5 +7051,25 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "Don't mix it up with its neighbors Guinea-Bissau or faraway Equatorial Guinea!",
   "redset": ""
+ },
+ {
+  "id": "africa-burundi",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "A small stone pyramid on a hillside in this country marks a spring that many call the southernmost source of the Nile River.",
+   "Its royal drummers, who leap and dance while pounding big drums set in a half circle, are honored on a UNESCO list.",
+   "In 2019 this small, landlocked country moved its capital to Gitega, away from Bujumbura on Lake Tanganyika.",
+   "For the point, name this East African country just south of Rwanda."
+  ],
+  "a": "Burundi",
+  "alt": [
+   "Burundi",
+   "Republic of Burundi"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The drums always come in an odd number, arranged around one big drum in the middle!",
+  "redset": ""
  }
 ];
