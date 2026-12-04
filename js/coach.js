@@ -17,5 +17,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 3 },
   tierCap: { capitals: 3, worldphys: 3, worldmap: 5, uslandmarks: 3, usphys: 3, regions: 3, relate: 3, explorers: 2 },
   buzz: { targetTier: 3, regions: { us: 1.2, oceania: 1.6, asia: 1.3, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.3 } },
-  note: "2 days to the bee. Tier-3 buzzer went 5 right in 6, so the regional level is right. Final rounds are about half wrong: tell him to wait for the second clue unless he is sure (a wrong early buzz costs 2). Tomorrow: one buzzer round plus one final, then rest. New tossup: Burundi.",
+  note: "2 days to the bee. Big step tonight: a final round of 50 pts, 13 right with only 2 wrong in 16 (this morning it was about half wrong), so waiting for the second clue is working. Tomorrow: one buzzer round plus one final, then rest. No new material before the bee.",
 };
