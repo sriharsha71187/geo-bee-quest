@@ -7071,5 +7071,828 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "The drums always come in an odd number, arranged around one big drum in the middle!",
   "redset": ""
+ },
+ {
+  "id": "latam-orinoco",
+  "region": "latam",
+  "cat": "river",
+  "clues": [
+   "Pink river dolphins and huge snakes called anacondas live along this river and its flooded grasslands, called the llanos.",
+   "It forms part of the border between Colombia and Venezuela before reaching the Atlantic in a wide, swampy delta.",
+   "For the point, name this biggest river of Venezuela."
+  ],
+  "a": "Orinoco River",
+  "alt": [
+   "Orinoco",
+   "Rio Orinoco"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Christopher Columbus saw its fresh water pouring into the sea in 1498.",
+  "redset": ""
+ },
+ {
+  "id": "latam-iguazu",
+  "region": "latam",
+  "cat": "river",
+  "clues": [
+   "Its most powerful part, a U-shaped cliff of roaring water, is nicknamed the Devil's Throat.",
+   "About 275 separate waterfalls make up this giant falls, much wider than Niagara, on a river that flows into the Parana.",
+   "For the point, name these falls on the border of Argentina and Brazil."
+  ],
+  "a": "Iguazu Falls",
+  "alt": [
+   "Iguazu",
+   "Iguacu Falls",
+   "Iguassu Falls",
+   "Cataratas del Iguazu"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Eleanor Roosevelt is said to have cried 'Poor Niagara!' when she saw it.",
+  "redset": ""
+ },
+ {
+  "id": "europe-prague",
+  "region": "europe",
+  "cat": "city",
+  "clues": [
+   "An old astronomical clock on its town square has moving figures that parade out every hour.",
+   "The Charles Bridge, lined with 30 statues, crosses the Vltava River in this city with a huge castle on a hill.",
+   "For the point, name this capital of Czechia."
+  ],
+  "a": "Prague",
+  "alt": [],
+  "prompt": [],
+  "t": 3,
+  "x": "Prague Castle is one of the largest old castles in the world.",
+  "redset": ""
+ },
+ {
+  "id": "asia-varanasi",
+  "region": "asia",
+  "cat": "city",
+  "clues": [
+   "Every evening, priests swing lamps of fire in a ceremony called aarti on the riverbank of this very old city.",
+   "Pilgrims walk down long stone steps called ghats to bathe in the Ganges River in this city in the state of Uttar Pradesh.",
+   "For the point, name this holiest city of the Hindu religion."
+  ],
+  "a": "Varanasi",
+  "alt": [
+   "Benares",
+   "Kashi"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is one of the oldest cities on Earth where people have lived without stopping.",
+  "redset": ""
+ },
+ {
+  "id": "africa-okavango",
+  "region": "africa",
+  "cat": "river",
+  "clues": [
+   "Local guides pole visitors through its shallow channels in dugout canoes called mokoros.",
+   "Starting in the highlands of Angola, this river never reaches the sea but fans out into a giant swampy green fan in the Kalahari.",
+   "For the point, name this inland delta in Botswana."
+  ],
+  "a": "Okavango Delta",
+  "alt": [
+   "Okavango",
+   "Okavango River"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It floods in the dry season, months after the rain falls far away in Angola.",
+  "redset": ""
+ },
+ {
+  "id": "europe-dardanelles",
+  "region": "europe",
+  "cat": "water",
+  "clues": [
+   "In a Greek myth, Leander swam across this strait every night to visit Hero, and the poet Lord Byron swam it too.",
+   "Ancient people called it the Hellespont, and the battle of Gallipoli was fought on its shores in World War I.",
+   "For the point, name this Turkish strait linking the Sea of Marmara to the Aegean Sea."
+  ],
+  "a": "Dardanelles",
+  "alt": [
+   "Strait of the Dardanelles",
+   "Hellespont",
+   "Canakkale Strait"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "The ruins of ancient Troy are near its southern entrance.",
+  "redset": ""
+ },
+ {
+  "id": "asia-malacca",
+  "region": "asia",
+  "cat": "water",
+  "clues": [
+   "Pirates once hid in the mangroves along this waterway, and huge oil tankers still squeeze through its narrowest part.",
+   "It runs between the Malay Peninsula and the Indonesian island of Sumatra, with Singapore at its southern end.",
+   "For the point, name this strait, one of the busiest shipping lanes in the world."
+  ],
+  "a": "Strait of Malacca",
+  "alt": [
+   "Malacca Strait",
+   "Straits of Malacca",
+   "Malacca"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is the shortest sea route between India and China.",
+  "redset": ""
+ },
+ {
+  "id": "europe-jutland",
+  "region": "europe",
+  "cat": "region",
+  "clues": [
+   "Toy LEGO bricks were invented in the town of Billund on this peninsula, home of the first Legoland park.",
+   "A huge sea battle between British and German navies in 1916 is named after this peninsula, which sticks up from Germany.",
+   "For the point, name this peninsula that forms the mainland part of Denmark."
+  ],
+  "a": "Jutland",
+  "alt": [
+   "Jutland Peninsula",
+   "Jylland"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Most of Denmark's land is on it, but the capital, Copenhagen, is on an island.",
+  "redset": ""
+ },
+ {
+  "id": "asia-kamchatka",
+  "region": "asia",
+  "cat": "region",
+  "clues": [
+   "Its Valley of Geysers is one of the largest geyser fields on Earth, and brown bears fish for salmon in its rivers.",
+   "About 160 volcanoes crowd this peninsula, including Klyuchevskaya Sopka, the tallest active volcano in Asia.",
+   "For the point, name this peninsula in Russia's far east, between the Sea of Okhotsk and the Bering Sea."
+  ],
+  "a": "Kamchatka Peninsula",
+  "alt": [
+   "Kamchatka"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "You can only get there by plane or boat, since no roads connect it to the rest of Russia.",
+  "redset": ""
+ },
+ {
+  "id": "asia-korean-peninsula",
+  "region": "asia",
+  "cat": "region",
+  "clues": [
+   "Mount Paektu, a volcano with a crater lake, is the highest point on this peninsula, sacred in local legends.",
+   "A strip of land called the DMZ, about two and a half miles wide, cuts across it near the 38th parallel.",
+   "For the point, name this peninsula shared by North Korea and South Korea."
+  ],
+  "a": "Korean Peninsula",
+  "alt": [
+   "Korea"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The DMZ has become a home for rare birds because people stay out.",
+  "redset": ""
+ },
+ {
+  "id": "latam-baja",
+  "region": "latam",
+  "cat": "region",
+  "clues": [
+   "Gray whales swim thousands of miles from the Arctic to give birth in the warm lagoons of this peninsula.",
+   "The resort town of Cabo San Lucas sits at its southern tip, and a long, narrow gulf separates it from mainland Mexico.",
+   "For the point, name this long, thin Mexican peninsula just south of California."
+  ],
+  "a": "Baja California",
+  "alt": [
+   "Baja",
+   "Baja California Peninsula",
+   "Lower California"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is about 760 miles long.",
+  "redset": ""
+ },
+ {
+  "id": "latam-yucatan",
+  "region": "latam",
+  "cat": "region",
+  "clues": [
+   "The crater of the asteroid that wiped out the dinosaurs, called Chicxulub, lies buried near this peninsula's coast.",
+   "Thousands of water-filled sinkholes called cenotes dot its flat limestone ground, near Maya ruins like Chichen Itza.",
+   "For the point, name this Mexican peninsula, home of the beach city of Cancun."
+  ],
+  "a": "Yucatan Peninsula",
+  "alt": [
+   "Yucatan"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Parts of Guatemala and Belize are on it too.",
+  "redset": ""
+ },
+ {
+  "id": "asia-timor",
+  "region": "asia",
+  "cat": "island",
+  "clues": [
+   "Legend says this island was once a giant crocodile that turned into land, which is why it looks a little like one.",
+   "In 2002 the eastern part of this island became Asia's newest independent country, with its capital at Dili.",
+   "For the point, name this island shared by Indonesia and East Timor."
+  ],
+  "a": "Timor",
+  "alt": [
+   "Timor Island"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "East Timor is also called Timor-Leste.",
+  "redset": ""
+ },
+ {
+  "id": "europe-alhambra",
+  "region": "europe",
+  "cat": "landmark",
+  "clues": [
+   "Its Court of the Lions has a fountain held up by twelve stone lions, and its walls are covered in delicate carved patterns.",
+   "Muslim rulers called the Moors built this red-walled palace and fortress on a hill above the city of Granada.",
+   "For the point, name this famous palace in southern Spain."
+  ],
+  "a": "Alhambra",
+  "alt": [
+   "The Alhambra"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "Its name comes from the Arabic for 'the red one'.",
+  "redset": ""
+ },
+ {
+  "id": "europe-reykjavik",
+  "region": "europe",
+  "cat": "city",
+  "clues": [
+   "Its name means 'smoky bay', because early settlers saw steam rising from hot springs near the shore.",
+   "Hot water from underground heats most homes in this city, which hosts a famous church shaped like basalt columns.",
+   "For the point, name this capital of Iceland, the northernmost national capital in the world."
+  ],
+  "a": "Reykjavik",
+  "alt": [],
+  "prompt": [],
+  "t": 3,
+  "x": "Hallgrimskirkja church is the tallest building in town.",
+  "redset": ""
+ },
+ {
+  "id": "africa-marrakesh",
+  "region": "africa",
+  "cat": "city",
+  "clues": [
+   "Its giant square, Jemaa el-Fnaa, fills each evening with storytellers, musicians, snake charmers and food stalls.",
+   "Nicknamed the 'Red City' for its walls of reddish clay, it sits at the foot of the Atlas Mountains.",
+   "For the point, name this famous city in Morocco."
+  ],
+  "a": "Marrakesh",
+  "alt": [
+   "Marrakech"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its old Koutoubia Mosque tower can be seen from far away.",
+  "redset": ""
+ },
+ {
+  "id": "asia-kathmandu",
+  "region": "asia",
+  "cat": "city",
+  "clues": [
+   "Monkeys scamper around Swayambhunath, a hilltop shrine in this city nicknamed the Monkey Temple.",
+   "Climbers fly into this city on their way to Mount Everest, and it sits in a high valley in the Himalayas.",
+   "For the point, name this capital of Nepal."
+  ],
+  "a": "Kathmandu",
+  "alt": [],
+  "prompt": [],
+  "t": 3,
+  "x": "A big earthquake damaged many of its old temples in 2015.",
+  "redset": ""
+ },
+ {
+  "id": "latam-cusco",
+  "region": "latam",
+  "cat": "city",
+  "clues": [
+   "A famous stone in one of its walls has twelve perfectly fitted corners, laid with no mortar at all.",
+   "Its name means 'navel', or center of the world, and it was the capital of the Inca Empire.",
+   "For the point, name this city high in Peru's Andes, the gateway to Machu Picchu."
+  ],
+  "a": "Cusco",
+  "alt": [
+   "Cuzco",
+   "Qosqo"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is about 11,000 feet above sea level.",
+  "redset": ""
+ },
+ {
+  "id": "europe-dubrovnik",
+  "region": "europe",
+  "cat": "city",
+  "clues": [
+   "Visitors walk all the way around this city on top of its thick stone walls, more than a mile long.",
+   "Once a rich trading republic called Ragusa, it is now nicknamed the 'Pearl of the Adriatic'.",
+   "For the point, name this walled city in southern Croatia."
+  ],
+  "a": "Dubrovnik",
+  "alt": [
+   "Ragusa"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Many fantasy movies and shows were filmed in its old streets.",
+  "redset": ""
+ },
+ {
+  "id": "europe-sami",
+  "region": "europe",
+  "cat": "region",
+  "clues": [
+   "Their traditional song is called a joik, and their colorful clothing is called a gakti.",
+   "These people herd reindeer across the far north of Norway, Sweden, Finland and Russia's Kola Peninsula.",
+   "For the point, name this native people of the Arctic north of Europe, whose homeland is often called Lapland."
+  ],
+  "a": "Sami",
+  "alt": [
+   "Saami",
+   "Sami people"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Some Sami families still follow their reindeer on long migrations.",
+  "redset": ""
+ },
+ {
+  "id": "canada-inuit",
+  "region": "canada",
+  "cat": "region",
+  "clues": [
+   "They stack stones into human-shaped markers called inuksuit, and one appeared on the logo of the 2010 Vancouver Olympics.",
+   "These people of the Arctic named the Canadian territory Nunavut, which means 'our land' in their language, Inuktitut.",
+   "For the point, name this Arctic people of Canada, Greenland and Alaska."
+  ],
+  "a": "Inuit",
+  "alt": [
+   "Inuit people"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The word kayak comes from Inuit languages.",
+  "redset": ""
+ },
+ {
+  "id": "latam-quechua",
+  "region": "latam",
+  "cat": "concept",
+  "clues": [
+   "English words like llama, condor and jerky come from this language.",
+   "About eight million people in the Andes of Peru, Bolivia and Ecuador still speak it, and Peru counts it as an official language.",
+   "For the point, name this language of the Inca Empire."
+  ],
+  "a": "Quechua",
+  "alt": [
+   "Quechua language",
+   "Runasimi"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "Its speakers call it Runasimi, 'the people's language'.",
+  "redset": ""
+ },
+ {
+  "id": "europe-basques",
+  "region": "europe",
+  "cat": "region",
+  "clues": [
+   "Their language, Euskara, is not related to any other language on Earth.",
+   "These people of the western Pyrenees live in both Spain and France, around cities like Bilbao and San Sebastian.",
+   "For the point, name this people whose homeland is called the Basque Country."
+  ],
+  "a": "Basques",
+  "alt": [
+   "Basque",
+   "Basque people"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "A Basque sport called pelota is played by hitting a ball against a wall.",
+  "redset": ""
+ },
+ {
+  "id": "latam-day-of-the-dead",
+  "region": "latam",
+  "cat": "concept",
+  "clues": [
+   "Families build home altars called ofrendas, with photos, candles and the favorite foods of people who have died.",
+   "Orange marigold flowers and sugar skulls decorate homes and graves for this celebration on November 1 and 2.",
+   "For the point, name this Mexican holiday honoring family members who have died."
+  ],
+  "a": "Day of the Dead",
+  "alt": [
+   "Dia de los Muertos",
+   "Dia de Muertos"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Marigolds are thought to guide spirits home with their bright color and smell.",
+  "redset": ""
+ },
+ {
+  "id": "europe-monaco",
+  "region": "europe",
+  "cat": "country",
+  "clues": [
+   "This country's Grand Prix car race runs on twisting city streets right past a famous casino in Monte Carlo.",
+   "Ruled by the Grimaldi family for more than 700 years, it sits on the French Riviera near Italy.",
+   "For the point, name this second-smallest country in the world."
+  ],
+  "a": "Monaco",
+  "alt": [],
+  "prompt": [],
+  "t": 3,
+  "x": "It is smaller than New York City's Central Park.",
+  "redset": ""
+ },
+ {
+  "id": "europe-andorra",
+  "region": "europe",
+  "cat": "country",
+  "clues": [
+   "This country is ruled by two co-princes at once: the president of France and a Catholic bishop from Spain.",
+   "Its capital is the highest capital in Europe, and Catalan is its official language.",
+   "For the point, name this tiny country in the Pyrenees between Spain and France, with its capital at Andorra la Vella."
+  ],
+  "a": "Andorra",
+  "alt": [
+   "Principality of Andorra"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its ski slopes draw visitors every winter.",
+  "redset": ""
+ },
+ {
+  "id": "europe-liechtenstein",
+  "region": "europe",
+  "cat": "country",
+  "clues": [
+   "This country makes a large share of the world's false teeth and has no army of its own.",
+   "Its capital is Vaduz, and the Rhine River forms its border with Switzerland.",
+   "For the point, name this tiny doubly landlocked country between Switzerland and Austria."
+  ],
+  "a": "Liechtenstein",
+  "alt": [],
+  "prompt": [],
+  "t": 4,
+  "x": "Uzbekistan is the only other doubly landlocked country.",
+  "redset": ""
+ },
+ {
+  "id": "asia-maldives",
+  "region": "asia",
+  "cat": "country",
+  "clues": [
+   "Its government once held a meeting underwater, in scuba gear, to warn the world about rising seas.",
+   "About 1,200 coral islands grouped into rings called atolls make up this lowest country on Earth.",
+   "For the point, name this Indian Ocean country with its capital at Male."
+  ],
+  "a": "Maldives",
+  "alt": [
+   "The Maldives",
+   "Republic of Maldives"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Its highest natural point is only about 8 feet above sea level.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-nauru",
+  "region": "oceania",
+  "cat": "country",
+  "clues": [
+   "This country got rich digging phosphate, made from ancient bird droppings, until most of it was mined away.",
+   "Its only road loops around the whole island in about 12 miles, and it has no official capital city.",
+   "For the point, name this Pacific country, the smallest island country in the world."
+  ],
+  "a": "Nauru",
+  "alt": [
+   "Republic of Nauru"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "It was once called Pleasant Island.",
+  "redset": ""
+ },
+ {
+  "id": "world-opec",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "It was founded in Baghdad in 1960 by Iran, Iraq, Kuwait, Saudi Arabia and Venezuela.",
+   "Based in Vienna, this group's members decide together how much oil to pump, which can change gas prices around the world.",
+   "For the point, give these four letters for the group of big oil-exporting countries."
+  ],
+  "a": "OPEC",
+  "alt": [
+   "Organization of the Petroleum Exporting Countries"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Saudi Arabia is its biggest oil producer.",
+  "redset": ""
+ },
+ {
+  "id": "us-zion",
+  "region": "us",
+  "cat": "landmark",
+  "clues": [
+   "Hikers in this park climb a steep, narrow ridge called Angels Landing, holding onto chains.",
+   "In The Narrows, visitors wade up the Virgin River between canyon walls a thousand feet high.",
+   "For the point, name this national park, the first in Utah."
+  ],
+  "a": "Zion National Park",
+  "alt": [
+   "Zion"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its name comes from a Hebrew word for a place of peace.",
+  "redset": ""
+ },
+ {
+  "id": "us-carlsbad",
+  "region": "us",
+  "cat": "landmark",
+  "clues": [
+   "A teenage cowboy named Jim White explored this cave around 1900 after seeing a cloud of bats rise from the ground.",
+   "Its giant chamber called the Big Room could hold more than six football fields.",
+   "For the point, name this New Mexico cave where swarms of bats fly out on summer evenings."
+  ],
+  "a": "Carlsbad Caverns",
+  "alt": [
+   "Carlsbad Caverns National Park",
+   "Carlsbad"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "About 400,000 bats may live there in summer.",
+  "redset": ""
+ },
+ {
+  "id": "us-mammoth-cave",
+  "region": "us",
+  "cat": "landmark",
+  "clues": [
+   "Blind fish and eyeless shrimp live in the dark underground rivers of this park.",
+   "More than 400 miles of passages have been mapped in this underground maze beneath the hills of Kentucky.",
+   "For the point, name this longest known cave system in the world."
+  ],
+  "a": "Mammoth Cave",
+  "alt": [
+   "Mammoth Cave National Park"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Explorers keep finding new passages every year.",
+  "redset": ""
+ },
+ {
+  "id": "us-acadia",
+  "region": "us",
+  "cat": "landmark",
+  "clues": [
+   "Visitors can ride bikes or horse-drawn carriages on its old stone carriage roads, built by the Rockefeller family.",
+   "From Cadillac Mountain in this park, people can see one of the first sunrises in the US for part of the year.",
+   "For the point, name this national park on Mount Desert Island in Maine."
+  ],
+  "a": "Acadia National Park",
+  "alt": [
+   "Acadia"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Bar Harbor is the town next to it.",
+  "redset": ""
+ },
+ {
+  "id": "us-crater-lake",
+  "region": "us",
+  "cat": "lake",
+  "clues": [
+   "A log called the Old Man has been floating upright in this lake for more than 100 years.",
+   "It formed about 7,700 years ago when the volcano Mount Mazama erupted and its top collapsed into a caldera.",
+   "For the point, name this Oregon lake, the deepest in the United States."
+  ],
+  "a": "Crater Lake",
+  "alt": [
+   "Crater Lake National Park"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "No rivers flow in or out. Its water comes from rain and snow.",
+  "redset": ""
+ },
+ {
+  "id": "us-san-juan-islands",
+  "region": "us",
+  "cat": "island",
+  "clues": [
+   "In 1859 a quarrel over a shot pig on these islands almost started a war between the US and Britain.",
+   "Orca whales hunt salmon around these islands, and ferries hop between them from Anacortes.",
+   "For the point, name this island group in Washington state between Seattle and Vancouver Island."
+  ],
+  "a": "San Juan Islands",
+  "alt": [
+   "San Juans",
+   "San Juan Archipelago"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The 'Pig War' ended without anyone getting hurt, except the pig.",
+  "redset": ""
+ },
+ {
+  "id": "us-columbia-river",
+  "region": "us",
+  "cat": "river",
+  "clues": [
+   "Its Grand Coulee Dam makes more electricity than any other power plant in the US.",
+   "Lewis and Clark followed this river to the Pacific Ocean, and it forms much of the border between Washington and Oregon.",
+   "For the point, name this biggest river of the Pacific Northwest flowing into the Pacific."
+  ],
+  "a": "Columbia River",
+  "alt": [
+   "Columbia"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "It starts in the Rocky Mountains of British Columbia.",
+  "redset": ""
+ },
+ {
+  "id": "us-williamsburg",
+  "region": "us",
+  "cat": "city",
+  "clues": [
+   "The College of William and Mary, the second-oldest college in the US, is in this town.",
+   "Once the colonial capital of Virginia, it is now a living-history museum where people in old-time clothes work as blacksmiths and printers.",
+   "For the point, name this town near Jamestown, often called Colonial Williamsburg."
+  ],
+  "a": "Williamsburg",
+  "alt": [
+   "Colonial Williamsburg",
+   "Williamsburg, Virginia"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Thomas Jefferson studied there as a student.",
+  "redset": ""
+ },
+ {
+  "id": "us-st-augustine",
+  "region": "us",
+  "cat": "city",
+  "clues": [
+   "The Castillo de San Marcos, an old fort built from a rock made of tiny shells called coquina, guards its harbor.",
+   "Founded by the Spanish in 1565, it is the oldest city in the US started by Europeans.",
+   "For the point, name this city in northeast Florida."
+  ],
+  "a": "St. Augustine",
+  "alt": [
+   "Saint Augustine",
+   "St. Augustine, Florida"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Cannonballs sank into the soft coquina walls instead of breaking them.",
+  "redset": ""
+ },
+ {
+  "id": "world-karst",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "Ha Long Bay in Vietnam, with nearly 2,000 rocky islands, and the tall hills around Guilin in China are famous examples.",
+   "In this kind of landscape, rain slowly dissolves limestone, making caves, sinkholes and underground rivers.",
+   "For the point, name this type of limestone landscape."
+  ],
+  "a": "Karst",
+  "alt": [
+   "karst landscape",
+   "karst topography"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "Much of Florida sits on karst, which is why it has so many sinkholes.",
+  "redset": ""
+ },
+ {
+  "id": "latam-cenote",
+  "region": "latam",
+  "cat": "concept",
+  "clues": [
+   "The Maya believed these pools were doorways to the underworld and threw offerings into them.",
+   "They form when the limestone roof of an underground cave collapses, showing clear groundwater beneath.",
+   "For the point, name these water-filled sinkholes found all over Mexico's Yucatan Peninsula."
+  ],
+  "a": "Cenote",
+  "alt": [
+   "cenotes"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "Divers explore long flooded caves that connect them.",
+  "redset": ""
+ },
+ {
+  "id": "world-caldera",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "Yellowstone National Park sits inside a huge one of these, about 30 by 45 miles across.",
+   "Crater Lake in Oregon fills one, left when the volcano Mount Mazama blew out and its top fell in.",
+   "For the point, name this giant bowl left when a volcano collapses."
+  ],
+  "a": "Caldera",
+  "alt": [
+   "calderas"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "The word comes from the Spanish for 'cooking pot'.",
+  "redset": ""
+ },
+ {
+  "id": "canada-northwest-passage",
+  "region": "canada",
+  "cat": "water",
+  "clues": [
+   "Two British ships led by John Franklin vanished while searching for this route in the 1840s, and their wrecks were found in 2014 and 2016.",
+   "Roald Amundsen was the first to sail all the way through it, in a voyage that ended in 1906.",
+   "For the point, name this icy sea route through Canada's Arctic islands linking the Atlantic and the Pacific."
+  ],
+  "a": "Northwest Passage",
+  "alt": [],
+  "prompt": [],
+  "t": 4,
+  "x": "Melting sea ice now lets more ships use it in summer.",
+  "redset": ""
+ },
+ {
+  "id": "europe-svalbard",
+  "region": "europe",
+  "cat": "island",
+  "clues": [
+   "A vault dug into a frozen mountain here stores seeds from crops around the world, just in case of disaster.",
+   "There are more polar bears than people on these islands, whose main town is Longyearbyen.",
+   "For the point, name this Norwegian island group in the Arctic Ocean."
+  ],
+  "a": "Svalbard",
+  "alt": [
+   "Spitsbergen"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "People in Longyearbyen are told to carry protection from polar bears outside town.",
+  "redset": ""
+ },
+ {
+  "id": "world-drake-passage",
+  "region": "world",
+  "cat": "water",
+  "clues": [
+   "Sailors fear its giant waves, because nothing blocks the wind as it circles the Southern Ocean.",
+   "Rounding Cape Horn means sailing through this stretch of water, the shortest crossing to Antarctica.",
+   "For the point, name this passage between the tip of South America and Antarctica, named for an English sailor."
+  ],
+  "a": "Drake Passage",
+  "alt": [
+   "Drake Strait",
+   "Mar de Hoces"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is about 500 miles wide.",
+  "redset": ""
  }
 ];
