@@ -12,10 +12,10 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-03",
+  updated: "2026-12-04",
   focusTopics: ["capitals", "worldphys", "worldmap", "landmarks", "uslandmarks"],
   tierFloor: { states: 4, usmap: 3 },
   tierCap: { capitals: 3, worldphys: 3, worldmap: 5, uslandmarks: 3, usphys: 3, regions: 3, relate: 3, explorers: 2 },
   buzz: { targetTier: 3, regions: { us: 1.2, oceania: 1.6, asia: 1.3, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.3 } },
-  note: "2 days to the bee. Big step tonight: a final round of 50 pts, 13 right with only 2 wrong in 16 (this morning it was about half wrong), so waiting for the second clue is working. Tomorrow: one buzzer round plus one final, then rest. No new material before the bee.",
+  note: "Bee day is tomorrow (Dec 5). Tonight's last final was 42 pts, 12 right and 5 wrong in 20, better than the earlier 10-wrong round. On bee day: a short warm-up only (a few Review cards), wait for the second clue unless sure, and have fun. No new material.",
 };
