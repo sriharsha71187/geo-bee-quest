@@ -63,7 +63,7 @@ window.Engine = (function () {
   function defaultState() {
     const topics = {};
     const enabled = {};
-    for (const t of window.GEO_DATA.TOPICS) { topics[t.id] = { tier: 1 }; enabled[t.id] = true; }
+    for (const t of window.GEO_DATA.TOPICS) { topics[t.id] = { tier: t.startTier || 1 }; enabled[t.id] = true; }
     return {
       v: 1, name: "", avatar: "🌍", created: Date.now(), metaUpdated: Date.now(),
       // read-aloud ON by default: question stems read at about grade 5, so
@@ -156,7 +156,7 @@ window.Engine = (function () {
     s.settings = s.settings || {};
     s.settings.topics = s.settings.topics || {};
     for (const t of window.GEO_DATA.TOPICS) {
-      if (!s.topics[t.id]) s.topics[t.id] = { tier: 1 };
+      if (!s.topics[t.id]) s.topics[t.id] = { tier: t.startTier || 1 };
       if (s.settings.topics[t.id] === undefined) s.settings.topics[t.id] = true;
     }
     if (s.settings.advanced === undefined) s.settings.advanced = false;
