@@ -138,8 +138,13 @@ window.Engine = (function () {
       const learnDays = Math.max(1, (days || 0) - 10);
       perDay = phase === "learn" ? Math.min(20, Math.ceil(unseen / learnDays)) : 0;
     }
-    const mockDue = !s.lastBee || Date.now() - s.lastBee > 6.5 * 86400000;
-    return { days, dueN, unseen, perDay, mockDue, phase };
+    // a mock nag is only fair once the child has real practice behind them
+    // (a brand-new explorer was told "Mock bee day!" before answering once),
+    // and never after the bee is over
+    const answers = (s.log || []).reduce((n, e) => n + (e.a || 0), 0);
+    const mockDue = answers >= 60 && !(days !== null && days < 0) &&
+      (!s.lastBee || Date.now() - s.lastBee > 6.5 * 86400000);
+    return { days, dueN, unseen, perDay, mockDue, phase, answers };
   }
   // whole calendar days until the bee (0 on bee day itself, any hour)
   function daysToBee(s) {

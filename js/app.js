@@ -26,31 +26,31 @@
   // ---------- desktop sidebar (TollyPlay shell pattern) ----------
   const NAV_FOR_SCREEN = {
     "screen-home": "home", "screen-learn": "learn",
-    "screen-progress": "progress", "screen-settings": "settings", "screen-exam": "exam",
+    "screen-progress": "grownups", "screen-settings": "grownups", "screen-exam": "bee",
   };
   function renderSidebar() {
     const sb = $("#sidebar");
     if (!sb || !S) return;
     const r = E.rank(S);
     const active = NAV_FOR_SCREEN[document.body.dataset.screen] || "";
+    const nav = (key, label) => `<button data-nav="${key}" class="${active === key ? "active" : ""}"${active === key ? ' aria-current="page"' : ""}>${label}</button>`;
     sb.innerHTML = `
-      <div class="sb-logo"><span class="title-sheen">GeoBee Quest</span>
-        <div class="sb-sub">Terra Explorer</div></div>
-      <nav class="sb-nav">
-        <button data-nav="home" class="${active === "home" ? "active" : ""}">🏠 Home</button>
-        <button data-nav="learn" class="${active === "learn" ? "active" : ""}">📚 Learn</button>
-        <button data-nav="exam" class="${active === "exam" ? "active" : ""}">🧾 Written Exam</button>
-        <button data-nav="written">📝 Written Bee</button>
-        <button data-nav="oral">🎤 Oral Bee</button>
-        <button data-nav="stickers">🎒 Stickers (${(S.stickers || []).length})</button>
-        <button data-nav="globe">🌍 Globe</button>
-        <button data-nav="atlas">🗺️ My Atlas</button>
-        <button data-nav="progress" class="${active === "progress" ? "active" : ""}">📊 Progress</button>
-        <button data-nav="settings" class="${active === "settings" ? "active" : ""}">⚙️ Settings</button>
-      </nav>
+      <div class="sb-logo"><span class="brand-title">GeoBee Quest</span>
+        <div class="sb-sub">Geography bee practice</div></div>
       <button class="sb-play big green">▶ Play Adventure</button>
-      <button class="sb-profile" title="Switch explorer">
-        <span class="sb-avatar">${esc(S.avatar || "🌍")}</span>
+      <nav class="sb-nav" aria-label="Main">
+        ${nav("home", "🏠 Home")}
+        ${nav("bee", "🐝 Practice the Bee")}
+        ${nav("learn", "📚 Field Book")}
+        ${nav("globe", "🌍 Globe")}
+        ${nav("atlas", "🗺️ My Atlas")}
+        ${nav("stickers", `🎒 Stickers (${(S.stickers || []).length})`)}
+        <div class="sb-divider">For grown-ups</div>
+        ${nav("progress", "📊 Progress")}
+        ${nav("settings", "⚙️ Settings")}
+      </nav>
+      <button class="sb-profile" aria-label="Switch explorer (now ${esc(S.name || "Explorer")})">
+        <span class="sb-avatar" aria-hidden="true">${esc(S.avatar || "🌍")}</span>
         <span><b>${esc(S.name || "Explorer")}</b><br><small>${r.emoji} ${r.name}</small></span>
       </button>`;
     // A sidebar tap mid-mock must confirm first (same rule as Quit), and must
@@ -61,13 +61,39 @@
       abortActivity(); fn();
     };
     const routes = {
-      home: renderHome, learn: renderLearnTopics, written: writtenBeePicker, exam: renderExamHome,
-      oral: () => startBee("oral"), stickers: stickersOverlay,
-      atlas: renderAtlas, globe: () => renderGlobe(), progress: renderProgress, settings: renderSettings,
+      home: renderHome, learn: renderLearnTopics, bee: beePicker,
+      stickers: stickersOverlay, atlas: renderAtlas, globe: () => renderGlobe(), navigator: () => renderNavigator(),
+      progress: renderProgress, settings: renderSettings,
     };
     sb.querySelectorAll("[data-nav]").forEach((b) => (b.onclick = navTo(routes[b.dataset.nav])));
     sb.querySelector(".sb-play").onclick = navTo(() => startPractice());
     sb.querySelector(".sb-profile").onclick = navTo(profileOverlay);
+  }
+
+  // ---------- dialogs ----------
+  // One accessible overlay for every picker: role=dialog, a visible ✕,
+  // Esc to close, focus moves in and returns to where it came from.
+  function openDialog(label, inner, onPick) {
+    const back = document.activeElement;
+    const el = document.createElement("div");
+    el.className = "celebrate-overlay";
+    el.innerHTML = `<div class="celebrate-box" role="dialog" aria-modal="true" aria-label="${esc(label)}">
+      <button class="dlg-close" aria-label="Close">✕</button>${inner}</div>`;
+    const close = () => {
+      el.remove(); document.removeEventListener("keydown", onKey);
+      if (back && back.isConnected) back.focus();
+    };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    el.onclick = (e) => {
+      if (e.target.closest(".dlg-close") || e.target === el) return close();
+      const b = e.target.closest("[data-pick]");
+      if (b) { close(); onPick && onPick(b.dataset.pick); }
+    };
+    document.body.appendChild(el);
+    const first = el.querySelector("[data-pick]") || el.querySelector(".dlg-close");
+    first.focus();
+    return el;
   }
   function save() { if (S && PID) window.Sync.save(S, PID); }
   function flush() { if (S && PID) window.Sync.flush(S, PID); }
@@ -87,6 +113,7 @@
     abortActivity();
     show("#screen-quiz");
     const kind = mode === "final" ? "final" : "buzzer";
+    notePlay(kind);
     act = { kind, plan: { kind } };
     window.Buzzer.start({
       el: $("#screen-quiz"),
@@ -236,22 +263,17 @@
   }
   function profileOverlay() {
     const m = window.Sync.meta();
-    const el = document.createElement("div");
-    el.className = "celebrate-overlay";
-    el.innerHTML = `<div class="celebrate-box">
+    openDialog("Who's playing?", `
       <h2>Who's playing? 👋</h2>
       <div class="profile-list">
-        ${m.profiles.map((p) => `<button class="ghost profile-btn" data-id="${esc(p.id)}">${esc(p.avatar)} ${esc(p.name)}${p.id === m.active ? " ✓" : ""}</button>`).join("")}
-        <button class="green profile-btn" data-id="__new">➕ New explorer</button>
-      </div></div>`;
-    el.onclick = (e) => {
-      const b = e.target.closest(".profile-btn");
-      if (!b) { el.remove(); return; }
-      el.remove();
-      if (b.dataset.id === "__new") renderWelcome(true);
-      else switchProfile(b.dataset.id);
-    };
-    document.body.appendChild(el);
+        <button class="green profile-btn" data-pick="__stay">Keep playing as ${esc(S.avatar || "")} ${esc(S.name || "me")}</button>
+        ${m.profiles.filter((p) => p.id !== m.active).map((p) => `<button class="ghost profile-btn" data-pick="${esc(p.id)}">Switch to ${esc(p.avatar)} ${esc(p.name)}</button>`).join("")}
+        <button class="ghost profile-btn" data-pick="__new">➕ New explorer</button>
+      </div>`, (id) => {
+      if (id === "__stay") return;
+      if (id === "__new") renderWelcome(true);
+      else switchProfile(id);
+    });
   }
 
   // ---------- welcome ----------
@@ -260,7 +282,7 @@
     $("#screen-welcome").innerHTML = `
       <div class="card hero">
         <div class="mascot bounce">🌍</div>
-        <h1 class="title-sheen">GeoBee Quest</h1>
+        <h1 class="brand-title">GeoBee Quest</h1>
         <p class="muted">Your geography adventure — get ready for the bee!</p>
         <div class="field" style="text-align:left;margin-top:16px">
           <label for="name-input">What's your explorer name?</label>
@@ -319,6 +341,30 @@
   }
 
   // ---------- home ----------
+  // One clear job for today (the mission card), then two grouped doors:
+  // Practice the Bee and Explore the World. Grown-up tools sit in their own
+  // corner so a fast tapper can't land in Settings by accident.
+  const LAST_PLAY = {
+    buzzer: ["🛎️", "Buzzer Round", () => startBuzzer("regional")],
+    final: ["🏆", "Final Round", () => startBuzzer("final")],
+    oral: ["🎤", "Say-it Bee", () => startBee("oral")],
+    nsf: ["✏️", "Quick Written Test", () => startBee("nsf")],
+    exam: ["📋", "Championships Test", () => renderExamHome()],
+  };
+  function notePlay(k, t) { if (S) { S.lastPlay = { k, t: t || null, at: Date.now() }; save(); } }
+  function resumeAction() {
+    const lp = S.lastPlay;
+    if (!lp || Date.now() - lp.at > 7 * 86400000) return null;
+    if (lp.k === "learn") {
+      const t = window.GEO_DATA.TOPICS.find((x) => x.id === lp.t);
+      if (!t) return null;
+      const total = learnBook(t.id).pages.length;
+      if ((S.learnPos[t.id] || 0) >= total) return null;
+      return { label: `📖 Keep reading: ${esc(t.name)}`, go: () => renderLearnCover(t.id) };
+    }
+    const m = LAST_PLAY[lp.k];
+    return m ? { label: `${m[0]} ${m[1]} again`, go: m[2] } : null;
+  }
   function renderHome() {
     const r = E.rank(S);
     const nextXp = r.next ? r.next[0] : null;
@@ -326,75 +372,85 @@
     const streak = E.dayStreak(S);
     const qp = E.questProgress(S);
     const c = E.coach(S);
-    const coachLines = [];
-    if (c.days != null) {
-      coachLines.push(c.days === 0
-        ? `🏆 <b>Bee day is TODAY — you've got this!</b>`
-        : `🗓️ <b>${c.days} day${c.days > 1 ? "s" : ""}</b> until ${esc(S.settings.beeName || "the bee")}!`);
+    const places = (n) => `<b>${n}</b> place${n === 1 ? "" : "s"}`;
+    const lines = [];
+    if (c.days != null && c.days < 0) {
+      lines.push(`🏁 <b>The bee is done — you did it!</b>`);
+      lines.push(`Now it's free exploring: new places, new flags, no countdown.`);
+    } else if (c.days === 0) {
+      lines.push(`🏆 <b>Bee day is TODAY — you've got this!</b>`);
+    } else if (c.days != null) {
+      lines.push(`🗓️ <b>${c.days} day${c.days > 1 ? "s" : ""}</b> until ${esc(S.settings.beeName || "the bee")}!`);
       // the plan line must tell the truth about what the engine will serve
-      if (c.days > 0 && c.phase === "polish") coachLines.push(`✨ <b>Polish days:</b> only questions you already know — make them automatic. No new facts.`);
-      else if (c.days > 0 && c.phase === "taper") coachLines.push(`🎯 <b>Review week:</b> clear <b>${c.dueN}</b> reviews and run mocks — no new facts until after the bee.`);
-      else if (c.days > 0) coachLines.push(`Today's plan: clear <b>${c.dueN}</b> reviews · learn ~<b>${c.perDay}</b> new facts`);
+      if (c.phase === "polish") lines.push(`✨ Polish days: only questions you already know. Make them super fast!`);
+      else if (c.phase === "taper") lines.push(`🎯 Review week: ${places(c.dueN)} to remember and practice bees. New facts come back after the bee.`);
+      else lines.push(`Today: ${places(c.dueN)} to remember, and about <b>${c.perDay}</b> new ones.`);
     } else {
-      coachLines.push(`🔔 <b>${c.dueN}</b> reviews ready · <b>${c.unseen}</b> facts left to discover`);
-      coachLines.push(`<span class="muted">Set your bee date in Settings to get a countdown plan!</span>`);
+      lines.push(c.dueN > 0 ? `🌟 ${places(c.dueN)} to remember today` : `🌟 New places are waiting for you!`);
     }
-    if (c.mockDue) coachLines.push(`🐝 <b>Mock bee day!</b> Try a Written or Oral Bee below.`);
+    const resume = resumeAction();
+    const qpct = Math.round((qp.done / qp.target) * 100);
     show("#screen-home");
     $("#screen-home").innerHTML = `
-      <div class="card hero">
-        <button class="avatar-chip" id="btn-profile" title="Switch explorer">${esc(S.avatar || "🌍")}</button>
-        <div class="mascot bounce">${esc(S.avatar || "🌍")}</div>
-        <h1>Hi, ${esc(S.name)}!</h1>
-        <div class="rank-chip">${r.emoji} ${r.name}</div>
-        ${streak > 1 ? `<div class="rank-chip" style="border-color:#ff7043;background:#fff3e0">🔥 ${streak}-day streak</div>` : ""}
-        <div class="xp-bar"><div style="width:${pct}%"></div></div>
-        <div class="muted">${S.xp} XP${nextXp ? ` — ${nextXp - S.xp} to ${r.next[2]} ${r.next[1]}` : " — top rank!"}</div>
-      </div>
-      <div class="card coach">
-        ${coachLines.map((l) => `<div class="coach-line">${l}</div>`).join("")}
-        <div class="quest-bar">
-          <span>🎯 Daily quest: ${qp.done}/${qp.target}${qp.claimed ? " ✅" : ""}</span>
-          <div class="bar" style="flex:1"><div class="seg-mastered" style="width:${(qp.done / qp.target) * 100}%"></div></div>
+      <div class="card hero home-hero">
+        <button class="mascot-btn" id="btn-profile" aria-label="Switch explorer (now ${esc(S.name)})">
+          <span class="mascot bounce" aria-hidden="true">${esc(S.avatar || "🌍")}</span>
+        </button>
+        <div class="hero-text">
+          <h1>Hi, ${esc(S.name)}!</h1>
+          <div class="xp-bar" role="progressbar" aria-label="Points to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
+          <div class="muted xp-cap">${S.xp} points${nextXp ? ` · ${nextXp - S.xp} more to ${r.next[2]} ${r.next[1]}` : " · top rank!"}</div>
+        </div>
+        <div class="chip-row">
+          <span class="rank-chip">${r.emoji} ${r.name}</span>
+          ${streak > 1 ? `<span class="rank-chip streak-chip">🔥 ${streak}-day streak</span>` : ""}
+          <button class="rank-chip sticker-chip" id="btn-stickers">🎒 ${(S.stickers || []).length} stickers</button>
         </div>
       </div>
-      <button class="big green" id="btn-play">▶️ &nbsp;Play Adventure</button>
-      <button class="big ghost" id="btn-learn">📚 &nbsp;Learn — explore the world</button>
-      <button class="globe-banner" id="btn-home-globe">
-        <span class="gb-emoji">🌍</span>
-        <span><b>Spin the Globe</b><br><small>Tap any country to learn it, or play Find it!</small></span>
+      <section class="card coach" aria-label="Today's mission">
+        ${lines.map((l) => `<p class="coach-line">${l}</p>`).join("")}
+        <button class="big green" id="btn-play">▶ Play Adventure</button>
+        ${c.mockDue ? `<button class="big amber" id="btn-mock">🐝 Time for a practice bee →</button>` : ""}
+        ${resume ? `<button class="big ghost" id="btn-resume">${resume.label}</button>` : ""}
+        <div class="quest-bar">
+          <span>🎯 Answer <b>${qp.target}</b> questions today · <b>${qp.done}</b> so far${qp.claimed ? " ✅" : ""}</span>
+          <div class="bar" role="progressbar" aria-label="Daily quest" aria-valuemin="0" aria-valuemax="${qp.target}" aria-valuenow="${qp.done}"><div class="seg-mastered" style="width:${qpct}%"></div></div>
+        </div>
+      </section>
+      <button class="home-tile bee-tile" id="btn-bee">
+        <span class="ht-emoji" aria-hidden="true">🐝</span>
+        <span><b>Practice the Bee</b><small>Buzz in out loud, or try a written test</small></span>
       </button>
-      <button class="globe-banner exam-banner" id="btn-home-exam">
-        <span class="gb-emoji">🧾</span>
-        <span><b>Written Exam: Geography Championships</b><br><small>40 questions · 35 min · themed sets, numbered maps, written answers</small></span>
-      </button>
-      <div class="row">
-        <button class="big amber" id="btn-buzzer">🛎️ Buzzer Round</button>
-        <button class="big violet" id="btn-final">🏆 Final Round</button>
-      </div>
-      <div class="row">
-        <button class="big violet" id="btn-bee-written">📝 Written Bee</button>
-        <button class="big amber" id="btn-bee-oral">🎤 Oral Bee</button>
-      </div>
-      <button class="big ghost" id="btn-atlas">🗺️ &nbsp;My Atlas — watch the world fill in</button>
-      <div class="row">
-        <button class="big ghost" id="btn-stickers">🎒 Stickers (${(S.stickers || []).length})</button>
-        <button class="big ghost" id="btn-progress">📊 Progress</button>
-        <button class="big ghost" id="btn-settings">⚙️</button>
-      </div>`;
-    $("#btn-atlas").onclick = renderAtlas;
-    $("#btn-home-globe").onclick = () => renderGlobe({ back: renderHome });
+      <section class="explore" aria-labelledby="explore-h">
+        <h2 id="explore-h">Explore the world</h2>
+        <div class="explore-grid">
+          <button class="home-tile" id="btn-learn"><span class="ht-emoji" aria-hidden="true">📚</span><span><b>Field Book</b><small>Read about places</small></span></button>
+          <button class="home-tile" id="btn-home-globe"><span class="ht-emoji" aria-hidden="true">🌍</span><span><b>Spin the Globe</b><small>Tap any country</small></span></button>
+          <button class="home-tile" id="btn-atlas"><span class="ht-emoji" aria-hidden="true">🗺️</span><span><b>My Atlas</b><small>Watch your map fill in</small></span></button>
+        </div>
+      </section>
+      <button class="grownups-btn" id="btn-grownups">👪 For grown-ups: progress &amp; settings</button>`;
     $("#btn-play").onclick = () => startPractice();
+    if (c.mockDue) $("#btn-mock").onclick = beePicker;
+    if (resume) $("#btn-resume").onclick = resume.go;
+    $("#btn-bee").onclick = beePicker;
     $("#btn-learn").onclick = renderLearnTopics;
-    $("#btn-bee-written").onclick = writtenBeePicker;
-    $("#btn-home-exam").onclick = renderExamHome;
-    $("#btn-buzzer").onclick = () => startBuzzer("regional");
-    $("#btn-final").onclick = () => startBuzzer("final");
-    $("#btn-bee-oral").onclick = () => startBee("oral");
-    $("#btn-progress").onclick = renderProgress;
-    $("#btn-settings").onclick = renderSettings;
+    $("#btn-home-globe").onclick = () => renderGlobe({ back: renderHome });
+    $("#btn-atlas").onclick = renderAtlas;
     $("#btn-profile").onclick = profileOverlay;
     $("#btn-stickers").onclick = stickersOverlay;
+    $("#btn-grownups").onclick = grownupsOverlay;
+  }
+  function grownupsOverlay() {
+    const d = E.coach(S).days;
+    const beeHint = d == null ? "Set the bee date to get a countdown plan"
+      : d < 0 ? "The bee date has passed: set the next one" : "Bee date, topics, voice, sync";
+    openDialog("For grown-ups", `
+      <h2>👪 For grown-ups</h2>
+      <div class="profile-list">
+        <button class="ghost profile-btn" data-pick="progress">📊 Progress<br><span class="note">What's mastered, what needs work, past mock bees</span></button>
+        <button class="ghost profile-btn" data-pick="settings">⚙️ Settings<br><span class="note">${beeHint}</span></button>
+      </div>`, (k) => (k === "progress" ? renderProgress() : renderSettings()));
   }
 
   // ---------- My Atlas: the mastery map ----------
@@ -471,6 +527,88 @@
     $("#atlas-world-line").textContent = `${wd[2] + wd[3]} of ${wd.reduce((a, b) => a + b, 0)} countries known · ${wd[3]} mastered`;
     $("#btn-back").onclick = renderHome;
     $("#btn-atlas-globe").onclick = () => renderGlobe({ back: renderAtlas });
+  }
+
+  // ---------- World Navigator: an old-map war room over everything Learn teaches ----------
+  let NAV_INDEX = null;
+  function navIndex() {
+    if (NAV_INDEX) return NAV_INDEX;
+    const factOf = new Map();
+    for (const f of Q.facts) if (f.item) factOf.set(f.item, f);
+    const items = [], prose = [];
+    for (const t of window.GEO_DATA.TOPICS) {
+      if (t.kind !== "items") continue;
+      for (const it of t.items) if (factOf.has(it)) items.push({ t, it, f: factOf.get(it) });
+      for (const sec of t.secs || []) for (const pg of sec.read || []) {
+        const o = typeof pg === "string" ? { p: pg } : pg;
+        prose.push({ t, sec, text: o.p, adv: !!o.adv });
+      }
+    }
+    return (NAV_INDEX = { items, prose });
+  }
+  const navRe = (term) => new RegExp("(^|[^\\p{L}])" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}])", "iu");
+  function navPlaceInfo(p) {
+    const X = navIndex();
+    const terms = [p.n, ...(p.al || [])].filter((x) => x && x.length > 2);
+    const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const res = terms.map((t) => navRe(strip(t)));
+    const hit = (s) => res.some((r) => r.test(strip(s)));
+    const keys = new Set(terms.map((t) => Q.normalize(t)));
+    const strong = [], weak = [];
+    for (const x of X.items) {
+      if (x.it.adv && !(S.settings && S.settings.advanced)) continue;
+      if (keys.has(Q.normalize(x.it.a))) strong.push(x);
+      else if (hit(x.it.q)) weak.push(x);
+    }
+    const facts = strong.concat(weak);
+    const adv = S.settings && S.settings.advanced;
+    const pages = [];
+    for (const pr of X.prose) {
+      if (pr.adv && !adv) continue;
+      const sents = pr.text.match(/[^.!]+[.!]+(\s|$)/g) || [pr.text];
+      const i = sents.findIndex((s) => hit(s));
+      if (i < 0) continue;
+      const text = sents.slice(i, i + 2).join("").trim();
+      const own = navRe(strip(p.n)).test(strip(sents[i]));
+      pages.push({ pr, text, own, first: i === 0 });
+    }
+    pages.sort((a, b) => (b.own - a.own) || (b.first - a.first));
+    const out = pages.slice(0, 2).map((x) => {
+      const pi = learnBook(x.pr.t.id).pages.findIndex((pg) => pg.prose === x.pr.text);
+      return { text: x.text, topic: x.pr.t.id, page: Math.max(0, pi), chapter: x.pr.t.name };
+    });
+    const ids = facts.map((x) => x.f.id);
+    return {
+      level: atlasLevel(ids), ids,
+      facts: facts.slice(0, 4).map((x) => ({ q: x.it.q, a: x.it.a, x: x.it.x })),
+      pages: out,
+    };
+  }
+  let navView = null;
+  function renderNavigator(o) {
+    o = o || {};
+    if (!window.Navigator || !window.GEO_PLACES) return renderGlobe(o);
+    show("#screen-learn");
+    $("#screen-learn").innerHTML = `
+      <div class="quiz-top nav-top">
+        <button class="icon-btn" id="btn-back">← Back</button>
+        <span class="stat">🧭 World Navigator</span>
+        <button class="icon-btn small" id="btn-nav-globe">🌍 Simple globe</button>
+      </div>
+      <div id="navigator"></div>`;
+    $("#btn-back").onclick = o.back || renderHome;
+    $("#btn-nav-globe").onclick = () => renderGlobe({ back: () => renderNavigator(o) });
+    navView = window.Navigator.create($("#navigator"), {
+      country: countryOf,
+      countryLevel: (n) => (countryOf(n) ? globeLevel(n) : 0),
+      countryPage: (n) => Math.max(0, learnBook("worldmap").pages.findIndex((pg) => pg.fact && pg.fact.id === "wm:" + n)),
+      placeInfo: navPlaceInfo,
+      flagHTML: (c) => (c ? mediaHTML({ type: "flag", code: Q.flagCode(c.f), emoji: c.f }, false) : ""),
+      onRead: (topic, page) => { atlasReturn = false; renderLearnDeck(topic, page); },
+      speak: (t) => forceSpeak(t),
+      notePlace: (inf) => { inf.ids.slice(0, 3).forEach((id) => E.noteSeen(S, id)); save(); },
+    });
+    if (o.focus) navView.flyToPlace(o.focus);
   }
 
   // ---------- the Globe: spin it, tap a country, play Find it ----------
@@ -686,17 +824,12 @@
   function stickersOverlay() {
     const owned = S.stickers || [];
     const total = E.STICKERS.length;
-    const el = document.createElement("div");
-    el.className = "celebrate-overlay";
-    el.innerHTML = `<div class="celebrate-box">
+    openDialog("Sticker book", `
       <h2>🎒 Sticker book</h2>
-      <p class="muted">${owned.length} of ${total} collected — win rounds & daily quests to earn more!</p>
+      <p class="muted">${owned.length} of ${total} collected. Win rounds and daily quests to earn more!</p>
       <div class="sticker-grid">
-        ${E.STICKERS.map((s) => `<span class="sticker ${owned.includes(s) ? "" : "locked"}">${owned.includes(s) ? s : "❔"}</span>`).join("")}
-      </div>
-      <p class="muted">tap to close</p></div>`;
-    el.onclick = () => el.remove();
-    document.body.appendChild(el);
+        ${E.STICKERS.map((s) => `<span class="sticker ${owned.includes(s) ? "" : "locked"}" ${owned.includes(s) ? "" : 'aria-label="not earned yet"'}>${owned.includes(s) ? s : "❔"}</span>`).join("")}
+      </div>`);
   }
 
   // ---------- learn mode (curriculum browser) ----------
@@ -846,6 +979,7 @@
   // Chapter cover: illustration, explanation, and a table of contents.
   function renderLearnCover(topicId) {
     const t = window.GEO_DATA.TOPICS.find((x) => x.id === topicId);
+    notePlay("learn", topicId);
     const book = learnBook(topicId);
     const total = book.pages.length;
     const chapterNo = E.enabledTopics(S).findIndex((x) => x.id === topicId) + 1;
@@ -1033,26 +1167,28 @@
     $("#btn-back-topics").onclick = renderLearnTopics;
   }
 
-  function writtenBeePicker() {
-    const el = document.createElement("div");
-    el.className = "celebrate-overlay";
-    el.innerHTML = `<div class="celebrate-box">
-      <h2>📝 Pick your mock exam</h2>
+  // Practice the Bee: every bee format in one place, grouped by what the
+  // child actually does: say answers out loud, or write them down.
+  function beePicker() {
+    const opt = (k, cls, title, note) =>
+      `<button class="${cls} profile-btn" data-pick="${k}">${title}<br><span class="note">${note}</span></button>`;
+    openDialog("Practice the Bee", `
+      <h2>🐝 Practice the Bee</h2>
+      <h3 class="pick-h">🎤 Say it out loud</h3>
       <div class="profile-list">
-        <button class="green profile-btn" data-kind="nsf">🏫 NSF Mock — 25 questions<br><span class="note" style="color:inherit">+1 per correct, no penalty · 30-minute timer. Always guess!</span></button>
-        <button class="green profile-btn" data-kind="buzzer">🛎️ Regional Buzzer Round — like the real Dec 5 bee<br><span class="note" style="color:inherit">Clue paragraphs read aloud · buzz early · race to 5 right</span></button>
-        <button class="violet profile-btn" data-kind="final">🏆 Final Round — finals-style scoring<br><span class="note" style="color:inherit">Harder tossups · 6 points for a power buzz in the first clue · −2 for a wrong early buzz · race to 50</span></button>
-        <button class="violet profile-btn" data-kind="iac">🧾 Geography Championships Written Exam<br><span class="note" style="color:inherit">40 questions · 35 min · +2 / −1 · numbered maps · written-answer practice</span></button>
+        ${opt("buzzer", "amber", "🛎️ Buzzer Round", "I read clues. Buzz in when you know it! First to 5 right.")}
+        ${opt("final", "amber", "🏆 Final Round", "Harder clues. Buzz early for big points, but a wrong early buzz loses some.")}
+        ${opt("oral", "amber", "🎤 Say-it Bee", "I ask, you say or type the answer. Three misses and it's over.")}
       </div>
-      <p class="muted" style="margin-top:10px">tap outside to cancel</p></div>`;
-    el.onclick = (e) => {
-      const b = e.target.closest(".profile-btn");
-      el.remove();
-      if (b && (b.dataset.kind === "buzzer" || b.dataset.kind === "final")) startBuzzer(b.dataset.kind === "final" ? "final" : "regional");
-      else if (b && b.dataset.kind === "iac") renderExamHome();
-      else if (b) startBee(b.dataset.kind);
-    };
-    document.body.appendChild(el);
+      <h3 class="pick-h">✏️ Write it down</h3>
+      <div class="profile-list">
+        ${opt("nsf", "violet", "✏️ Quick Written Test", "25 questions in 30 minutes. A point for each right one, so always guess!")}
+        ${opt("exam", "violet", "📋 Championships Test", "40 questions in 35 minutes, with numbered maps and written answers.")}
+      </div>`, (k) => {
+      if (k === "buzzer" || k === "final") startBuzzer(k === "final" ? "final" : "regional");
+      else if (k === "exam") renderExamHome();
+      else startBee(k);
+    });
   }
 
   // ---------- Geography Championships written exam (USGC style) ----------
@@ -1086,6 +1222,7 @@
 
   function renderExamHome() {
     abortActivity();
+    notePlay("exam");
     show("#screen-exam");
     const U = window.GEO_USGC, seen = usgcSeen();
     const hist = usgcHistory().slice(-6).reverse();
@@ -1107,10 +1244,10 @@
     $("#screen-exam").innerHTML = `
       <div class="quiz-top">
         <button class="icon-btn" id="btn-exam-back">← Home</button>
-        <span class="stat">🧾 Written Exam</span><span></span>
+        <span class="stat">📋 Championships Test</span><span></span>
       </div>
       <div class="card hero">
-        <div class="mascot">🧾</div>
+        <div class="mascot">📋</div>
         <h1>Geography Championships Written Exam</h1>
         <p class="muted">Practice for IAC's written exam, 4th Grade and Under.</p>
         <ul class="exam-facts">
@@ -1244,7 +1381,7 @@
         <h1>${x.right} / ${x.qs.length} right</h1>
         <p class="summary-line">${esc(x.title)}</p>
         ${x.misses.length ? `<button class="big amber" id="btn-study-again">🔁 Try my ${x.misses.length} misses again</button>` : ""}
-        <button class="big green" id="btn-study-back">🧾 Back to the Written Exam</button>
+        <button class="big green" id="btn-study-back">📋 Back to the Championships Test</button>
       </div>`;
     if (x.right === x.qs.length) confetti(16);
     const again = $("#btn-study-again");
@@ -1322,7 +1459,7 @@
     show("#screen-exam");
     $("#screen-exam").innerHTML = `
       <div class="card hero">
-        <div class="mascot">${pts >= max * 0.6 ? "🏅" : "🧾"}</div>
+        <div class="mascot">${pts >= max * 0.6 ? "🏅" : "📋"}</div>
         <h1>${pts} / ${max} points</h1>
         ${timeUp ? `<p class="muted">⏱ Time ran out. Unanswered questions count as blank.</p>` : ""}
         <div class="counts">${c} right (+${2 * c}) · ${w} wrong (−${w}) · ${blank} blank · time ${fmtTime(secs)} of ${fmtTime(x.plan.timeLimit)}</div>
@@ -1335,7 +1472,7 @@
       <div class="card">
         <div class="row">
           ${missed.length ? `<button class="big amber" id="btn-usgc-drill">🎯 Study my ${missed.length} misses</button>` : ""}
-          <button class="big green" id="btn-exam-again">🧾 Written Exam</button>
+          <button class="big green" id="btn-exam-again">📋 Championships Test</button>
           <button class="big ghost" id="btn-exam-home">🏠 Home</button>
         </div>
       </div>
@@ -1671,6 +1808,7 @@
     nextStep();
   }
   function startBee(kind) {
+    if (LAST_PLAY[kind]) notePlay(kind);
     act = { kind, plan: E.beePlan(kind, S) };
     if (act.plan.timeLimit) {
       act.deadline = Date.now() + act.plan.timeLimit * 1000;
@@ -2142,7 +2280,7 @@
       if (p.correct >= 12) { confetti(30); sndLevel(); }
       html = `
         <div class="mascot">🎤</div>
-        <h1>${p.strikes >= 3 ? "Three strikes — good try!" : "Oral Bee done!"}</h1>
+        <h1>${p.strikes >= 3 ? "Three strikes — good try!" : "Say-it Bee done!"}</h1>
         <p class="summary-line">${p.correct} correct answer${p.correct === 1 ? "" : "s"}${p.clueBonus ? ` &nbsp;·&nbsp; 🕵️ +${p.clueBonus} mystery bonus` : ""}</p>
         <p class="muted">Spoken answers with a 30-second clock, plus mystery-clue questions — answer early for bigger bonuses, just like the buzzer rounds.</p>
         <p class="summary-line">🏅 Best: ${S.best.oral} &nbsp;·&nbsp; +${bonus} XP</p>
@@ -2196,7 +2334,7 @@
     const recent = S.log.slice(-7).map((e) =>
       `<div class="counts">${esc(e.d)}: ${esc(e.c)}/${esc(e.a)} correct</div>`).join("") || `<div class="counts">No sessions yet.</div>`;
     // every mock attempt, newest first (s.mocks), so a parent sees a trend
-    const KIND = { buzzer: "🛎️ Buzzer round", final: "🏆 Final round", iac: "🌎 ORQE-style exam", exam25: "🌎 Half ORQE-style exam", usgc40: "🧾 Championships written exam", usgc20: "🧾 Half Championships exam", nsf: "🏫 NSF mock", oral: "🎤 Oral bee" };
+    const KIND = { buzzer: "🛎️ Buzzer round", final: "🏆 Final round", iac: "🌎 ORQE-style exam", exam25: "🌎 Half ORQE-style exam", usgc40: "📋 Championships written exam", usgc20: "📋 Half Championships exam", nsf: "✏️ Quick written test", oral: "🎤 Say-it bee" };
     const mockRow = (m) => {
       const when = new Date(m.at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
       const res = m.kind === "final"
