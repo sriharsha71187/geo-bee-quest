@@ -7894,5 +7894,97 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "It is about 500 miles wide.",
   "redset": ""
+ },
+ {
+  "id": "us-lake-erie",
+  "region": "us",
+  "cat": "lake",
+  "clues": [
+   "In 1813, Oliver Hazard Perry won a famous sea battle on this water and wrote, 'We have met the enemy and they are ours.'",
+   "It is the shallowest of its group of five, so it warms up fastest in summer and freezes over most easily in winter. Cleveland and Buffalo sit on its shore.",
+   "For the point, name this Great Lake whose water rushes down the Niagara River into Lake Ontario."
+  ],
+  "a": "Lake Erie",
+  "alt": [
+   "Erie"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Its western end is so shallow that it averages only about 25 to 30 feet deep.",
+  "redset": ""
+ },
+ {
+  "id": "canada-great-slave-lake",
+  "region": "canada",
+  "cat": "lake",
+  "clues": [
+   "An arm of this water called Christie Bay plunges more than 2,000 feet down, the deepest spot of any lake in North America.",
+   "Yellowknife, the capital of the Northwest Territories, sits on its northern shore, and the mighty Mackenzie River flows out of it toward the Arctic Ocean.",
+   "For the point, name this lake in northern Canada, the smaller neighbor of Great Bear Lake."
+  ],
+  "a": "Great Slave Lake",
+  "alt": [
+   "Great Slave"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is even deeper than Lake Superior, the deepest of the Great Lakes.",
+  "redset": ""
+ },
+ {
+  "id": "canada-lake-winnipeg",
+  "region": "canada",
+  "cat": "lake",
+  "clues": [
+   "Its name comes from Cree words meaning 'muddy water,' and its only way out is the Nelson River, which flows north to Hudson Bay.",
+   "The Red River and the Saskatchewan River both empty into this long, narrow lake in the middle of the prairies.",
+   "For the point, name this big lake in Manitoba that shares its name with the province's capital city."
+  ],
+  "a": "Lake Winnipeg",
+  "alt": [
+   "Winnipeg"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is so big that waves on it can feel like waves on the sea.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-samoa",
+  "region": "oceania",
+  "cat": "country",
+  "clues": [
+   "The author of 'Treasure Island,' Robert Louis Stevenson, lived his last years here and is buried on top of Mount Vaea.",
+   "In 2011 this island nation jumped to the other side of the International Date Line, so the date December 30 was skipped there completely.",
+   "For the point, name this Pacific country, once called Western Samoa, whose capital is Apia."
+  ],
+  "a": "Samoa",
+  "alt": [
+   "Independent State of Samoa",
+   "Western Samoa"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its neighbor American Samoa stayed on the other side of the Date Line, so the two are now a whole day apart.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-tonga",
+  "region": "oceania",
+  "cat": "country",
+  "clues": [
+   "In January 2022, an undersea volcano here blew up in the biggest eruption of this century, sending waves across the whole Pacific.",
+   "Captain James Cook named these islands the Friendly Islands, and they are the only Pacific island nation that was never made a colony.",
+   "For the point, name this Polynesian kingdom whose capital is Nukualofa."
+  ],
+  "a": "Tonga",
+  "alt": [
+   "Kingdom of Tonga",
+   "Friendly Islands"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Tonga still has a king today, the only monarchy left among the Pacific island countries.",
+  "redset": ""
  }
 ];
