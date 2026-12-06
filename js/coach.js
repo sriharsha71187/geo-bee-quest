@@ -15,12 +15,14 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-05",
+  updated: "2026-12-06",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
-  // May 27-31, 2027, Hyatt Regency Orlando (Geography Bee day not yet posted,
-  // so aim at the first day).
-  target: { date: "2027-05-27", name: "Nationals in Orlando" },
+  // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
+  // National Geography Bee prelim blocks on Fri May 28 and Sat May 29 (block
+  // assigned after registration closes), 2nd-grade-and-younger semis and
+  // finals Sun May 30; aim at the first possible prelim day.
+  target: { date: "2027-05-28", name: "Nationals in Orlando" },
   mockShift: 1,
   focusTopics: ["capitals", "worldphys", "worldmap", "regions", "landmarks"],
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
