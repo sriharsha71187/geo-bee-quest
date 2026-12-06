@@ -277,6 +277,99 @@
     });
   }
 
+  // ---------- family login ----------
+  // A fresh device opens here: a grown-up signs in (or creates the family
+  // account) so every explorer's progress lives in that family's own cloud
+  // rows. "Play without an account" keeps everything on this device only.
+  function renderLogin(fromSettings) {
+    show("#screen-welcome");
+    const hasLocal = window.Sync.meta().profiles.length > 0;
+    $("#screen-welcome").innerHTML = `
+      <div class="card hero login-card">
+        <div class="mascot bounce">🌍</div>
+        <h1 class="brand-title">GeoBee Quest</h1>
+        <p class="muted">Grown-ups: sign in to your family account. Each family's explorers and progress are private to that account and follow you to every device.</p>
+        <form id="login-form" class="login-form" autocomplete="on">
+          <div class="field"><label for="login-email">Parent email</label>
+            <input id="login-email" type="email" autocomplete="username" required /></div>
+          <div class="field"><label for="login-pass">Password</label>
+            <input id="login-pass" type="password" autocomplete="current-password" minlength="6" required /></div>
+          <button class="big green" id="btn-login" type="submit">Sign in</button>
+          <button class="big ghost" id="btn-login-new" type="button">Create a family account</button>
+        </form>
+        <p class="note" id="login-msg" aria-live="polite">${hasLocal ? "Explorers already on this device will be saved into the account." : "New here? Create the account once, then sign in with it on each device."}</p>
+        <button class="link-btn" id="btn-login-skip" type="button">${fromSettings ? "← Back" : hasLocal ? "Keep playing without an account" : "Play on this device without an account"}</button>
+      </div>`;
+    const msg = (t, warn) => { $("#login-msg").innerHTML = `<span class="${warn ? "sync-warn" : "sync-ok"}">${esc(t)}</span>`; };
+    const creds = () => {
+      const email = $("#login-email").value.trim(), pass = $("#login-pass").value;
+      if (!email || !/@/.test(email)) { $("#login-email").focus(); msg("Type the parent email.", true); return null; }
+      if (pass.length < 6) { $("#login-pass").focus(); msg("The password needs at least 6 characters.", true); return null; }
+      return [email, pass];
+    };
+    const busy = (on) => { $("#btn-login").disabled = on; $("#btn-login-new").disabled = on; };
+    $("#login-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const c = creds(); if (!c) return;
+      busy(true); msg("Signing in…");
+      try { await window.Sync.signIn(c[0], c[1]); await afterSignIn(); }
+      catch (err) { busy(false); msg(/invalid/i.test(err.message) ? "That email and password don't match an account." : err.message, true); }
+    };
+    $("#btn-login-new").onclick = async () => {
+      const c = creds(); if (!c) return;
+      busy(true); msg("Creating your family account…");
+      try {
+        const d = await window.Sync.signUp(c[0], c[1]);
+        if (d.access_token) await afterSignIn();
+        else { busy(false); msg("Account created. Check that email for a confirmation link, then come back and sign in."); }
+      } catch (err) { busy(false); msg(err.message, true); }
+    };
+    $("#btn-login-skip").onclick = () => {
+      if (S) return fromSettings ? renderSettings() : renderHome();
+      const m = window.Sync.meta();
+      if (m.profiles.length) return switchProfile(m.active || m.profiles[0].id);
+      renderWelcome(false);
+    };
+  }
+  async function afterSignIn() {
+    // bring down this family's explorers that this device doesn't have yet
+    const cloud = await window.Sync.fetchCloudProfiles().catch(() => []);
+    const m = window.Sync.meta();
+    for (const cp of cloud) if (!m.profiles.some((p) => p.id === cp.id)) m.profiles.push(cp);
+    if (!m.profiles.some((p) => p.id === m.active)) m.active = m.profiles.length ? m.profiles[0].id : null;
+    window.Sync.saveMeta(m);
+    if (!m.profiles.length) return renderWelcome(false);
+    // loads + merges the active explorer with its cloud row, then pushes it
+    // (this is also what uploads explorers that were device-only until now)
+    const others = m.profiles.filter((p) => p.id !== m.active).map((p) => p.id);
+    for (const id of others) {
+      const local = window.Sync.readState(id);
+      if (local) window.Sync.load(id).catch(() => {});
+    }
+    await switchProfile(m.active);
+    if (m.profiles.length > 1 && S) profileOverlay();
+  }
+  function signOutFlow() {
+    openDialog("Sign out?", `
+      <h2>Sign out? 👋</h2>
+      <p>Everyone's progress stays saved in the family account. This device forgets it until someone signs in again.</p>
+      <div class="profile-list">
+        <button class="berry profile-btn" data-pick="out">Sign out of this device</button>
+        <button class="ghost profile-btn" data-pick="stay">Cancel</button>
+      </div>`, async (pick) => {
+      if (pick !== "out") return;
+      abortActivity();
+      try { if (S && PID) await window.Sync.flush(S, PID); }
+      catch (e) {
+        return openDialog("Offline", `<h2>Can't reach the cloud 📡</h2><p>The latest answers haven't been saved to the account yet, so this device can't sign out right now. Try again when you're online.</p>`);
+      }
+      S = null; PID = null;
+      window.Sync.signOut();
+      window.Sync.clearLocal();
+      renderLogin(false);
+    });
+  }
+
   // ---------- welcome ----------
   function renderWelcome(addingProfile) {
     show("#screen-welcome");
@@ -297,7 +390,10 @@
         </div>
         <button class="big green" id="btn-welcome-go">Let's go! 🚀</button>
         ${addingProfile ? `<button class="big ghost" id="btn-welcome-cancel">Cancel</button>` : ""}
+        ${!addingProfile && window.Sync.getStatus().configured && !window.Sync.isSignedIn() ? `<button class="link-btn" id="btn-welcome-login" type="button">Grown-ups: sign in to your family account</button>` : ""}
       </div>`;
+    const wl = $("#btn-welcome-login");
+    if (wl) wl.onclick = () => renderLogin(false);
     let avatar = AVATARS[0];
     $("#avatar-grid").onclick = (e) => {
       const b = e.target.closest(".avatar-pick");
@@ -2469,20 +2565,16 @@
     let syncBody;
     if (!st.configured) {
       syncBody = `<p class="note">To sync between devices: create a free Supabase project, run <b>supabase/schema.sql</b>, and paste your project URL + anon key into <b>js/config.js</b>. Until then, progress stays on this device (use Backup below to move it by hand).</p>`;
-    } else if (st.signedIn) {
+    } else if (window.Sync.isSignedIn()) {
       syncBody = `
         <p class="sync-ok">✔ Signed in as ${esc(st.email)}</p>
-        <p class="note">${st.lastSync ? "Last sync: " + new Date(st.lastSync).toLocaleTimeString() : "Will sync after the next answer."}</p>
+        <p class="note">${st.lastSync ? "Last sync: " + new Date(st.lastSync).toLocaleTimeString() : "Will sync after the next answer."} Every explorer in this family account is saved to the cloud and only this account can see them.</p>
         <button class="berry" id="btn-signout">Sign out</button>`;
     } else {
       syncBody = `
-        <div class="field"><label>Parent email</label><input id="sync-email" type="email" autocomplete="username" /></div>
-        <div class="field"><label>Password</label><input id="sync-pass" type="password" autocomplete="current-password" /></div>
-        <div class="row">
-          <button class="green" id="btn-signin">Sign in</button>
-          <button class="ghost" id="btn-signup">Create account</button>
-        </div>
-        <p class="note" id="sync-msg">One account for the family — sign in once on each device and every explorer's progress merges automatically.</p>`;
+        <p class="sync-warn">⚠ Not signed in: progress is only on this device.</p>
+        <p class="note">Sign in (or create the family account) to save every explorer's progress and use it on other devices.</p>
+        <button class="green" id="btn-goto-login">☁️ Sign in or create a family account</button>`;
     }
     show("#screen-settings");
     $("#screen-settings").innerHTML = `
@@ -2510,6 +2602,8 @@
         <div class="field"><label>Bee date</label><input id="set-beedate" type="date" value="${esc(S.settings.beeDate || "")}" /></div>
         <p class="muted">📅 NSF regional bees run in late March–April (2026: Week 1 March 28–29, register by March 16; Week 2 from April 25, register by April 13). Registration opens each January at northsouth.org.</p>
         <p class="note">Setting a date turns on the countdown coach: a daily plan that paces new material to finish ~10 days before the bee, leaving pure review time.</p>
+        <div class="toggle-row"><span class="t-label">🧑‍🏫 Follow the nightly coach plan</span><label class="switch"><input type="checkbox" id="tg-coachplan" ${S.settings.coachPlan ? "checked" : ""}/><span></span></label></div>
+        <p class="note">The nightly coach plan is written for one child (it can set the bee date and make mocks harder). Leave it off for other explorers.</p>
       </div>
       <div class="card">
         <h2>Topics</h2>
@@ -2549,6 +2643,7 @@
     $("#tg-speech").onchange = (e) => { S.settings.speech = e.target.checked; touchSettings(); };
     wireVoiceField();
     $("#tg-typed").onchange = (e) => { S.settings.typed = e.target.checked; touchSettings(); };
+    $("#tg-coachplan").onchange = (e) => { S.settings.coachPlan = e.target.checked; touchSettings(); };
     $("#tg-advanced").onchange = (e) => {
       S.settings.advanced = e.target.checked;
       touchSettings();
@@ -2562,36 +2657,9 @@
       };
     });
     const so = $("#btn-signout");
-    if (so) so.onclick = () => { window.Sync.signOut(); renderSettings(); };
-    const si = $("#btn-signin"), su = $("#btn-signup");
-    if (si) {
-      const msg = (t, warn) => { $("#sync-msg").innerHTML = `<span class="${warn ? "sync-warn" : "sync-ok"}">${esc(t)}</span>`; };
-      si.onclick = async () => {
-        try {
-          msg("Signing in…");
-          await window.Sync.signIn($("#sync-email").value.trim(), $("#sync-pass").value);
-          // pull any profiles that exist in the cloud but not on this device
-          const cloudProfiles = await window.Sync.fetchCloudProfiles().catch(() => []);
-          const m = window.Sync.meta();
-          for (const cp of cloudProfiles) {
-            if (!m.profiles.some((p) => p.id === cp.id)) m.profiles.push(cp);
-          }
-          window.Sync.saveMeta(m);
-          const merged = await window.Sync.load(PID);
-          if (merged) S = E.migrate(merged);
-          flush();
-          renderSettings();
-        } catch (e) { msg(e.message, true); }
-      };
-      su.onclick = async () => {
-        try {
-          msg("Creating account…");
-          const d = await window.Sync.signUp($("#sync-email").value.trim(), $("#sync-pass").value);
-          if (d.access_token) { flush(); renderSettings(); }
-          else msg("Check your email to confirm the account, then sign in here.", false);
-        } catch (e) { msg(e.message, true); }
-      };
-    }
+    if (so) so.onclick = signOutFlow;
+    const gl = $("#btn-goto-login");
+    if (gl) gl.onclick = () => { applySettings(); renderLogin(true); };
     $("#btn-export").onclick = () => {
       const code = window.Sync.exportCode(S);
       $("#backup-box").value = code;
@@ -2658,7 +2726,10 @@
   // ---------- boot ----------
   (async function boot() {
     const m = window.Sync.meta();
-    if (!m.profiles.length) return renderWelcome(false);
+    if (!m.profiles.length) {
+      if (window.Sync.getStatus().configured && !window.Sync.isSignedIn()) return renderLogin(false);
+      return afterSignIn().catch(() => renderWelcome(false));
+    }
     PID = m.active || m.profiles[0].id;
     let loaded = null;
     try { loaded = await window.Sync.load(PID); } catch (e) { loaded = window.Sync.readState(PID); }

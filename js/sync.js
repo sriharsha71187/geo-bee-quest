@@ -192,7 +192,25 @@ window.Sync = (function () {
     // pending timer can overwrite this flush (e.g. resurrect a reset)
     clearTimeout(pushTimer);
     writeState(state, profileId);
-    if (status.configured && auth()) pushCloud(state, profileId).catch(() => {});
+    if (status.configured && auth()) {
+      const p = pushCloud(state, profileId);
+      p.catch(() => {});
+      return p;
+    }
+    return Promise.resolve();
+  }
+  function isSignedIn() { return !!(status.configured && auth()); }
+  // Remove every explorer's progress from this device (used at sign-out, so a
+  // shared or borrowed device doesn't keep the family's data). The cloud copy
+  // is untouched.
+  function clearLocal() {
+    clearTimeout(pushTimer);
+    const drop = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k === LS_META || k === LS_STATE || k.indexOf(LS_STATE + ".") === 0)) drop.push(k);
+    }
+    drop.forEach((k) => localStorage.removeItem(k));
   }
 
   // Manual backup codes (works with no account at all)
@@ -212,7 +230,7 @@ window.Sync = (function () {
   });
 
   return {
-    meta, saveMeta, load, save, flush, readState,
+    meta, saveMeta, load, save, flush, readState, clearLocal, isSignedIn,
     signUp, signIn, signOut, getStatus, onChange,
     fetchCloudProfiles, exportCode, importCode,
   };

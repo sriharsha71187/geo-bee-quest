@@ -126,7 +126,7 @@ window.Buzzer = (function () {
     if (!pool.length) return null;
     R.need = R.need || areaNeed(seen);
     const now = Date.now();
-    const cb = (window.GBQ_COACH && window.GBQ_COACH.buzz) || {};
+    const cb = window.Engine.coachPlan(s).buzz || {};
     // the Final Round reads a level above his usual buzzer target, favouring
     // the longer four-clue tossups that have a real (+) and (*) zone
     const target = isFinal() ? Math.min(5, Math.max(3, (cb.targetTier || 3) + 1)) : cb.targetTier || 3;
@@ -197,7 +197,7 @@ window.Buzzer = (function () {
       <div class="card buzz-card">
         <div class="mascot">🛎️</div>
         <h1>Regional Buzzer Round</h1>
-        <p>This is how the real bee on <b>December 5</b> works.</p>
+        <p>This is how the buzzer rounds at a real IAC bee work.</p>
         <ul class="buzz-rules">
           <li>I read a clue paragraph. The <b>hardest</b> clues come first.</li>
           <li>Tap <b>BUZZ</b> (or press Space) as soon as you know it.</li>

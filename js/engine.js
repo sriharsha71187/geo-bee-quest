@@ -68,7 +68,7 @@ window.Engine = (function () {
       v: 1, name: "", avatar: "🌍", created: Date.now(), metaUpdated: Date.now(),
       // read-aloud ON by default: question stems read at about grade 5, so
       // without audio a 2nd grader is tested on reading, not geography
-      settings: { sound: true, speech: true, typed: false, advanced: false, topics: enabled, beeDate: null, beeName: "" },
+      settings: { sound: true, speech: true, typed: false, advanced: false, topics: enabled, beeDate: null, beeName: "", coachPlan: false },
       topics, facts: {},
       xp: 0, badges: [], best: { written: null, oral: null, nsf: null, iac: null },
       totals: { answered: 0, correct: 0, bestStreak: 0 },
@@ -162,7 +162,7 @@ window.Engine = (function () {
   // without anyone touching Settings on the child's device. A grown-up can
   // still set any future date in Settings; that is never overwritten.
   function rollTarget(s) {
-    const t = coachPlan().target;
+    const t = coachPlan(s).target;
     if (!t || !t.date || !(daysUntil(t.date) >= 0)) return;
     const own = daysUntil(s.settings.beeDate);
     if (own !== null && own >= 0) return;
@@ -177,6 +177,11 @@ window.Engine = (function () {
     s.topics = s.topics || {};
     s.settings = s.settings || {};
     s.settings.topics = s.settings.topics || {};
+    // js/coach.js is one child's plan (written nightly for the family that set
+    // up the coaching job). States saved before this flag existed belong to
+    // that family, so they keep it; every explorer created since starts off
+    // and a grown-up can turn it on in Settings.
+    if (s.settings.coachPlan === undefined) s.settings.coachPlan = true;
     rollTarget(s);
     for (const t of window.GEO_DATA.TOPICS) {
       if (!s.topics[t.id]) s.topics[t.id] = { tier: t.startTier || 1 };
@@ -406,9 +411,12 @@ window.Engine = (function () {
   // reviews the child's progress). All fields optional; absent = app default.
   //   focusTopics: [topicId]   new material comes from these about half the time
   //   tierFloor / tierCap: {topicId: 1..5}   clamp the difficulty for new facts
-  function coachPlan() { return (typeof window !== "undefined" && window.GBQ_COACH) || {}; }
-  function coachTier(tid, tier) {
-    const c = coachPlan();
+  function coachPlan(s) {
+    if (!s || !s.settings || !s.settings.coachPlan) return {};
+    return (typeof window !== "undefined" && window.GBQ_COACH) || {};
+  }
+  function coachTier(s, tid, tier) {
+    const c = coachPlan(s);
     const lo = (c.tierFloor || {})[tid], hi = (c.tierCap || {})[tid];
     if (lo) tier = Math.max(tier, lo);
     if (hi) tier = Math.min(tier, hi);
@@ -418,7 +426,7 @@ window.Engine = (function () {
   function pickNew(s, askedSet, tierOffset, topicList, opts) {
     let topics = needOrder(s, topicList || enabledTopics(s));
     if (!topics.length) return null;
-    const focus = coachPlan().focusTopics || [];
+    const focus = coachPlan(s).focusTopics || [];
     if (focus.length && Math.random() < 0.5) {
       const f = topics.filter((t) => focus.includes(t.id));
       if (f.length) topics = f.concat(topics.filter((t) => !focus.includes(t.id)));
@@ -430,7 +438,7 @@ window.Engine = (function () {
     // first for hot learners so an advanced kid isn't fed warm-ups.
     for (let k = 0; k < topics.length; k++) {
       const t = topics[k];
-      const base = coachTier(t.id, s.topics[t.id].tier || 1);
+      const base = coachTier(s, t.id, s.topics[t.id].tier || 1);
       const maxTier = Math.min(5, base + tierOffset);
       if (tierOffset > 0 && maxTier <= base) continue;
       const pool = topicFacts(s, t.id)
@@ -636,7 +644,7 @@ window.Engine = (function () {
     const topics = enabledTopics(s).map((t) => t.id);
     if (opts && opts.exam) {
       const n = opts.n || 50;
-      const shift = Math.max(0, Math.min(2, coachPlan().mockShift || 0));
+      const shift = Math.max(0, Math.min(2, coachPlan(s).mockShift || 0));
       const tiers = Array.from({ length: n }, (_, i) => Math.min(5, IAC_TIERS[Math.floor((i * IAC_TIERS.length) / n)] + shift));
       const mix = mixSchedule(topics, n, EXAM_MIX);
       return {
@@ -651,7 +659,7 @@ window.Engine = (function () {
     else tiers = [1,1,2,2,2,3,3,3,3,4,4,4,5,5,5];
     // coach.js mockShift: lift every mock question this many levels
     // (Nationals sets run harder than regional ones)
-    const shift = Math.max(0, Math.min(2, coachPlan().mockShift || 0));
+    const shift = Math.max(0, Math.min(2, coachPlan(s).mockShift || 0));
     if (shift) tiers = tiers.map((t) => Math.min(5, t + shift));
     return {
       kind, tiers, i: 0, score: 0, correct: 0, strikes: 0,
@@ -978,6 +986,6 @@ window.Engine = (function () {
     placementPlan, placementNext, placementRecord, placementFinish,
     beePlan, beeNext, beeRecord, beeFinish,
     topicSummary, dueCount, mergeState, factLabel, topicKnown, topicFacts, migrate,
-    awardSticker, dayStreak, questProgress, coach, noteSeen, solidKnown, dayKey, logMock, buzzRecord,
+    awardSticker, dayStreak, questProgress, coach, coachPlan, noteSeen, solidKnown, dayKey, logMock, buzzRecord,
   };
 })();

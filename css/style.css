@@ -919,3 +919,13 @@ body[data-screen="screen-home"] .sb-play { display: none; } /* home's mission ca
   .nav-mini svg { width: 96px; height: 50px; }
   .nav-banner h2 { font-size: .95rem; }
 }
+
+/* ---------- family login ---------- */
+.login-form { text-align: left; margin-top: 14px; }
+.login-form .big { width: 100%; margin-top: 8px; }
+.link-btn {
+  background: none; border: none; box-shadow: none; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 3px;
+  font-size: 0.95rem; margin-top: 10px; padding: 8px; cursor: pointer; opacity: 0.8;
+}
+.link-btn:hover, .link-btn:focus-visible { opacity: 1; }
