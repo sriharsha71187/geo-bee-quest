@@ -148,10 +148,27 @@ window.Engine = (function () {
   }
   // whole calendar days until the bee (0 on bee day itself, any hour)
   function daysToBee(s) {
-    if (!s.settings.beeDate) return null;
+    return daysUntil(s.settings.beeDate);
+  }
+  function daysUntil(dateStr) {
+    if (!dateStr) return null;
     const today = new Date(); today.setHours(12, 0, 0, 0);
-    const bd = new Date(s.settings.beeDate + "T12:00:00");
+    const bd = new Date(dateStr + "T12:00:00");
     return Math.round((bd - today) / 86400000);
+  }
+  // The coach's next competition (js/coach.js `target`). When the child's own
+  // bee date is empty or already past, roll it forward to that target so the
+  // countdown plan keeps working after a bee (Dec 2026 regional -> Nationals)
+  // without anyone touching Settings on the child's device. A grown-up can
+  // still set any future date in Settings; that is never overwritten.
+  function rollTarget(s) {
+    const t = coachPlan().target;
+    if (!t || !t.date || !(daysUntil(t.date) >= 0)) return;
+    const own = daysUntil(s.settings.beeDate);
+    if (own !== null && own >= 0) return;
+    s.settings.beeDate = t.date;
+    s.settings.beeName = t.name || "";
+    s.settingsUpdated = Date.now();
   }
 
   // Fill in anything a state saved by an older version is missing.
@@ -160,6 +177,7 @@ window.Engine = (function () {
     s.topics = s.topics || {};
     s.settings = s.settings || {};
     s.settings.topics = s.settings.topics || {};
+    rollTarget(s);
     for (const t of window.GEO_DATA.TOPICS) {
       if (!s.topics[t.id]) s.topics[t.id] = { tier: t.startTier || 1 };
       if (s.settings.topics[t.id] === undefined) s.settings.topics[t.id] = true;
@@ -618,7 +636,8 @@ window.Engine = (function () {
     const topics = enabledTopics(s).map((t) => t.id);
     if (opts && opts.exam) {
       const n = opts.n || 50;
-      const tiers = Array.from({ length: n }, (_, i) => IAC_TIERS[Math.floor((i * IAC_TIERS.length) / n)]);
+      const shift = Math.max(0, Math.min(2, coachPlan().mockShift || 0));
+      const tiers = Array.from({ length: n }, (_, i) => Math.min(5, IAC_TIERS[Math.floor((i * IAC_TIERS.length) / n)] + shift));
       const mix = mixSchedule(topics, n, EXAM_MIX);
       return {
         kind: "iac", exam: true, short: n < 50, tiers, i: 0, score: 0, correct: 0, strikes: 0,
@@ -630,6 +649,10 @@ window.Engine = (function () {
     if (kind === "nsf") tiers = [1,1,1,2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,5,5];
     else if (kind === "iac") tiers = [1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5];
     else tiers = [1,1,2,2,2,3,3,3,3,4,4,4,5,5,5];
+    // coach.js mockShift: lift every mock question this many levels
+    // (Nationals sets run harder than regional ones)
+    const shift = Math.max(0, Math.min(2, coachPlan().mockShift || 0));
+    if (shift) tiers = tiers.map((t) => Math.min(5, t + shift));
     return {
       kind, tiers, i: 0, score: 0, correct: 0, strikes: 0,
       // random starting topic — every mock opens differently

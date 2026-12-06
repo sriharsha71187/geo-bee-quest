@@ -9,13 +9,22 @@
  *   buzz.targetTier  1..5, the tossup level a buzzer round aims at
  *   buzz.regions     {region: weight}, >1 favours a region (asia, us, europe,
  *                    africa, latam, canada, oceania, world)
+ *   target       {date: "YYYY-MM-DD", name}: the next competition. When the
+ *                child's own bee date is empty or past, the app rolls it to this.
+ *   mockShift    0..2, lifts every mock/exam question this many levels
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-04",
-  focusTopics: ["capitals", "worldphys", "worldmap", "landmarks", "uslandmarks"],
-  tierFloor: { states: 4, usmap: 3 },
-  tierCap: { capitals: 3, worldphys: 3, worldmap: 5, uslandmarks: 3, usphys: 3, regions: 3, relate: 3, explorers: 2 },
-  buzz: { targetTier: 3, regions: { us: 1.2, oceania: 1.6, asia: 1.3, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.3 } },
-  note: "Bee day is tomorrow (Dec 5). Tonight's last final was 42 pts, 12 right and 5 wrong in 20, better than the earlier 10-wrong round. On bee day: a short warm-up only (a few Review cards), wait for the second clue unless sure, and have fun. No new material.",
+  updated: "2026-12-05",
+  // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
+  // Nationals and the 2028 International Geography Championships. Nationals:
+  // May 27-31, 2027, Hyatt Regency Orlando (Geography Bee day not yet posted,
+  // so aim at the first day).
+  target: { date: "2027-05-27", name: "Nationals in Orlando" },
+  mockShift: 1,
+  focusTopics: ["capitals", "worldphys", "worldmap", "regions", "landmarks"],
+  tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
+  tierCap: {},
+  buzz: { targetTier: 4, regions: { us: 1.1, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
+  note: "Retargeted to Nationals (May 27, 2027). Regional: 2nd place, prelims 7/2/8, so the strong final saved him and Round 2 is the gap. New material is back on daily, mocks run one level harder, buzzer rounds aim at level 4.",
 };
