@@ -811,3 +811,111 @@ body { overflow-x: hidden; }
 .profile-btn .note { color: inherit; font-weight: 600; font-size: 0.9rem; opacity: 1; }
 .quest-bar .bar { flex: 1 1 120px; margin: 0; }
 body[data-screen="screen-home"] .sb-play { display: none; } /* home's mission card already has it */
+
+/* ===================== World Navigator (old-map war room) ===================== */
+.nav-frame { --gold: #c9a24a; --gold-hi: #f3d98b; --wood: #2a1a0e; --parch: #f3e4c0; --ink: #3a2410;
+  position: relative; border-radius: 18px; padding: 10px 12px 12px;
+  background: radial-gradient(120% 90% at 50% 0%, #4a2f18 0%, #2a1a0e 55%, #180e06 100%);
+  border: 3px solid var(--gold); box-shadow: inset 0 0 0 2px #5a3b16, inset 0 0 40px rgba(0,0,0,.6), 0 18px 40px rgba(40,20,5,.35);
+  color: var(--parch); font-family: "Cinzel", "Palatino Linotype", Palatino, Georgia, serif; }
+.nav-frame::before, .nav-frame::after { content: "✦"; position: absolute; top: 4px; color: var(--gold-hi); font-size: 18px; text-shadow: 0 0 6px #000; }
+.nav-frame::before { left: 8px; } .nav-frame::after { right: 8px; }
+.nav-banner { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 8px; padding: 4px 26px;
+  width: fit-content; background: linear-gradient(#7a1f14, #5a140c); border: 2px solid var(--gold); border-radius: 4px;
+  box-shadow: 0 3px 0 #2a0904, inset 0 1px 0 rgba(255,255,255,.2); clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
+.nav-banner h2 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); text-shadow: 0 2px 0 #2a0904; }
+.nav-orn { color: var(--gold-hi); }
+.nav-res { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.nav-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  font: 600 .78rem "Cinzel", Georgia, serif; color: #cdbb93; background: linear-gradient(#3b2614, #24160a);
+  border: 1.5px solid #6b4c22; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); transition: transform .12s, border-color .12s, color .12s; }
+.nav-chip b { color: var(--gold-hi); font-size: .85rem; }
+.nav-chip small { font-size: .68rem; letter-spacing: .03em; }
+.nav-chip:not(.on) { opacity: .5; filter: grayscale(.8); }
+.nav-chip.on { border-color: var(--gold); color: var(--parch); }
+.nav-chip:hover { transform: translateY(-1px); border-color: var(--gold-hi); }
+.nav-stage { position: relative; display: flex; justify-content: center; border-radius: 12px; overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #2d4a52 0%, #14262b 60%, #0b1518 100%); border: 2px solid #6b4c22; min-height: 300px; }
+.nav-globe { width: 100%; display: flex; justify-content: center; }
+.nav-svg { display: block; touch-action: none; cursor: grab; max-width: 100%; }
+.nav-svg:active { cursor: grabbing; }
+.nv-grid { fill: none; stroke: #f3d98b; stroke-opacity: .13; stroke-width: .6; pointer-events: none; }
+.nv-c { fill: var(--tint); stroke: #4a2f12; stroke-width: .6; stroke-linejoin: round; transition: fill .2s, filter .2s; }
+.nv-c.fog { fill: url(#nv-fog); stroke: #57504a; }
+.nv-c.tap { cursor: pointer; }
+.nv-c.hot { fill: #fff0c2; stroke: #8a5a12; stroke-width: 1.4; filter: url(#nv-lift); }
+.nv-c.sel { fill: #ffe08a; stroke: #7a1f14; stroke-width: 1.8; filter: url(#nv-lift); }
+.nv-ocean { fill: #cfe7e6; fill-opacity: .5; font: italic 600 12px "Cinzel", Georgia, serif; letter-spacing: .25em; text-anchor: middle; pointer-events: none; }
+.nv-pin { cursor: pointer; }
+.nv-pin-body { transition: transform .15s ease; transform-box: fill-box; transform-origin: center; }
+.nv-pin.hot .nv-pin-body, .nv-pin.sel .nv-pin-body { transform: scale(1.45); }
+.nv-ring { fill: url(#nv-gold); stroke: #3a2410; stroke-width: .8; }
+.nv-core { fill: #2a1a0e; }
+.nv-ico { font-size: 9.5px; pointer-events: none; }
+.nv-pulse { fill: none; stroke: #f3d98b; stroke-width: 2; opacity: 0; }
+.nv-pin.hot .nv-pulse, .nv-pin.sel .nv-pulse { animation: nvPulse 1.3s ease-out infinite; }
+@keyframes nvPulse { 0% { r: 10; opacity: .9; } 100% { r: 22; opacity: 0; } }
+.nv-pin.lv0 .nv-ring { fill: #8d8577; } .nv-pin.lv0 .nv-ico { opacity: .55; }
+.nv-pin.lv3 .nv-ring { stroke: #fff3c4; stroke-width: 1.4; }
+.nv-pin.k-home .nv-ring { fill: #b3261e; stroke: #f3d98b; stroke-width: 1.6; }
+.nv-cap { fill: #f3d98b; stroke: #3a2410; stroke-width: 1.2; }
+.nv-pin.k-capital.lv0 .nv-cap { fill: #b9b0a0; }
+.nv-pin.k-capital.hot .nv-cap, .nv-pin.k-capital.sel .nv-cap { fill: #fff; stroke: #7a1f14; }
+.nv-lab { font: 700 10px "Cinzel", Georgia, serif; fill: #fff6dc; stroke: #24140a; stroke-width: 3px; paint-order: stroke; pointer-events: none; }
+.nav-mini { position: absolute; left: 10px; bottom: 10px; border: 2px solid var(--gold); border-radius: 4px; cursor: crosshair;
+  box-shadow: 0 4px 14px rgba(0,0,0,.6); line-height: 0; background: #1d4250; }
+.nav-mini svg { width: 168px; height: 86px; }
+.nav-compass { position: absolute; right: 10px; top: 10px; width: 70px; height: 70px; opacity: .9; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+.nav-tools { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+.nav-btn { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold); cursor: pointer; font-size: 1rem; color: var(--gold-hi);
+  background: radial-gradient(circle at 35% 30%, #5a3b1c, #24160a); box-shadow: 0 3px 8px rgba(0,0,0,.6); }
+.nav-btn:hover { border-color: var(--gold-hi); transform: scale(1.07); }
+.nav-card { position: absolute; z-index: 5; width: min(310px, calc(100% - 20px)); padding: 12px 14px 10px; color: var(--ink);
+  background: radial-gradient(140% 120% at 30% 0%, #fbf1d6 0%, #f0dcab 70%, #e2c88e 100%);
+  border: 2px solid #8a6a32; border-radius: 6px; box-shadow: 0 10px 28px rgba(0,0,0,.55), inset 0 0 0 4px rgba(255,248,225,.5), inset 0 0 30px rgba(122,84,32,.25);
+  font-family: "Quicksand", system-ui, sans-serif; pointer-events: none; animation: nvCard .14s ease-out; }
+.nav-card.pinned { pointer-events: auto; }
+.nav-card.dock { position: relative; left: auto !important; top: auto !important; width: auto; margin-top: 8px; }
+@keyframes nvCard { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
+.nv-card-h { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px dashed #a8864a; }
+.nv-card-h h3 { margin: 0; font: 800 1.02rem "Cinzel", Georgia, serif; color: #5a140c; line-height: 1.15; }
+.nv-k { margin: 2px 0 0; font-size: .78rem; color: #6b4c22; font-weight: 700; }
+.nv-medal { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;
+  background: radial-gradient(circle at 35% 30%, #fff2c2, #d8ad4f 50%, #7a5420); box-shadow: 0 2px 4px rgba(0,0,0,.4), inset 0 0 0 3px #2a1a0e; }
+.nv-flag { flex: none; width: 52px; } .nv-flag img, .nv-flag svg { width: 52px; height: auto; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.4); display: block; }
+.nv-flag .flag-emoji, .nv-flag span { font-size: 2rem; }
+.nv-seals i { font-style: normal; color: #c9b896; margin-left: 1px; } .nv-seals i.on { color: #b3261e; text-shadow: 0 0 2px #f3d98b; }
+.nv-dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 4px 0 6px; font-size: .86rem; }
+.nv-dl dt { font-weight: 700; color: #6b4c22; } .nv-dl dd { margin: 0; }
+.nv-fact { margin: 4px 0 6px; font-size: .88rem; line-height: 1.4; }
+.nv-clue { margin: 4px 0; font-size: .8rem; line-height: 1.35; padding: 4px 6px; background: rgba(255,255,255,.4); border-left: 3px solid #b3261e; border-radius: 3px; }
+.nv-clue b { color: #5a140c; white-space: nowrap; }
+.nv-inside { font-size: .8rem; margin: 4px 0; }
+.nv-link { border: 1px solid #a8864a; background: rgba(255,255,255,.45); border-radius: 12px; padding: 1px 7px; margin: 2px 1px; font: inherit; cursor: pointer; color: #3a2410; }
+.nv-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.nv-act { border: 1.5px solid #7a5420; border-radius: 6px; padding: 5px 9px; cursor: pointer; font: 700 .78rem "Quicksand", sans-serif;
+  background: linear-gradient(#fff6dc, #ead3a0); color: #3a2410; }
+.nv-act.gold { background: linear-gradient(#e9c46a, #b8892e); color: #2a1a0e; border-color: #5a3b16; }
+.nv-act:hover { filter: brightness(1.06); }
+.nv-x { position: absolute; top: 6px; right: 6px; border: none; background: none; font-size: 1rem; cursor: pointer; color: #6b4c22; }
+.nav-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 8px; font-size: .82rem; }
+.nav-search { display: inline-flex; align-items: center; gap: 6px; }
+.nav-search input { width: 210px; padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--gold); background: #f3e4c0; color: #2a1a0e; font: 600 .85rem "Quicksand", sans-serif; }
+.nav-score b { color: var(--gold-hi); }
+.nav-tile { background: linear-gradient(135deg, #3b2614, #5a3b1c) !important; color: #f3e4c0 !important; border: 2px solid #c9a24a !important; }
+.nav-tile small { color: #e6cf8f !important; }
+@media (max-width: 700px) {
+  .nav-chip small { display: none; }
+  .nav-compass { width: 48px; height: 48px; }
+  .nav-mini svg { width: 120px; height: 62px; }
+  .nav-search input { width: 150px; }
+}
+.nv-adv { font-size: .74rem; font-weight: 700; color: #6b4c22; align-self: center; }
+@media (max-width: 700px) {
+  .nav-frame { padding: 8px 6px 10px; }
+  .nav-btn { width: 30px; height: 30px; font-size: .85rem; }
+  .nav-tools { gap: 4px; right: 6px; bottom: 6px; }
+  .nav-mini { left: 6px; bottom: 6px; }
+  .nav-mini svg { width: 96px; height: 50px; }
+  .nav-banner h2 { font-size: .95rem; }
+}

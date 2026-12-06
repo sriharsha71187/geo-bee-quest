@@ -42,6 +42,7 @@
         ${nav("home", "🏠 Home")}
         ${nav("bee", "🐝 Practice the Bee")}
         ${nav("learn", "📚 Field Book")}
+        ${nav("navigator", "🧭 Navigator")}
         ${nav("globe", "🌍 Globe")}
         ${nav("atlas", "🗺️ My Atlas")}
         ${nav("stickers", `🎒 Stickers (${(S.stickers || []).length})`)}
@@ -425,6 +426,7 @@
         <h2 id="explore-h">Explore the world</h2>
         <div class="explore-grid">
           <button class="home-tile" id="btn-learn"><span class="ht-emoji" aria-hidden="true">📚</span><span><b>Field Book</b><small>Read about places</small></span></button>
+          <button class="home-tile nav-tile" id="btn-home-nav"><span class="ht-emoji" aria-hidden="true">🧭</span><span><b>World Navigator</b><small>Hover anything you've learned</small></span></button>
           <button class="home-tile" id="btn-home-globe"><span class="ht-emoji" aria-hidden="true">🌍</span><span><b>Spin the Globe</b><small>Tap any country</small></span></button>
           <button class="home-tile" id="btn-atlas"><span class="ht-emoji" aria-hidden="true">🗺️</span><span><b>My Atlas</b><small>Watch your map fill in</small></span></button>
         </div>
@@ -436,6 +438,7 @@
     $("#btn-bee").onclick = beePicker;
     $("#btn-learn").onclick = renderLearnTopics;
     $("#btn-home-globe").onclick = () => renderGlobe({ back: renderHome });
+    $("#btn-home-nav").onclick = () => renderNavigator({ back: renderHome });
     $("#btn-atlas").onclick = renderAtlas;
     $("#btn-profile").onclick = profileOverlay;
     $("#btn-stickers").onclick = stickersOverlay;
@@ -458,6 +461,7 @@
   // back button returns to the Atlas instead of the chapter cover
   let atlasReturn = false;
   function learnBack(topicId) {
+    if (atlasReturn === "nav") { atlasReturn = false; return renderNavigator(); }
     if (atlasReturn) { atlasReturn = false; return renderAtlas(); }
     renderLearnCover(topicId);
   }
@@ -549,14 +553,13 @@
   const navRe = (term) => new RegExp("(^|[^\\p{L}])" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}])", "iu");
   function navPlaceInfo(p) {
     const X = navIndex();
-    const terms = [p.n, ...(p.al || [])].filter((x) => x && x.length > 2);
+    const terms = [p.n, ...(p.al || [])].filter((x) => x && x.length >= 2);
     const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
     const res = terms.map((t) => navRe(strip(t)));
     const hit = (s) => res.some((r) => r.test(strip(s)));
     const keys = new Set(terms.map((t) => Q.normalize(t)));
     const strong = [], weak = [];
     for (const x of X.items) {
-      if (x.it.adv && !(S.settings && S.settings.advanced)) continue;
       if (keys.has(Q.normalize(x.it.a))) strong.push(x);
       else if (hit(x.it.q)) weak.push(x);
     }
@@ -564,18 +567,19 @@
     const adv = S.settings && S.settings.advanced;
     const pages = [];
     for (const pr of X.prose) {
-      if (pr.adv && !adv) continue;
-      const sents = pr.text.match(/[^.!]+[.!]+(\s|$)/g) || [pr.text];
+      const prot = pr.text.replace(/\b(St|Mt|Ft|Dr|D\.C|U\.S)\./g, "$1§");
+      const sents = (prot.match(/[^.!]+[.!]+(\s|$)/g) || [prot]).map((x) => x.replace(/§/g, "."));
       const i = sents.findIndex((s) => hit(s));
       if (i < 0) continue;
-      const text = sents.slice(i, i + 2).join("").trim();
+      const st = i > 0 && /^\s*(It|Its|It's|They|Their|This|These|He|She|There)\b/.test(sents[i]) ? i - 1 : i;
+      const text = sents.slice(st, st + 2).join("").trim();
       const own = navRe(strip(p.n)).test(strip(sents[i]));
-      pages.push({ pr, text, own, first: i === 0 });
+      pages.push({ pr, text, own, first: i === 0, ok: !pr.adv || adv });
     }
-    pages.sort((a, b) => (b.own - a.own) || (b.first - a.first));
+    pages.sort((a, b) => (b.own - a.own) || (b.ok - a.ok) || (b.first - a.first));
     const out = pages.slice(0, 2).map((x) => {
       const pi = learnBook(x.pr.t.id).pages.findIndex((pg) => pg.prose === x.pr.text);
-      return { text: x.text, topic: x.pr.t.id, page: Math.max(0, pi), chapter: x.pr.t.name };
+      return { text: x.text, topic: x.pr.t.id, page: pi >= 0 ? pi : null, chapter: x.pr.t.name };
     });
     const ids = facts.map((x) => x.f.id);
     return {
@@ -604,7 +608,7 @@
       countryPage: (n) => Math.max(0, learnBook("worldmap").pages.findIndex((pg) => pg.fact && pg.fact.id === "wm:" + n)),
       placeInfo: navPlaceInfo,
       flagHTML: (c) => (c ? mediaHTML({ type: "flag", code: Q.flagCode(c.f), emoji: c.f }, false) : ""),
-      onRead: (topic, page) => { atlasReturn = false; renderLearnDeck(topic, page); },
+      onRead: (topic, page) => { atlasReturn = "nav"; renderLearnDeck(topic, page); },
       speak: (t) => forceSpeak(t),
       notePlace: (inf) => { inf.ids.slice(0, 3).forEach((id) => E.noteSeen(S, id)); save(); },
     });
