@@ -28,5 +28,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 4, regions: { us: 1.1, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Retargeted to Nationals (May 27, 2027). Regional: 2nd place, prelims 7/2/8, so the strong final saved him and Round 2 is the gap. New material is back on daily, mocks run one level harder, buzzer rounds aim at level 4.",
+  note: "Rest days after the regional are fine (none since 12/04). Restart with about 15 minutes a day: Field Book reviews (477 due) plus one buzzer round. Lakes (9 of 27) and rivers (20 of 43) are his weakest buzzer areas, so 4 new river and lake tossups went in today: Zambezi, Indus, Lake Chad, Mackenzie.",
 };

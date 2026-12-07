@@ -7986,5 +7986,80 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "Tonga still has a king today, the only monarchy left among the Pacific island countries.",
   "redset": ""
+ },
+ {
+  "id": "africa-zambezi-river",
+  "region": "africa",
+  "cat": "river",
+  "clues": [
+   "This river begins at a small spring in the far northwest of Zambia and later forms the long border between Zambia and Zimbabwe.",
+   "A dam across it made Lake Kariba, the biggest human-made lake in the world by the amount of water it holds.",
+   "For the point, name this fourth-longest river in Africa, which plunges over Victoria Falls and then crosses Mozambique to the Indian Ocean."
+  ],
+  "a": "Zambezi River",
+  "alt": [
+   "Zambezi",
+   "Zambesi"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Below Victoria Falls, rafters ride some of the wildest rapids on Earth, while hippos and crocodiles live in its calmer stretches.",
+  "redset": ""
+ },
+ {
+  "id": "asia-indus-river",
+  "region": "asia",
+  "cat": "river",
+  "clues": [
+   "Nearly blind dolphins that find their food by sound swim in this river, and Pakistan made them its national mammal.",
+   "It starts on the high plateau of Tibet near Mount Kailash and flows through Ladakh before it enters Pakistan.",
+   "Brick cities like Mohenjo-daro grew in its valley more than 4,000 years ago. For the point, name this longest river of Pakistan, which reaches the Arabian Sea near Karachi."
+  ],
+  "a": "Indus River",
+  "alt": [
+   "Indus",
+   "Sindhu"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its valley was home to one of the world's first great civilizations, with neat brick streets, drains, and public baths.",
+  "redset": ""
+ },
+ {
+  "id": "africa-lake-chad",
+  "region": "africa",
+  "cat": "lake",
+  "clues": [
+   "Since the 1960s this shallow lake has lost about nine-tenths of its water because of drought and heavy use by farmers and towns.",
+   "The Chari River and its partner the Logone bring it most of its water, and its shores are shared by Niger, Nigeria, and Cameroon.",
+   "For the point, name this lake on the southern edge of the Sahara that gave its name to the country whose capital is N'Djamena."
+  ],
+  "a": "Lake Chad",
+  "alt": [],
+  "prompt": [
+   "Chad"
+  ],
+  "t": 4,
+  "x": "Millions of people depend on it for fish, farm water, and grass for their cattle.",
+  "redset": ""
+ },
+ {
+  "id": "canada-mackenzie-river",
+  "region": "canada",
+  "cat": "river",
+  "clues": [
+   "In 1789 a Scottish fur trader paddled down this river hoping it would lead to the Pacific Ocean, but it carried him to the Arctic Ocean instead.",
+   "The Dene people call it Deh Cho, which means big river, and only one bridge crosses it, near Fort Providence.",
+   "For the point, name Canada's longest river, which flows north out of Great Slave Lake to the Beaufort Sea."
+  ],
+  "a": "Mackenzie River",
+  "alt": [
+   "Mackenzie",
+   "Deh Cho"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "The Deh Cho Bridge opened in 2012. Before that, people crossed by ferry in summer and drove over the thick ice in winter.",
+  "redset": ""
  }
 ];
