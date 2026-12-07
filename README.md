@@ -20,6 +20,18 @@ which-is-highlighted questions on accurate US & world maps, generated offline
 from public-domain Natural Earth / US Census data — see `tools/generate-maps.js`).
 Every fact is reviewable and editable in one file.
 
+## Two looks
+
+- **Quest map (default):** today's training is a game overworld: one path of
+  levels (Adventure, Adventure, a bee drill, a Field Book page, treasure),
+  the **Bee Castle** with the countdown, a Bee-ready meter and every bee
+  format, and one **Explore** sheet for the Field Book, Globe, Navigator,
+  Atlas and stickers. Grown-up tools sit behind a press-and-hold gear.
+- **Classic:** the original look. Switch in Settings → App look (per device;
+  progress is shared).
+
+See [DESIGN.md](DESIGN.md) and [PRODUCT.md](PRODUCT.md).
+
 ## How it teaches (not just quizzes)
 
 - **Placement first** — a 12-question adaptive diagnostic finds the right

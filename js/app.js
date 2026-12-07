@@ -6,6 +6,9 @@
   let S = null;          // learner state
   let PID = null;        // active profile id
   let act = null;        // current activity {kind, sess|plan, q, answered}
+  // The Quest map UI (js/quest.js) sits on top of these screens; "classic"
+  // in Settings turns it off on this device.
+  const QUEST = () => !!(window.QuestUI && window.QuestUI.on());
 
   // ---------- helpers ----------
   function esc(s) {
@@ -468,6 +471,7 @@
     return m ? { label: `${m[0]} ${m[1]} again`, go: m[2] } : null;
   }
   function renderHome() {
+    if (QUEST()) return window.QuestUI.home();
     const r = E.rank(S);
     const nextXp = r.next ? r.next[0] : null;
     const pct = nextXp ? Math.min(100, Math.round(((S.xp - r.at) / (nextXp - r.at)) * 100)) : 100;
@@ -1275,6 +1279,7 @@
   // Practice the Bee: every bee format in one place, grouped by what the
   // child actually does: say answers out loud, or write them down.
   function beePicker() {
+    if (QUEST()) return window.QuestUI.castle();
     const opt = (k, cls, title, note) =>
       `<button class="${cls} profile-btn" data-pick="${k}">${title}<br><span class="note">${note}</span></button>`;
     openDialog("Practice the Bee", `
@@ -2015,6 +2020,8 @@
     }
     return `<div class="quiz-top">
       <button class="icon-btn" id="btn-quit" aria-label="quit">✖</button>
+      ${QUEST() && of <= 15 ? `<div class="hop-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${done}">${
+        Array.from({ length: of }, (_, k) => `<i class="${k < done ? "past" : k === done ? "here" : ""}">${k === done ? `<b aria-hidden="true">${esc(S.avatar || "🌍")}</b>` : ""}</i>`).join("")}</div>` : ""}
       <div class="round-bar" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${done}"><div style="width:${Math.round((done / Math.max(1, of)) * 100)}%"></div></div>
       <span class="stat">${progress}</span>${extra}
     </div>`;
@@ -2350,7 +2357,9 @@
       html = `
         <div class="mascot">${stars === 3 ? "🏆" : stars === 2 ? "🌟" : "🌱"}</div>
         <h1>Round complete!</h1>
-        <div class="stars">${"⭐".repeat(stars)}${"▫️".repeat(3 - stars)}</div>
+        <div class="stars"${QUEST() ? ` role="img" aria-label="${stars} of 3 stars"` : ""}>${QUEST()
+          ? [0, 1, 2].map((k) => `<span class="lc-star${k < stars ? " on" : ""}" style="--k:${k}" aria-hidden="true">★</span>`).join("")
+          : "⭐".repeat(stars) + "▫️".repeat(3 - stars)}</div>
         <p class="summary-line">${s.correct} / ${s.i} correct &nbsp;·&nbsp; +${s.xp} XP</p>
         ${stickerLine}`;
     } else if (act.kind === "nsf") {
@@ -2414,12 +2423,16 @@
           ${missed.length > 8 ? `<p class="muted">Bite-sized on purpose — the rest are scheduled for your next Adventure rounds.</p>` : ""}
         </div>`;
     }
+    const q = QUEST() && window.QuestUI.roundEnd(act);
     show("#screen-summary");
     $("#screen-summary").innerHTML = `
-      <div class="card hero">
+      <div class="card hero${q ? " level-clear" : ""}">
+        ${q && q.banner ? q.banner : ""}
         ${html}
+        ${q ? `<button class="big green" id="btn-home">${q.next}</button>
+        <button class="big ghost" id="btn-again">Play again</button>` : `
         <button class="big green" id="btn-again">Play again ▶️</button>
-        <button class="big ghost" id="btn-home">Home 🏠</button>
+        <button class="big ghost" id="btn-home">Home 🏠</button>`}
       </div>${debrief}`;
     if (debrief) $("#btn-drill").onclick = () => startDrill(missed.map((r) => r.factId).filter(Boolean).slice(0, 8));
     const kind = act.kind, tf = act.topicFilter, nt = act.noTeach;
@@ -2591,6 +2604,13 @@
         <button class="icon-btn" id="btn-back">← Back</button>
         <span class="stat">⚙️ Settings</span>
       </div>
+      <div class="card look-card">
+        <h2>App look</h2>
+        <div class="look-pick" role="group" aria-label="App look">
+          <button type="button" data-look="quest" class="${QUEST() ? "sel" : ""}" aria-pressed="${QUEST()}">🗺️ Quest map<br><span class="note">Today's levels on an island map</span></button>
+          <button type="button" data-look="classic" class="${QUEST() ? "" : "sel"}" aria-pressed="${!QUEST()}">📚 Classic<br><span class="note">The original GeoBee Quest look</span></button>
+        </div>
+      </div>
       <div class="card">
         <div class="field"><label>Explorer name</label><input id="set-name" type="text" maxlength="20" value="${esc(S.name)}" /></div>
         <div class="field"><label>Explorer buddy</label>
@@ -2633,6 +2653,10 @@
         <h2>Danger zone</h2>
         <button class="berry" id="btn-reset">Reset this explorer's progress</button>
       </div>`;
+    document.querySelectorAll("[data-look]").forEach((b) => (b.onclick = () => {
+      if (window.QuestUI) window.QuestUI.setLook(b.dataset.look);
+      renderSettings();
+    }));
     $("#btn-back").onclick = () => { applySettings(); renderHome(); };
     $("#set-avatar-grid").onclick = (e) => {
       const b = e.target.closest(".avatar-pick");
@@ -2731,6 +2755,16 @@
   window.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden" && S && PID) window.Sync.flush(S, PID);
   });
+
+  // What js/quest.js (the Quest map UI) may call. It reuses these screens
+  // and activities rather than duplicating them.
+  window.GBQ = {
+    state: () => S, pid: () => PID, save, esc, show, act: () => act,
+    startPractice, startBee, startBuzzer, renderExamHome, renderLearnTopics,
+    renderLearnCover, resumeAction, renderGlobe, renderNavigator, renderAtlas, stickersOverlay,
+    profileOverlay, grownupsOverlay, renderProgress, renderSettings, renderHome,
+    confetti, sndLevel: () => sndLevel(), abortActivity,
+  };
 
   // ---------- boot ----------
   (async function boot() {
