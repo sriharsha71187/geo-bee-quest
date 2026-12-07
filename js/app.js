@@ -13,11 +13,16 @@
   }
   function show(id) {
     // Clear inactive screens so ids never collide across screens.
+    // Re-rendering the screen already showing (every quiz question) gets a
+    // short settle instead of the full entrance, and doesn't replay it.
+    const again = document.body.dataset.screen === id.slice(1);
     document.querySelectorAll(".screen").forEach((el) => {
-      el.classList.remove("active");
+      el.classList.remove("active", "again");
       if ("#" + el.id !== id) el.innerHTML = "";
     });
+    if (again) void $(id).offsetWidth; // restart the settle animation
     $(id).classList.add("active");
+    if (again) $(id).classList.add("again");
     document.body.dataset.screen = id.slice(1);
     renderSidebar();
     window.scrollTo(0, 0);
@@ -522,7 +527,7 @@
         <h2 id="explore-h">Explore the world</h2>
         <div class="explore-grid">
           <button class="home-tile" id="btn-learn"><span class="ht-emoji" aria-hidden="true">📚</span><span><b>Field Book</b><small>Read about places</small></span></button>
-          <button class="home-tile nav-tile" id="btn-home-nav"><span class="ht-emoji" aria-hidden="true">🧭</span><span><b>World Navigator</b><small>Hover anything you've learned</small></span></button>
+          <button class="home-tile nav-tile" id="btn-home-nav"><span class="ht-emoji" aria-hidden="true">🧭</span><span><b>World Navigator</b><small>See every place you've learned</small></span></button>
           <button class="home-tile" id="btn-home-globe"><span class="ht-emoji" aria-hidden="true">🌍</span><span><b>Spin the Globe</b><small>Tap any country</small></span></button>
           <button class="home-tile" id="btn-atlas"><span class="ht-emoji" aria-hidden="true">🗺️</span><span><b>My Atlas</b><small>Watch your map fill in</small></span></button>
         </div>
@@ -1987,17 +1992,20 @@
   }
 
   function quizTopBar() {
-    let progress = "", extra = "";
+    let progress = "", extra = "", done = 0, of = 1;
     if (act.kind === "practice") {
       const total = act.sess.drill
         ? Math.max(act.sess.drill.length, act.sess.i + 1)
         : Math.max(E.ROUND_LEN, act.sess.i + 1);
       progress = `${act.sess.drill ? "🎯 " : ""}${act.sess.i + 1}/${total}`;
+      done = act.sess.i; of = total;
       extra = `<span class="stat">🔥 ${act.sess.streak}</span><span class="stat">⭐ ${act.sess.xp}</span>`;
     } else if (act.kind === "placement") {
       progress = `${act.plan.i + 1}/${act.plan.n}`;
+      done = act.plan.i; of = act.plan.n;
     } else {
       progress = `${act.plan.i + 1}/${act.plan.tiers.length}`;
+      done = act.plan.i; of = act.plan.tiers.length;
       if (act.kind === "oral") {
         extra = `<span class="stat">${"❤️".repeat(Math.max(0, 3 - act.plan.strikes)) || "💔"}</span>`;
       } else {
@@ -2007,6 +2015,7 @@
     }
     return `<div class="quiz-top">
       <button class="icon-btn" id="btn-quit" aria-label="quit">✖</button>
+      <div class="round-bar" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="${of}" aria-valuenow="${done}"><div style="width:${Math.round((done / Math.max(1, of)) * 100)}%"></div></div>
       <span class="stat">${progress}</span>${extra}
     </div>`;
   }
@@ -2458,7 +2467,7 @@
       </div>
       <div class="card">
         <h2>${esc(S.name || "Explorer")} — ${r.emoji} ${r.name}</h2>
-        <div class="counts">${S.xp} XP · ${S.totals.answered} questions answered · ${acc}% correct overall · best streak ${S.totals.bestStreak}</div>
+        <div class="counts">${S.xp} XP · ${S.totals.answered} question${S.totals.answered === 1 ? "" : "s"} answered · ${acc}% correct overall · best streak ${S.totals.bestStreak}</div>
         <div class="counts">Bee bests: NSF ${S.best.nsf == null ? "—" : S.best.nsf + "/25"} · IAC ${S.best.iac == null ? "—" : S.best.iac + "/100"} · oral ${S.best.oral == null ? "—" : S.best.oral}</div>
         <div style="margin-top:6px">${syncLine}</div>
       </div>
