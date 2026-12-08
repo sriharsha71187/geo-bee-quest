@@ -8100,5 +8100,367 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "The layers of rock in its canyon walls stack up like pages in a giant history book of the Earth.",
   "redset": ""
+ },
+ {
+  "id": "asia-afghanistan",
+  "region": "asia",
+  "cat": "country",
+  "clues": [
+   "A long, thin strip of land called the Wakhan Corridor stretches east from this country until it touches China.",
+   "Two giant Buddha statues carved into the cliffs of its Bamiyan Valley were blown up in 2001.",
+   "For the point, name this landlocked country of the Hindu Kush mountains, with its capital at Kabul."
+  ],
+  "a": "Afghanistan",
+  "alt": [
+   "Islamic Emirate of Afghanistan"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "The Khyber Pass, an old trade road through the mountains, links this country with Pakistan.",
+  "redset": ""
+ },
+ {
+  "id": "latam-aconcagua",
+  "region": "latam",
+  "cat": "mountain",
+  "clues": [
+   "This peak stands in Argentina's Mendoza Province, close to the border with Chile.",
+   "No mountain anywhere outside Asia is taller, so it is the highest point of both the Western and the Southern Hemispheres.",
+   "For the point, name this tallest mountain of the Andes and of all of South America."
+  ],
+  "a": "Aconcagua",
+  "alt": [
+   "Mount Aconcagua",
+   "Cerro Aconcagua"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is almost 23,000 feet high, and climbers usually need about three weeks to reach the top.",
+  "redset": ""
+ },
+ {
+  "id": "us-nebraska",
+  "region": "us",
+  "cat": "state",
+  "clues": [
+   "Pioneers on the Oregon Trail cheered when they spotted Chimney Rock, a tall stone spire in this state's panhandle.",
+   "It is the only US state whose lawmakers meet in a single house instead of two.",
+   "For the point, name this Cornhusker State along the Platte River, whose largest city is Omaha and whose capital is Lincoln."
+  ],
+  "a": "Nebraska",
+  "alt": [],
+  "prompt": [],
+  "t": 4,
+  "x": "Arbor Day, the holiday for planting trees, started in this mostly treeless prairie state in 1872.",
+  "redset": ""
+ },
+ {
+  "id": "africa-tunisia",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "The ruins of ancient Carthage, a great trading city that fought Rome, stand next to this country's capital.",
+   "Cave homes in its desert town of Matmata were used as a filming spot for Star Wars.",
+   "For the point, name this northernmost country of Africa, whose capital is Tunis."
+  ],
+  "a": "Tunisia",
+  "alt": [
+   "Republic of Tunisia"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "The Arab Spring protests that spread across North Africa and the Middle East began here in late 2010.",
+  "redset": ""
+ },
+ {
+  "id": "africa-eswatini",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "Its king still holds nearly all the power, making it one of the last absolute monarchies in the world.",
+   "It has two capitals: Mbabane for the government offices and Lobamba for the royal family and lawmakers.",
+   "For the point, name this small landlocked kingdom between South Africa and Mozambique, which was called Swaziland until 2018."
+  ],
+  "a": "Eswatini",
+  "alt": [
+   "Swaziland",
+   "Kingdom of Eswatini",
+   "eSwatini"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "Its new name means 'land of the Swazis' in the Swazi language.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-puncak-jaya",
+  "region": "oceania",
+  "cat": "mountain",
+  "clues": [
+   "In 1623 a Dutch sailor reported seeing snow on a mountain near the equator, and people back in Europe laughed at him.",
+   "Some lists of the Seven Summits use this peak, also called the Carstensz Pyramid, for Australia and Oceania.",
+   "For the point, name this highest mountain of Indonesia and of the island of New Guinea."
+  ],
+  "a": "Puncak Jaya",
+  "alt": [
+   "Carstensz Pyramid",
+   "Mount Carstensz",
+   "Jaya Peak"
+  ],
+  "prompt": [],
+  "t": 5,
+  "x": "It is the highest mountain on any island in the world.",
+  "redset": ""
+ },
+ {
+  "id": "europe-elbe",
+  "region": "europe",
+  "cat": "river",
+  "clues": [
+   "This river begins in the Giant Mountains of Czechia and flows north past Dresden and Magdeburg in Germany.",
+   "In April 1945, American and Soviet soldiers met on its banks at Torgau, cutting Nazi Germany in two.",
+   "For the point, name this river that reaches the North Sea after passing the port city of Hamburg."
+  ],
+  "a": "Elbe River",
+  "alt": [
+   "Elbe",
+   "Labe"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Czech people call it the Labe.",
+  "redset": ""
+ },
+ {
+  "id": "asia-kuala-lumpur",
+  "region": "asia",
+  "cat": "city",
+  "clues": [
+   "This city grew up as a tin-mining town where the Gombak and Klang rivers meet, and its name is usually translated as 'muddy confluence.'",
+   "Its Petronas Twin Towers were the tallest buildings in the world from 1998 to 2004.",
+   "For the point, name this capital and largest city of Malaysia."
+  ],
+  "a": "Kuala Lumpur",
+  "alt": [
+   "KL"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Just outside the city, 272 colorful steps climb to the Batu Caves, guarded by a giant golden statue.",
+  "redset": ""
+ },
+ {
+  "id": "asia-damascus",
+  "region": "asia",
+  "cat": "city",
+  "clues": [
+   "A patterned cloth called damask and a famous wavy-patterned steel are both named after this city.",
+   "Its Umayyad Mosque is one of the oldest and largest mosques in the world, and the Barada River flows through it.",
+   "For the point, name this capital of Syria, often called one of the oldest cities where people have lived without a break."
+  ],
+  "a": "Damascus",
+  "alt": [
+   "Dimashq"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "People have lived on this spot for many thousands of years.",
+  "redset": ""
+ },
+ {
+  "id": "us-denali",
+  "region": "us",
+  "cat": "mountain",
+  "clues": [
+   "Its Koyukon Athabaskan name means 'the high one,' and from base to top it rises about 18,000 feet, more than Mount Everest does from its base.",
+   "Most visitors to its national park ride buses down a single road, watching for grizzly bears and caribou.",
+   "For the point, name this peak in the Alaska Range, the highest mountain in North America."
+  ],
+  "a": "Denali",
+  "alt": [
+   "Mount McKinley",
+   "McKinley",
+   "Mount Denali"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Its top is about 20,310 feet above sea level.",
+  "redset": ""
+ },
+ {
+  "id": "world-bering-sea",
+  "region": "world",
+  "cat": "water",
+  "clues": [
+   "Fur seals crowd the beaches of the Pribilof Islands in this body of water, and its king crab fishermen star in a TV show about dangerous jobs.",
+   "The Aleutian Islands form its southern edge, and a narrow strait joins it to the Chukchi Sea.",
+   "For the point, name this northern arm of the Pacific Ocean between Alaska and Russia, named for a Danish explorer."
+  ],
+  "a": "Bering Sea",
+  "alt": [
+   "Bering"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Vitus Bering was a Dane who explored for the Russian navy in the 1700s.",
+  "redset": ""
+ },
+ {
+  "id": "asia-hokkaido",
+  "region": "asia",
+  "cat": "island",
+  "clues": [
+   "The Ainu, the native people of northern Japan, have lived on this island for centuries.",
+   "Its biggest city, Sapporo, hosted the 1972 Winter Olympics and holds a famous snow festival every February.",
+   "For the point, name this northernmost of Japan's four main islands, linked to Honshu by the Seikan Tunnel."
+  ],
+  "a": "Hokkaido",
+  "alt": [],
+  "prompt": [],
+  "t": 4,
+  "x": "The Seikan Tunnel runs under the sea and is one of the longest railway tunnels in the world.",
+  "redset": ""
+ },
+ {
+  "id": "canada-calgary",
+  "region": "canada",
+  "cat": "city",
+  "clues": [
+   "Every July this city holds the Stampede, a giant rodeo nicknamed 'the Greatest Outdoor Show on Earth.'",
+   "It hosted the 1988 Winter Olympics and sits where the Bow and Elbow rivers meet, east of the Rocky Mountains.",
+   "For the point, name this largest city of the province of Alberta."
+  ],
+  "a": "Calgary",
+  "alt": [],
+  "prompt": [],
+  "t": 4,
+  "x": "Calgary is bigger than Edmonton, but Edmonton is Alberta's capital.",
+  "redset": ""
+ },
+ {
+  "id": "europe-loch-ness",
+  "region": "europe",
+  "cat": "lake",
+  "clues": [
+   "This long, deep lake lies in the Great Glen, a valley along a crack in the Earth's crust, and the ruins of Urquhart Castle stand on its shore.",
+   "It holds more fresh water than all the lakes of England and Wales put together.",
+   "For the point, name this Scottish lake near Inverness, famous for a monster nicknamed Nessie."
+  ],
+  "a": "Loch Ness",
+  "alt": [
+   "Lake Ness"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Loch is the Scottish word for lake.",
+  "redset": ""
+ },
+ {
+  "id": "latam-angel-falls",
+  "region": "latam",
+  "cat": "water",
+  "clues": [
+   "The Pemon people call this waterfall Kerepakupai Meru, and it pours off the flat-topped mountain Auyan-tepui.",
+   "An American pilot searching for gold flew over it in 1933, and it now carries his last name.",
+   "For the point, name this waterfall in Venezuela's Canaima National Park, the tallest uninterrupted waterfall on Earth."
+  ],
+  "a": "Angel Falls",
+  "alt": [
+   "Salto Angel",
+   "Kerepakupai Meru"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "The water falls about 3,200 feet, so far that much of it turns to mist before it lands.",
+  "redset": ""
+ },
+ {
+  "id": "africa-libya",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "A temperature of 136 degrees Fahrenheit, once listed as the world's hottest, was recorded at this country's town of Al Aziziyah but thrown out by experts in 2012.",
+   "Its Great Man-Made River pipes water from deep under the Sahara to its coastal cities.",
+   "For the point, name this North African country with its capital at Tripoli."
+  ],
+  "a": "Libya",
+  "alt": [
+   "State of Libya"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "With that record thrown out, Death Valley in California holds the title of hottest temperature ever measured.",
+  "redset": ""
+ },
+ {
+  "id": "africa-angola",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+   "Its province of Cabinda is cut off from the rest of the country by a thin strip of the Democratic Republic of the Congo.",
+   "Like Brazil and Mozambique, it was once ruled by Portugal, and Portuguese is still its official language.",
+   "For the point, name this oil-rich country on Africa's Atlantic coast, with its capital at Luanda."
+  ],
+  "a": "Angola",
+  "alt": [
+   "Republic of Angola"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Land that is cut off from the rest of its country like Cabinda is called an exclave.",
+  "redset": ""
+ },
+ {
+  "id": "asia-k2",
+  "region": "asia",
+  "cat": "mountain",
+  "clues": [
+   "Its short name came from a surveyor's notebook, where the letter stood for the Karakoram range.",
+   "Climbers call it the Savage Mountain, and nobody reached its top in winter until a team of Nepali climbers did in 2021.",
+   "For the point, name this second-highest mountain on Earth, on the border of Pakistan and China."
+  ],
+  "a": "K2",
+  "alt": [
+   "Mount Godwin-Austen",
+   "Chhogori"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "An Italian team made the first climb to its top in 1954.",
+  "redset": ""
+ },
+ {
+  "id": "asia-bay-of-bengal",
+  "region": "asia",
+  "cat": "water",
+  "clues": [
+   "The Andaman and Nicobar Islands mark the eastern side of this body of water, and the port of Chennai sits on its western shore.",
+   "The Ganges and Brahmaputra rivers empty into it through the Sundarbans, a giant mangrove forest where tigers live.",
+   "For the point, name this largest bay in the world, bordered by India, Bangladesh, Myanmar, and Sri Lanka."
+  ],
+  "a": "Bay of Bengal",
+  "alt": [
+   "Bengal"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is a northeastern arm of the Indian Ocean.",
+  "redset": ""
+ },
+ {
+  "id": "us-detroit",
+  "region": "us",
+  "cat": "city",
+  "clues": [
+   "Odd but true: the Canadian city of Windsor lies just SOUTH of this US city, across a river.",
+   "Motown Records began here, and Ford, General Motors, and Chrysler all made it their home, earning it the nickname Motor City.",
+   "For the point, name this largest city in Michigan."
+  ],
+  "a": "Detroit",
+  "alt": [],
+  "prompt": [],
+  "t": 4,
+  "x": "A French officer named Antoine de la Mothe Cadillac founded it in 1701.",
+  "redset": ""
  }
 ];

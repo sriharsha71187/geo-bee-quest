@@ -300,6 +300,60 @@ window.QBank = (function () {
     }
   }
 
+  // Nationals clue cards (topic "clues"): each IAC-style tossup becomes a
+  // multi-clue MCQ, so Adventure practices the Nationals shape: several facts
+  // about one place, chained in a short paragraph. tossups.js loads after this
+  // file, so the cards compile on first use (Engine calls ensureClues).
+  // Distractors share the tossup's category ("name this river" -> 3 other
+  // rivers), same region first, never a place the clues themselves name, and
+  // are picked by a stable hash so a card always offers the same choices.
+  // Fact id = "clues:" + tossup id (stable across clue rewording).
+  let cluesBuilt = false;
+  function ensureClues() {
+    const T = window.GEO_TOSSUPS;
+    if (cluesBuilt || !T || !T.length) return;
+    const topic = D.TOPICS.find((t) => t.kind === "clues");
+    if (!topic) return;
+    cluesBuilt = true;
+    const names = (t) => [t.a].concat(t.alt || []).map(normalize);
+    // what kind of place the card asks for ("name this STRAIT ..."), so a
+    // river card offers rivers, not waterfalls or seas, whenever it can
+    const KINDS = ["strait", "channel", "canal", "river", "lake", "sea", "gulf", "bay", "ocean", "current", "falls", "waterfall",
+      "glacier", "reef", "volcano", "mountains", "range", "mountain", "peak", "desert", "peninsula", "island", "archipelago",
+      "plateau", "valley", "canyon", "park", "capital", "city", "country", "nation", "state", "province", "territory", "region"];
+    const kindOf = (t) => {
+      const last = normalize(t.clues[t.clues.length - 1]).replace(/^.*?name (this|these) /, "");
+      const words = last.split(" ");
+      for (const w of words) { const k = KINDS.find((x) => w === x || w === x + "s"); if (k) return k === "nation" ? "country" : k; }
+      return "";
+    };
+    const kinds = new Map(T.map((t) => [t, t.clues && t.clues.length ? kindOf(t) : ""]));
+    for (const t of T) {
+      if (!t.clues || !t.clues.length || !t.a) continue;
+      const text = t.clues.map((c, i) => (i === t.clues.length - 1 ? c.replace(/^For the point,\s*n/i, "N") : c)).join(" ");
+      const said = normalize(text), mine = names(t);
+      const ok = (u) => u.a && !names(u).some((n) => mine.includes(n)) &&
+        !(" " + said + " ").includes(" " + normalize(u.a) + " ");
+      const rank = (u) => hash(t.id + "|" + u.id);
+      const same = T.filter((u) => u !== t && u.cat === t.cat && ok(u));
+      const k = kinds.get(t);
+      const score = (u) => (k && kinds.get(u) === k ? 0 : 2) + (u.region === t.region ? 0 : 1);
+      const pool = same.slice().sort((a, b) => score(a) - score(b) || (rank(a) < rank(b) ? -1 : 1));
+      const d = [];
+      for (const u of pool) {
+        if (d.length >= 3) break;
+        if (!d.some((x) => normalize(x) === normalize(u.a))) d.push(u.a);
+      }
+      if (d.length < 3) continue; // category too small to make a fair card
+      const it = { id: t.id, q: text, a: t.a, d, t: t.t, x: t.x || null, alt: t.alt || [], region: t.region, cat: t.cat };
+      addFact({
+        id: "clues:" + t.id, topic: "clues", tier: Math.max(1, Math.min(5, t.t || 3)), src: it,
+        forms: ["item"], label: t.a, teachQ: it.q, teachA: it.a,
+        teachText: it.q + " " + it.a + "!", fact: it.x, item: it, clue: true,
+      });
+    }
+  }
+
   // --- distractor pools ----------------------------------------------------
   const stateCapsByRegion = {}, stateNamesByRegion = {};
   for (const s of D.STATES) {
@@ -596,5 +650,5 @@ window.QBank = (function () {
   // in v20 with their original wording, so their original ids, and the
   // child's progress on them, came back unchanged.
 
-  return { facts, byId, byTopic, buildQuestion, buildPyramid, nextForm, normalize, match, matchSpoken, flagCode, hash, ALIASES };
+  return { facts, byId, byTopic, buildQuestion, buildPyramid, nextForm, normalize, match, matchSpoken, flagCode, hash, ALIASES, ensureClues };
 })();

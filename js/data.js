@@ -1942,6 +1942,13 @@ const TOPICS = [
           { adv: 1, p: "Two more heroes for expert rounds. Sacagawea, a Shoshone woman, traveled with the Lewis and Clark expedition — she helped the explorers talk with the Shoshone, recognized landmarks from her childhood, and crossed the Rockies carrying her baby son on her back. And in 1911, Roald Amundsen led the first expedition ever to reach the South Pole; his team raced there with sled dogs and beat Scott's team by a month." },
         ] },
     ] },
+  // Nationals clue cards: every buzzer tossup in js/tossups.js, asked as a
+  // multi-clue multiple-choice question (QBank.ensureClues compiles them once
+  // tossups.js has loaded). Quiz-only: no Field Book chapter, no mocks. The
+  // daily quest (coach.js `quest`) serves a few in every Adventure round.
+  { id: "clues", name: "Nationals Clue Cards", emoji: "🔎", kind: "clues", quizOnly: true, scene: "wonders", startTier: 3,
+    intro: "Nationals questions are little stories: three or four clues about one place, the hardest clue first. A clue card reads the whole story and asks you to pick the place it describes.",
+  },
 ];
 
 return { COUNTRIES, STATES, TOPICS, PYRAMIDS };

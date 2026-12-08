@@ -12,6 +12,10 @@
  *   target       {date: "YYYY-MM-DD", name}: the next competition. When the
  *                child's own bee date is empty or past, the app rolls it to this.
  *   mockShift    0..2, lifts every mock/exam question this many levels
+ *   quest        {stretchTier 2..5, clueMin 1..5}: Nationals daily quest. Adventure
+ *                rounds follow a fixed mix (2 warm-ups, 3 clue cards, 3 stretch,
+ *                2 miss reviews per 10; see NATIONALS.md). Defaults apply whenever
+ *                `target` is set; `quest: false` turns it off.
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
@@ -24,6 +28,7 @@ window.GBQ_COACH = {
   // finals Sun May 30; aim at the first possible prelim day.
   target: { date: "2027-05-28", name: "Nationals in Orlando" },
   mockShift: 1,
+  quest: { stretchTier: 4, clueMin: 3 },
   focusTopics: ["capitals", "worldphys", "worldmap", "regions", "landmarks"],
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},

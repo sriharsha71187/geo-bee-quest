@@ -1046,7 +1046,7 @@
     return sceneHTML(topicId);
   }
   function renderLearnTopics() {
-    const topics = E.enabledTopics(S);
+    const topics = E.enabledTopics(S).filter((t) => !t.quizOnly);
     show("#screen-learn");
     $("#screen-learn").innerHTML = `
       <div class="quiz-top">
@@ -1091,7 +1091,7 @@
     notePlay("learn", topicId);
     const book = learnBook(topicId);
     const total = book.pages.length;
-    const chapterNo = E.enabledTopics(S).findIndex((x) => x.id === topicId) + 1;
+    const chapterNo = E.enabledTopics(S).filter((x) => !x.quizOnly).findIndex((x) => x.id === topicId) + 1;
     const pos = Math.min(S.learnPos[topicId] || 0, total);
     show("#screen-learn");
     $("#screen-learn").innerHTML = `
@@ -2035,6 +2035,11 @@
     let modeChip = "";
     if (q.flags) {
       if (q.flags.reask) modeChip = `<span class="mode-chip mode-reask">🔁 Try again!</span>`;
+      // Nationals daily quest slots (engine questNext)
+      else if (q.flags.quest === "clue") modeChip = `<span class="mode-chip mode-challenge">🔎 Nationals clue card${q.flags.challenge ? " — 2× XP" : ""}</span>`;
+      else if (q.flags.quest === "stretch") modeChip = `<span class="mode-chip mode-challenge">💪 Stretch question — 2× XP</span>`;
+      else if (q.flags.quest === "warm") modeChip = `<span class="mode-chip mode-review">⭐ Warm-up</span>`;
+      else if (q.flags.quest === "miss") modeChip = `<span class="mode-chip mode-reask">🔁 Fix a past miss</span>`;
       else if (q.flags.review) modeChip = `<span class="mode-chip mode-review">🔔 Review</span>`;
       else if (q.flags.challenge) modeChip = `<span class="mode-chip mode-challenge">⚡ Challenge — 2× XP</span>`;
       else if (q.flags.fresh) modeChip = `<span class="mode-chip mode-reask">🆕 New one — take a shot!</span>`;

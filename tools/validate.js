@@ -14,6 +14,7 @@ for (const f of ["data.js", "coach.js", "scenes.js", "maps.js", "questions.js", 
   eval(fs.readFileSync(base + f, "utf8"));
 }
 const D = window.GEO_DATA, Q = window.QBank, E = window.Engine;
+Q.ensureClues(); // Nationals clue cards compile from tossups.js (loaded after questions.js)
 const errors = [];
 
 // ---------- data shape ----------

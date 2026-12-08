@@ -43,6 +43,7 @@ window.Engine = (function () {
 
   // Facts available for this learner: advanced content only in Advanced mode.
   function topicFacts(s, topicId) {
+    if (Q.ensureClues) Q.ensureClues();
     const list = Q.byTopic[topicId] || [];
     return s.settings.advanced ? list : list.filter((f) => !f.adv);
   }
@@ -311,6 +312,13 @@ window.Engine = (function () {
     // no repeated subjects/answers within one round (misses re-ask is exempt)
     const used = new Set(sess.usedAnswers || []);
     const fresh = (f) => !used.has(Q.normalize(f.label || ""));
+    // Nationals daily quest (coach.js `quest`): a planned mix of stretch
+    // material instead of the backlog-first default. Never in the bee taper.
+    const qplan = questPlan(s);
+    if (qplan && !taper && !sess.topic && sess.mode === "practice") {
+      const q = questNext(s, sess, qplan, askedSet, fresh, now);
+      if (q) return q;
+    }
     // a hot streak (≥85% recent accuracy) unlocks harder picks
     const hot = recentAccuracy(s) >= 0.85;
     // 2. overdue scheduled reviews — cap grows with the backlog (4..8).
@@ -375,6 +383,105 @@ window.Engine = (function () {
       }
     }
     return best ? makeQ(s, best, { review: true }) : null;
+  }
+
+  // --- Nationals daily quest ---------------------------------------------
+  // coach.js `quest` turns Adventure into Nationals prep (see NATIONALS.md):
+  // each 10-question round follows QUEST_SLOTS —
+  //   warm    confidence builder: a fact he already knows (due ones first)
+  //   clue    Nationals clue card: a multi-clue tossup paragraph, tier 3-5,
+  //           weighted toward his weak buzzer regions (coach buzz.regions)
+  //   stretch new material at tier >= stretchTier (default 4), focus topics
+  //           favoured; flags and map-ID excluded (not Nationals categories)
+  //   miss    spaced review of misses: due facts he has missed, worst first
+  // On-ramp: after 2 misses in a row, or under 50% after 4 answers, the next
+  // stretch/clue slot becomes a warm-up so a 2nd grader is never buried.
+  const QUEST_SLOTS = ["warm", "clue", "stretch", "miss", "clue", "stretch", "warm", "clue", "miss", "stretch"];
+  const QUEST_SKIP_STRETCH = new Set(["flags", "usmap", "worldmap", "clues", "maps"]);
+  // On for any explorer following the coach plan toward a competition (the
+  // nightly coach rewrites coach.js and may drop the field); `quest: false`
+  // or {on: false} turns it off.
+  function questPlan(s) {
+    const cp = coachPlan(s);
+    if (cp.quest === false || !(cp.quest || cp.target)) return null;
+    const c = cp.quest || {};
+    if (c.on === false) return null;
+    return { stretchTier: Math.max(2, Math.min(5, c.stretchTier || 4)), clueMin: Math.max(1, Math.min(5, c.clueMin || 3)) };
+  }
+  function questNext(s, sess, plan, askedSet, fresh, now) {
+    const topics = sessionTopics(s, sess);
+    const tids = new Set(topics.map((t) => t.id));
+    let slot = QUEST_SLOTS[sess.i % QUEST_SLOTS.length];
+    const shaky = (sess.missRun || 0) >= 2 || (sess.i >= 4 && sess.correct / sess.i < 0.5);
+    if (shaky && (slot === "stretch" || slot === "clue")) slot = "warm";
+    const ok = (f) => !askedSet.has(f.id) && fresh(f);
+    const order = { warm: ["warm"], clue: ["clue", "stretch", "warm"], stretch: ["stretch", "clue", "warm"], miss: ["miss", "clue", "stretch", "warm"] }[slot];
+    for (const kind of order) {
+      const f = questPick(s, sess, kind, plan, topics, tids, ok, now);
+      if (f) {
+        const flags = { quest: kind, review: kind === "warm" || kind === "miss" };
+        if (kind === "stretch" || kind === "clue") {
+          const r = s.facts[f.id];
+          if (!r || !(r.c || r.w)) flags.fresh = true;
+          if (f.tier >= plan.stretchTier) flags.challenge = true;
+        }
+        if (kind === "stretch") (sess.stretchTopics = sess.stretchTopics || []).push(f.topic);
+        return makeQ(s, f, flags);
+      }
+    }
+    return null;
+  }
+  function questPick(s, sess, kind, plan, topics, tids, ok, now) {
+    const pickMin = (arr) => { let b = null, bv = Infinity; for (const [v, f] of arr) if (v < bv) { bv = v; b = f; } return b; };
+    if (kind === "warm") {
+      // known facts (box >= 2, more right than wrong), due first, then oldest
+      const c = [];
+      for (const t of topics) for (const f of topicFacts(s, t.id)) {
+        const r = s.facts[f.id];
+        if (!r || r.b < 2 || r.c <= r.w || !ok(f)) continue;
+        c.push([(r.due && r.due <= now ? 0 : 5) - Math.min(4, (now - (r.last || 0)) / (7 * DAY)) + Math.random() * 2, f]);
+      }
+      return pickMin(c);
+    }
+    if (kind === "miss") {
+      const c = [];
+      for (const t of topics) for (const f of topicFacts(s, t.id)) {
+        const r = s.facts[f.id];
+        if (!r || !r.w || !(r.w >= r.c || r.b <= 2) || !(r.due && r.due <= now) || !ok(f)) continue;
+        c.push([-(r.w - r.c) * 2 + r.b - Math.min(3, (now - r.due) / (7 * DAY)) + Math.random(), f]);
+      }
+      return pickMin(c);
+    }
+    if (kind === "clue") {
+      if (!tids.has("clues")) return null;
+      const regions = (coachPlan(s).buzz || {}).regions || {};
+      const c = [];
+      for (const f of topicFacts(s, "clues")) {
+        const r = s.facts[f.id];
+        if (!ok(f) || f.tier < plan.clueMin) continue;
+        const seen = r && (r.c || r.w);
+        if (seen && !(r.due && r.due <= now)) continue; // spaced: only when due again
+        const w = regions[f.item.region] || 1;
+        // unseen cards near the stretch tier first, his weak regions favoured
+        c.push([Math.abs(f.tier - plan.stretchTier) * 0.8 + (seen ? 1.5 : 0) - Math.log(w) * 2 + Math.random() * 1.5, f]);
+      }
+      return pickMin(c);
+    }
+    // stretch: unseen facts at/above the stretch tier, focus topics favoured
+    const focus = new Set(coachPlan(s).focusTopics || []);
+    const need = topicNeed(s);
+    const c = [];
+    for (const t of topics) {
+      if (QUEST_SKIP_STRETCH.has(t.id)) continue;
+      for (const f of topicFacts(s, t.id)) {
+        const r = s.facts[f.id];
+        if (f.tier < plan.stretchTier || (r && r.b > 0) || !ok(f)) continue;
+        // one stretch topic per round where possible, so a round ranges widely
+        const again = (sess.stretchTopics || []).filter((x) => x === t.id).length * 3;
+        c.push([again - (focus.has(t.id) ? 1.2 : 0) - Math.min(1.5, need[t.id] || 0.3) + Math.random() * 1.6, f]);
+      }
+    }
+    return pickMin(c);
   }
 
   // How much each topic needs attention: big when much of it has never been
@@ -468,7 +575,7 @@ window.Engine = (function () {
     const typed = !!(s.settings.typed && r.b >= 3 && fact.forms[0] !== "flagrev");
     // exam-style clue stems (the official JGB pattern) once material reaches
     // bee difficulty or the fact is already known — practice like the test
-    const rich = fact.tier >= 3 || r.b >= 3;
+    const rich = fact.tier >= 3 || r.b >= 3 || !!(flags && flags.quest);
     const q = Q.buildQuestion(fact, { form, typed, rich });
     q.flags = flags || {};
     return q;
@@ -509,6 +616,7 @@ window.Engine = (function () {
       if (correct) {
         sess.correct++;
         sess.streak++;
+        sess.missRun = 0;
         let gain = 10 * q.tier;
         if (q.flags.challenge) gain *= 2;
         if (sess.streak >= 3) gain += 5;
@@ -516,6 +624,7 @@ window.Engine = (function () {
         if (sess.streak > s.totals.bestStreak) s.totals.bestStreak = sess.streak;
       } else {
         sess.streak = 0;
+        sess.missRun = (sess.missRun || 0) + 1;
         if (sess.mode === "practice") sess.misses.push({ factId: q.factId, at: sess.i });
       }
     }
@@ -641,7 +750,8 @@ window.Engine = (function () {
   const IAC_TIERS = [1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5];
   // opts.exam: build a written-exam plan of opts.n questions (all 4-choice)
   function beePlan(kind, s, opts) {
-    const topics = enabledTopics(s).map((t) => t.id);
+    // quiz-only topics (Nationals clue cards) stay out of format-faithful mocks
+    const topics = enabledTopics(s).filter((t) => !t.quizOnly).map((t) => t.id);
     if (opts && opts.exam) {
       const n = opts.n || 50;
       const shift = Math.max(0, Math.min(2, coachPlan(s).mockShift || 0));
@@ -982,7 +1092,7 @@ window.Engine = (function () {
 
   return {
     ROUND_LEN, RANKS, BADGES, STICKERS, defaultState, rank, enabledTopics,
-    newSession, nextQuestion, record,
+    newSession, nextQuestion, record, questPlan,
     placementPlan, placementNext, placementRecord, placementFinish,
     beePlan, beeNext, beeRecord, beeFinish,
     topicSummary, dueCount, mergeState, factLabel, topicKnown, topicFacts, migrate,
