@@ -15,7 +15,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-06",
+  updated: "2026-12-07",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -28,5 +28,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 4, regions: { us: 1.1, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Rest days after the regional are fine (none since 12/04). Restart with about 15 minutes a day: Field Book reviews (477 due) plus one buzzer round. Lakes (9 of 27) and rivers (20 of 43) are his weakest buzzer areas, so 4 new river and lake tossups went in today: Zambezi, Indus, Lake Chad, Mackenzie.",
+  note: "Great restart on 12/07: 69 answers, 63 right (91%), plus 23/25 on a short quiz. Keep it to about 15 minutes a day: Field Book reviews (468 due) and one buzzer round. New tossups today for two recent misses: Devils Tower (Wyoming) and the Colorado Plateau. Lewis and Clark (missed 4 times) now has a memory hook: they went WEST to the Pacific.",
 };

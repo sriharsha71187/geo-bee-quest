@@ -8061,5 +8061,44 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "The Deh Cho Bridge opened in 2012. Before that, people crossed by ferry in summer and drove over the thick ice in winter.",
   "redset": ""
+ },
+ {
+  "id": "us-devils-tower",
+  "region": "us",
+  "cat": "landmark",
+  "clues": [
+   "Many Lakota people call this landmark Bear Lodge, and a legend says a giant bear's claws scratched the long grooves down its sides.",
+   "Standing about 867 feet tall above the Belle Fourche River, it was the spot where aliens land in the 1977 movie 'Close Encounters of the Third Kind.'",
+   "For the point, name this giant stone column in northeastern Wyoming that Theodore Roosevelt made the first US national monument in 1906."
+  ],
+  "a": "Devils Tower",
+  "alt": [
+   "Devil's Tower",
+   "Devils Tower National Monument",
+   "Bear Lodge"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "It began as melted rock underground. Wind and rain wore away the softer rock around it and left the hard column standing.",
+  "redset": ""
+ },
+ {
+  "id": "us-colorado-plateau",
+  "region": "us",
+  "cat": "region",
+  "clues": [
+   "Bryce Canyon's orange rock spires, Mesa Verde's cliff houses, and the stone logs of Petrified Forest all sit on this high, dry land.",
+   "It spreads over about 130,000 square miles around the Four Corners, and Monument Valley's red buttes and the stone windows of Arches are here too.",
+   "For the point, name this mile-high tableland of the Southwest, where the Colorado River carved the Grand Canyon."
+  ],
+  "a": "Colorado Plateau",
+  "alt": [
+   "Colorado Plateaus",
+   "the Colorado Plateau"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "The layers of rock in its canyon walls stack up like pages in a giant history book of the Earth.",
+  "redset": ""
  }
 ];
