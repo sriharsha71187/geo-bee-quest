@@ -8462,5 +8462,83 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "A French officer named Antoine de la Mothe Cadillac founded it in 1701.",
   "redset": ""
+ },
+ {
+  "id": "africa-congo-river",
+  "region": "africa",
+  "cat": "river",
+  "clues": [
+   "This is the deepest river on Earth: in some places its bottom lies more than 700 feet below the surface.",
+   "It is the only major river that crosses the equator twice, and only the Amazon pours more water into the sea.",
+   "For the point, name this river of central Africa that flows between the capitals Kinshasa and Brazzaville and shares its name with two countries."
+  ],
+  "a": "Congo River",
+  "alt": [
+   "Congo",
+   "The Congo",
+   "Zaire River",
+   "Zaire"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Kinshasa and Brazzaville face each other across it: the closest pair of capitals on Earth, apart from Rome and Vatican City.",
+  "redset": ""
+ },
+ {
+  "id": "canada-lake-huron",
+  "region": "canada",
+  "cat": "lake",
+  "clues": [
+   "Manitoulin Island, the largest island in any lake in the world, sits in this lake, and Manitoulin even has lakes of its own.",
+   "Its big eastern arm is called Georgian Bay, and the narrow Straits of Mackinac join it to its western neighbor.",
+   "For the point, name this second-largest Great Lake, shared by Michigan and Ontario and named by French explorers after a First Nations people."
+  ],
+  "a": "Lake Huron",
+  "alt": [
+   "Huron"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The Huron people call themselves the Wendat.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-lake-eyre",
+  "region": "oceania",
+  "cat": "lake",
+  "clues": [
+   "In 1964, Donald Campbell drove his car Bluebird across this lake's hard salt crust and set a land speed record of about 403 miles per hour.",
+   "Most years it is a dry, white salt pan, but after rare big floods it fills with water and becomes the largest lake in its country.",
+   "For the point, name this salt lake in South Australia, the lowest point in Australia, which added the Aboriginal name Kati Thanda in 2012."
+  ],
+  "a": "Lake Eyre",
+  "alt": [
+   "Eyre",
+   "Kati Thanda",
+   "Kati Thanda-Lake Eyre",
+   "Kati Thanda Lake Eyre"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its lowest spot is about 50 feet below sea level.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-kiribati",
+  "region": "oceania",
+  "cat": "country",
+  "clues": [
+   "Its island of Kiritimati is one of the first places on Earth to start each new year, since this country shifted the International Date Line at the end of 1994.",
+   "Its islands lie on both sides of the equator and on both sides of the 180th meridian, so it reaches into all four hemispheres.",
+   "For the point, name this Pacific island country, once the British-ruled Gilbert Islands, whose capital is South Tarawa."
+  ],
+  "a": "Kiribati",
+  "alt": [
+   "Republic of Kiribati"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Say it 'KIR-ee-bas': in the local language, the letters 'ti' make an 's' sound.",
+  "redset": ""
  }
 ];
