@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-08",
+  updated: "2026-12-09",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -28,10 +28,10 @@ window.GBQ_COACH = {
   // finals Sun May 30; aim at the first possible prelim day.
   target: { date: "2027-05-28", name: "Nationals in Orlando" },
   mockShift: 1,
-  quest: { stretchTier: 4, clueMin: 3 },
+  quest: { stretchTier: 4, clueMin: 4 },
   focusTopics: ["capitals", "worldphys", "worldmap", "regions", "landmarks"],
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 4, regions: { us: 1.1, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Steady second day back: 12/08 59 answers, 52 right (88%), plus 13 of 15 on an oral round and 23/25 on a short quiz. Still no buzzer round since 12/04: please do one tomorrow (buzzers are where bee points are won). New tossups for weak spots: Congo River, Lake Huron (Africa, Canada, lakes/rivers), Lake Eyre and Kiribati (Oceania). The Newfoundland question is reworded to be clearer.",
+  note: "Third steady day: 12/09 62 answers, 55 right (89%), plus 21/25 on a short quiz. Three days in a row near 90%, so Adventure clue cards now start at level 4. Still no buzzer round since 12/04: please do one buzzer round today, it is the skill the Nationals stage tests. New tossups for weak spots: Lake Nicaragua and Lake Geneva (lakes), Cape Breton Island (Canada), Palau (Oceania).",
 };

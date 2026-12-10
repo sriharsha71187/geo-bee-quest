@@ -8540,5 +8540,87 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "Say it 'KIR-ee-bas': in the local language, the letters 'ti' make an 's' sound.",
   "redset": ""
+ },
+ {
+  "id": "canada-cape-breton-island",
+  "region": "canada",
+  "cat": "island",
+  "clues": [
+   "Alexander Graham Bell, the inventor of the telephone, spent his summers in the village of Baddeck here, beside the salty Bras d'Or Lake that nearly cuts this place in two.",
+   "A scenic road called the Cabot Trail loops around its highlands, and the French built the stone Fortress of Louisbourg on its Atlantic coast in the 1700s.",
+   "For the point, name this large island, joined to the mainland by a causeway, that forms the northeastern part of Nova Scotia."
+  ],
+  "a": "Cape Breton Island",
+  "alt": [
+   "Cape Breton",
+   "Ile du Cap-Breton"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Since 1955 the Canso Causeway has let cars drive across the Strait of Canso onto the island.",
+  "redset": ""
+ },
+ {
+  "id": "latam-lake-nicaragua",
+  "region": "latam",
+  "cat": "lake",
+  "clues": [
+   "Its biggest island, Ometepe, is made of two volcanoes rising out of the water, and the island's name means 'two mountains.'",
+   "Bull sharks swim up the San Juan River from the Caribbean Sea to reach this fresh water, which the Indigenous name Cocibolca calls a 'sweet sea.'",
+   "For the point, name this largest lake in Central America, which shares its name with the country around it."
+  ],
+  "a": "Lake Nicaragua",
+  "alt": [
+   "Cocibolca",
+   "Lake Cocibolca",
+   "Lago de Nicaragua",
+   "Lago Cocibolca"
+  ],
+  "prompt": [
+   "Nicaragua"
+  ],
+  "t": 4,
+  "x": "The old Spanish city of Granada sits on its shore, with colorful houses and horse-drawn carriages.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-palau",
+  "region": "oceania",
+  "cat": "country",
+  "clues": [
+   "Snorkelers float among millions of golden jellyfish that barely sting in a marine lake on one of this country's Rock Islands.",
+   "In 2009 it became the first country to turn its waters into a shark sanctuary, and in 2006 it moved its capital from Koror to Ngerulmud on the big island of Babeldaob.",
+   "For the point, name this island country in the western Pacific, east of the Philippines, that became independent in 1994."
+  ],
+  "a": "Palau",
+  "alt": [
+   "Republic of Palau",
+   "Belau"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its Rock Islands look like green mushrooms because the sea has worn away their bottoms.",
+  "redset": ""
+ },
+ {
+  "id": "europe-lake-geneva",
+  "region": "europe",
+  "cat": "lake",
+  "clues": [
+   "A huge fountain called the Jet d'Eau shoots water about 140 meters into the air at its western end, right where the Rhone River flows out.",
+   "This crescent-shaped water lies on the north side of the Alps, with Lausanne, home of the International Olympic Committee, on its north shore and France on its south shore.",
+   "For the point, name this large lake shared by Switzerland and France, named after the Swiss city at its tip."
+  ],
+  "a": "Lake Geneva",
+  "alt": [
+   "Lac Leman",
+   "Lake Leman",
+   "Lac Léman",
+   "Leman"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Chillon Castle stands on a rocky island near the eastern shore, so it seems to float on the water.",
+  "redset": ""
  }
 ];
