@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-09",
+  updated: "2026-12-10",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -33,5 +33,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 4, regions: { us: 1.1, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Third steady day: 12/09 62 answers, 55 right (89%), plus 21/25 on a short quiz. Three days in a row near 90%, so Adventure clue cards now start at level 4. Still no buzzer round since 12/04: please do one buzzer round today, it is the skill the Nationals stage tests. New tossups for weak spots: Lake Nicaragua and Lake Geneva (lakes), Cape Breton Island (Canada), Palau (Oceania).",
+  note: "No new practice logged since 12/09 (89% that day; three steady days at 88-91%). Nothing changed in the plan. Still no buzzer round since the regional on 12/04: if something about the buzzer screen is putting him off, tell the coach; otherwise one short round (even 5 tossups) a day is the best Nationals habit. New tossups for weak spots: Yellow River (rivers), Lake Volta (lakes, Africa), Marshall Islands (Oceania, and it drills the capital Majuro he missed).",
 };

@@ -8622,5 +8622,68 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "Chillon Castle stands on a rocky island near the eastern shore, so it seems to float on the water.",
   "redset": ""
+ },
+ {
+  "id": "asia-yellow-river",
+  "region": "asia",
+  "cat": "river",
+  "clues": [
+   "This river crosses a high plateau of fine, windblown soil called loess and picks up so much of it that its muddy water turns brownish gold.",
+   "Because that mud piles up on its bed and makes it flood, people nicknamed this river 'China's Sorrow.' It ends in the Bohai Sea.",
+   "For the point, name this second-longest river in China, called the Huang He, which is named for its color."
+  ],
+  "a": "Yellow River",
+  "alt": [
+   "Huang He",
+   "Huang Ho",
+   "Hwang Ho",
+   "Huanghe"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "It carries more mud than almost any other big river in the world.",
+  "redset": ""
+ },
+ {
+  "id": "africa-lake-volta",
+  "region": "africa",
+  "cat": "lake",
+  "clues": [
+   "The Black and White branches of one river used to meet in north-central Ghana, but their meeting place now lies at the bottom of this water.",
+   "The Akosombo Dam, finished in 1965, made this water, which covers more land than any other reservoir built by people.",
+   "For the point, name this huge artificial lake in Ghana, named after the river its dam holds back."
+  ],
+  "a": "Lake Volta",
+  "alt": [
+   "Volta Lake",
+   "Volta Reservoir"
+  ],
+  "prompt": [
+   "Volta",
+   "Volta River"
+  ],
+  "t": 4,
+  "x": "The dam's power station makes electricity for much of Ghana.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-marshall-islands",
+  "region": "oceania",
+  "cat": "country",
+  "clues": [
+   "In 1946 the United States began testing nuclear bombs at Bikini Atoll in this country, and a two-piece swimsuit was named after that atoll.",
+   "This country's low coral atolls lie in two long chains, Ralik in the west and Ratak in the east, and the US Army tests missiles at Kwajalein Atoll.",
+   "For the point, name this Pacific country north of the equator whose capital is Majuro."
+  ],
+  "a": "Marshall Islands",
+  "alt": [
+   "Republic of the Marshall Islands",
+   "Marshalls",
+   "RMI"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Most of its land is only a few feet above the sea.",
+  "redset": ""
  }
 ];
