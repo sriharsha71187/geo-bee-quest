@@ -8534,7 +8534,8 @@ window.GEO_TOSSUPS = [
   ],
   "a": "Kiribati",
   "alt": [
-   "Republic of Kiribati"
+   "Republic of Kiribati",
+   "Kiribas"
   ],
   "prompt": [],
   "t": 4,
@@ -8684,6 +8685,87 @@ window.GEO_TOSSUPS = [
   "prompt": [],
   "t": 4,
   "x": "Most of its land is only a few feet above the sea.",
+  "redset": ""
+ },
+ {
+  "id": "us-missouri-river",
+  "region": "us",
+  "cat": "river",
+  "clues": [
+   "In the summer of 1805, Lewis and Clark paddled up this river until they reached the spot in Montana where three smaller rivers join to begin it.",
+   "Bismarck and Pierre, the capitals of North Dakota and South Dakota, both sit on its banks, and its heavy load of silt earned it the nickname 'Big Muddy.'",
+   "For the point, name this river, usually called the longest in the United States, that joins the Mississippi just north of St. Louis."
+  ],
+  "a": "Missouri River",
+  "alt": [
+   "Missouri",
+   "Big Muddy"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "At Three Forks, Montana, Lewis and Clark named the three rivers that start it after Thomas Jefferson, James Madison, and Albert Gallatin.",
+  "redset": ""
+ },
+ {
+  "id": "us-sierra-nevada",
+  "region": "us",
+  "cat": "mountain",
+  "clues": [
+   "This range's name is Spanish for 'snowy mountains,' and a neighboring state took the second word of that name as its own.",
+   "Yosemite, Sequoia, and Kings Canyon national parks all lie in these mountains, and Lake Tahoe sits high up near their eastern edge.",
+   "For the point, name this mountain range of eastern California whose Mount Whitney is the highest peak in the lower 48 states."
+  ],
+  "a": "Sierra Nevada",
+  "alt": [
+   "Sierra Nevada Mountains",
+   "Sierra Nevada Range",
+   "Sierra Nevadas",
+   "the Sierra",
+   "Sierras",
+   "High Sierra"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Yosemite Falls, in these mountains, is the tallest waterfall in the United States.",
+  "redset": ""
+ },
+ {
+  "id": "us-florida-keys",
+  "region": "us",
+  "cat": "island",
+  "clues": [
+   "A road called the Overseas Highway hops across 42 bridges to link these islands, and one of those bridges is almost seven miles long.",
+   "Snorkelers near the top of this chain explore the only living coral barrier reef off the mainland United States, and at its far end a marker for the southernmost point of the lower 48 stands about 90 miles from Cuba.",
+   "For the point, name this curving chain of small islands off the southern tip of Florida."
+  ],
+  "a": "Florida Keys",
+  "alt": [
+   "Keys",
+   "the Keys"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "U.S. Route 1 starts at a Mile Marker 0 sign in Key West and runs all the way up the East Coast to Maine.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-great-dividing-range",
+  "region": "oceania",
+  "cat": "mountain",
+  "clues": [
+   "Rain that falls on the east side of this long chain of highlands runs down to the Pacific, while rain on its west side flows inland toward the Murray and Darling rivers.",
+   "It stretches more than 2,000 miles through Queensland, New South Wales, and Victoria, and its Snowy Mountains hold Mount Kosciuszko.",
+   "For the point, name this mountain system that runs down the whole eastern side of Australia."
+  ],
+  "a": "Great Dividing Range",
+  "alt": [
+   "Great Divide",
+   "Eastern Highlands",
+   "Great Dividing Ranges"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Mount Kosciuszko, the highest point on mainland Australia, is about 7,310 feet tall, so strong walkers can hike to the top in a day.",
   "redset": ""
  }
 ];
