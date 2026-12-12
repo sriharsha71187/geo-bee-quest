@@ -1,7 +1,7 @@
 /* GeoBee Quest — the World Navigator.
  *
- * A war-room globe in an old-map style: parchment lands tinted by continent,
- * a deep ink sea, gold medallion markers for ~400 places the Learn section
+ * A war-room globe in an old-map frame around the real Earth (js/earth.js:
+ * forests, deserts, mountains and ice; parchment tints when WebGL is missing), gold medallion markers for ~400 places the Learn section
  * teaches, fog of war over lands he hasn't met, a clickable minimap and a
  * resource bar of layers. Hover (or tap) anything for a scroll card with the
  * Learn facts about it and a button that opens the Learn page.
@@ -112,6 +112,9 @@ window.Navigator = (function () {
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", "World Navigator globe. Drag to spin, hover or tap places to learn about them.");
     host.appendChild(svg);
+    // the real Earth (forests, deserts, mountains, ice) under the borders and markers
+    const earth = window.Earth ? window.Earth.create(host) : null;
+    if (earth) earth.onReady(() => { host.classList.add("real"); draw(); });
     const mk = (tag, cls, parent, attrs) => {
       const e = document.createElementNS(NS, tag);
       if (cls) e.setAttribute("class", cls);
@@ -142,7 +145,7 @@ window.Navigator = (function () {
         <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1a0e04" flood-opacity=".7"/></filter>`;
     const gGlow = mk("circle", "", svg, { fill: "url(#nv-glow)" });
     const sea = mk("path", "nv-sea", svg, { fill: "url(#nv-sea)" });
-    const waves = mk("path", "", svg, { fill: "url(#nv-waves)", "pointer-events": "none" });
+    const waves = mk("path", "nv-waves", svg, { fill: "url(#nv-waves)", "pointer-events": "none" });
     const grid = mk("path", "nv-grid");
     const gLand = mk("g", "nv-land");
     const paths = feats.map((f) => {
@@ -151,8 +154,8 @@ window.Navigator = (function () {
       p.style.setProperty("--tint", TINT[contOf(f.properties.name)] || "#d8c79c");
       return p;
     });
-    const paper = mk("path", "", svg, { fill: "url(#nv-paper)", "pointer-events": "none", opacity: ".55", style: "mix-blend-mode:multiply" });
-    const shade = mk("path", "", svg, { fill: "url(#nv-shade)", "pointer-events": "none" });
+    const paper = mk("path", "nv-paper", svg, { fill: "url(#nv-paper)", "pointer-events": "none", opacity: ".55", style: "mix-blend-mode:multiply" });
+    const shade = mk("path", "nv-shade", svg, { fill: "url(#nv-shade)", "pointer-events": "none" });
     const gLab = mk("g", "nv-labels");
     const labels = OCEANS.map(([t, x, y]) => { const e = mk("text", "nv-ocean", gLab); e.textContent = t; return { t, c: [x, y], e }; });
     const gPins = mk("g", "nv-pins");
@@ -179,7 +182,7 @@ window.Navigator = (function () {
     const count = (layer) => places.filter((p) => KINDS[p.k].layer === layer).length;
     res.innerHTML = LAYERS.map(([id, i, name]) =>
       `<button class="nav-chip ${on[id] ? "on" : ""}" data-l="${id}" title="${name}" aria-pressed="${!!on[id]}"><span>${i}</span><b>${count(id)}</b><small>${name}</small></button>`).join("") +
-      `<button class="nav-chip fog ${on.fog ? "on" : ""}" data-l="fog" title="Fog over lands not met yet" aria-pressed="${!!on.fog}"><span>🌫️</span><small>Fog of war</small></button>`;
+      `<button class="nav-chip fog ${on.fog ? "on" : ""}" data-l="fog" title="Clouds over lands not met yet" aria-pressed="${!!on.fog}"><span>☁️</span><small>Clouds</small></button>`;
     res.querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => {
       const l = b.dataset.l; on[l] = !on[l]; b.classList.toggle("on", on[l]); b.setAttribute("aria-pressed", on[l]);
       saveLayers(); classes(); draw();
@@ -228,7 +231,9 @@ window.Navigator = (function () {
         g.setAttribute("class", `nv-pin k-${p.k} lv${lvl}` + (sel.pin === p ? " sel" : "") + (hot.pin === p ? " hot" : ""));
       });
     }
+    let placeEarth = true;
     function layout() {
+      placeEarth = true;
       const w = host.clientWidth || 340;
       size = Math.max(280, Math.min(w, 720, (window.innerHeight || 820) - 120));
       svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
@@ -238,6 +243,11 @@ window.Navigator = (function () {
     }
     function draw() {
       projection.scale(R0 * zoom).translate([size / 2, size / 2]).rotate(rot);
+      if (earth) {
+        earth.draw(size, size, R0 * zoom, rot);
+        const cv = host.querySelector(".earth-canvas");
+        if (cv && placeEarth) { placeEarth = false; const a = svg.getBoundingClientRect(), b = host.getBoundingClientRect(); cv.style.left = (a.left - b.left) + "px"; cv.style.top = (a.top - b.top) + "px"; }
+      }
       const sph = path({ type: "Sphere" });
       sea.setAttribute("d", sph); waves.setAttribute("d", sph); paper.setAttribute("d", sph); shade.setAttribute("d", sph);
       gGlow.setAttribute("cx", size / 2); gGlow.setAttribute("cy", size / 2); gGlow.setAttribute("r", Math.min(R0 * zoom + 14, size));
@@ -252,7 +262,7 @@ window.Navigator = (function () {
         if (g.style.display === "none") return;
         const p = g._p;
         if (p.k === "capital" && zoom < 1.7 && hot.country !== p.country && sel.country !== p.country && sel.pin !== p) { g.setAttribute("visibility", "hidden"); return; }
-        const vis = d3.geoDistance(p.c, center) < Math.PI / 2 - 0.04;
+        const vis = d3.geoDistance(p.c, center) < Math.PI / 2 - 0.1;
         if (!vis) { g.setAttribute("visibility", "hidden"); return; }
         g.removeAttribute("visibility");
         const [x, y] = projection(p.c);
@@ -281,20 +291,28 @@ window.Navigator = (function () {
       drawMiniView();
       if (sel.pin || sel.country) placeCard();
     }
-    function tick() {
+    let lastT = 0, coast = null, trail = [];
+    function tick(now) {
       raf = 0;
       if (!svg.isConnected) { destroy(); return; }
+      const dt = Math.min(48, lastT ? now - lastT : 16); lastT = now;
       if (anim) {
         const t = Math.min(1, (performance.now() - anim.t0) / anim.ms), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         rot = [anim.r0[0] + (anim.r1[0] - anim.r0[0]) * e, anim.r0[1] + (anim.r1[1] - anim.r0[1]) * e, 0];
         zoom = anim.z0 + (anim.z1 - anim.z0) * e;
         if (t >= 1) anim = null;
-      } else if (spinning) rot = [rot[0] + 0.1, rot[1], 0];
+      } else if (coast) {
+        // a flick keeps it turning, slowing like a real globe on its stand
+        rot = [rot[0] + coast[0] * dt, Math.max(-85, Math.min(85, rot[1] + coast[1] * dt)), 0];
+        const f = Math.pow(0.94, dt / 16);
+        coast = [coast[0] * f, coast[1] * f];
+        if (Math.abs(coast[0]) + Math.abs(coast[1]) < 0.004) coast = null;
+      } else if (spinning) rot = [rot[0] + 0.005 * dt, rot[1], 0];
       draw();
-      if (anim || spinning) raf = requestAnimationFrame(tick);
+      if (anim || coast || spinning) raf = requestAnimationFrame(tick);
     }
-    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const halt = () => { spinning = false; anim = null; };
+    const kick = () => { if (!raf) { lastT = 0; raf = requestAnimationFrame(tick); } };
+    const halt = () => { spinning = false; anim = null; coast = null; };
     function flyTo(c, z, ms) {
       halt();
       let dl = -c[0] - rot[0]; dl = ((dl + 540) % 360) - 180;
@@ -434,7 +452,7 @@ window.Navigator = (function () {
     svg.addEventListener("pointerdown", (e) => {
       halt();
       pts.set(e.pointerId, [e.clientX, e.clientY]);
-      if (pts.size === 1) down = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false, rot: rot.slice(), tgt: targetAt(e) };
+      if (pts.size === 1) { down = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false, rot: rot.slice(), tgt: targetAt(e) }; trail = [[performance.now(), rot[0], rot[1]]]; }
       else if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: zoom }; down = null; }
     });
     svg.addEventListener("pointermove", (e) => {
@@ -459,12 +477,20 @@ window.Navigator = (function () {
       if (!down.moved) return;
       const k = 180 / (Math.PI * R0 * zoom) * (size / (svg.getBoundingClientRect().width || size));
       rot = [down.rot[0] + dx * k, Math.max(-85, Math.min(85, down.rot[1] - dy * k)), 0];
+      trail.push([performance.now(), rot[0], rot[1]]); if (trail.length > 6) trail.shift();
       kick();
     });
     const up = (e) => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
       if (pts.size < 2) pinch = null;
+      if (down && down.moved && e.type === "pointerup" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        const now = performance.now(), a = trail.find((s) => now - s[0] < 120) || trail[0], b = trail[trail.length - 1], dt = b[0] - a[0];
+        if (dt > 8 && now - b[0] < 80) {
+          const v = [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt];
+          if (Math.abs(v[0]) + Math.abs(v[1]) > 0.03) { coast = [Math.max(-1.2, Math.min(1.2, v[0])), Math.max(-0.5, Math.min(0.5, v[1]))]; kick(); }
+        }
+      }
       if (down && !down.moved && e.type === "pointerup" && Date.now() - down.t < 700) {
         const t = down.tgt, [x, y] = local(e);
         if (t) {
@@ -488,7 +514,7 @@ window.Navigator = (function () {
     }));
     const onResize = () => layout();
     window.addEventListener("resize", onResize);
-    function destroy() { if (raf) cancelAnimationFrame(raf); raf = 0; spinning = false; anim = null; window.removeEventListener("resize", onResize); }
+    function destroy() { if (raf) cancelAnimationFrame(raf); raf = 0; spinning = false; anim = null; coast = null; window.removeEventListener("resize", onResize); if (earth) earth.destroy(); }
 
     classes(); layout(); score(); kick();
     return { flyToPlace: (n) => { const p = places.find((x) => x.n === n); if (p) { flyToPlace(p); pinCard({ type: "place", p }); } }, destroy, refresh: () => { info.clear(); classes(); score(); } };

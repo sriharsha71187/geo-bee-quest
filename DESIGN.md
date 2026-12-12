@@ -26,3 +26,9 @@ GeoBee Quest has two looks. **Quest map** is the default; **Classic** is the ori
 
 ## Classic world (`css/style.css`)
 Warm paper, white tiles, terracotta primary and sage chips, Quicksand, and clay buttons that sink on press. It is unchanged apart from the shared polish (verdict marks, round progress bar, hover gating, motion tokens).
+
+## Real-Earth globes (`js/earth.js`, `js/landscapes.js`)
+The Globe and the World Navigator draw the real Earth: Natural Earth II shaded relief (public domain, naturalearthdata.com), shrunk to `img/earth-2k.jpg` (loads first) and `img/earth.jpg` (4096 px, follows), painted by a WebGL shader that uses the same orthographic maths as d3, so the SVG borders, markers and tap targets sit exactly on it. Without WebGL, both fall back to the old flat colours. Lands are see-through with thin white borders. Mastery colours become a "🎨 What I know" switch, so the default view is the landscape itself. Flick to spin: the globe coasts and slows down like a real one on a stand.
+- **Explore:** six land-kind chips (Desert, Rainforest, Mountains, Ice sheet, Grassland, Cold forest). Each says how that kind looks from space and lights up every place of that kind. White landscape tags sit on the ball, and **Spin!** whirls it onto a landscape or an unmet country.
+- **Landscapes!** (hunt): "Find the Atacama Desert! Look for land that is tan or orange." He taps the land itself. A miss names what he tapped instead, and the second miss flies there and circles it. Stars go 3/2/1. It's play only, so no fact records.
+- **Navigator:** the parchment frame stays, but the ball is real. "Fog of war" became light **Clouds** over lands he hasn't met.

@@ -737,15 +737,14 @@
     o = o || {};
     const back = o.back || renderHome;
     const mode = o.mode || "explore";
+    if (globeView) { globeView.destroy(); globeView = null; }
     show("#screen-learn");
+    const tab = (id, label) => `<button class="${mode === id ? "on" : ""}" id="gt-${id}" role="tab" aria-selected="${mode === id}">${label}</button>`;
     $("#screen-learn").innerHTML = `
       <div class="quiz-top">
         <button class="icon-btn" id="btn-back">← Back</button>
         <span class="stat">🌍 Globe</span>
-        <span class="globe-tabs" role="tablist">
-          <button class="${mode === "explore" ? "on" : ""}" id="gt-explore" role="tab" aria-selected="${mode === "explore"}">Explore</button>
-          <button class="${mode === "find" ? "on" : ""}" id="gt-find" role="tab" aria-selected="${mode === "find"}">Find it!</button>
-        </span>
+        <span class="globe-tabs" role="tablist">${tab("explore", "Explore")}${tab("hunt", "Landscapes!")}${tab("find", "Find it!")}</span>
       </div>
       <div class="card globe-card">
         <div id="globe-top"></div>
@@ -761,10 +760,10 @@
           <div id="globe-info" aria-live="polite"></div>
         </div>
       </div>`;
-    $("#btn-back").onclick = back;
-    $("#gt-explore").onclick = () => renderGlobe({ ...o, mode: "explore", focus: null });
-    $("#gt-find").onclick = () => renderGlobe({ ...o, mode: "find", focus: null });
+    $("#btn-back").onclick = () => { if (globeView) globeView.destroy(); back(); };
+    ["explore", "hunt", "find"].forEach((m) => ($("#gt-" + m).onclick = () => renderGlobe({ ...o, mode: m, focus: null })));
     if (mode === "find") return globeFind(o);
+    if (mode === "hunt") return globeHunt(o);
     globeExplore(o);
   }
   function globeTools(g) {
@@ -780,10 +779,22 @@
     if (r.top > window.innerHeight - 120) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   const GLOBE_CLASS = ["g-unseen", "g-learning", "g-known", "g-mastered"];
+  const GLOBE_TINTS = "gbq.globe.tints";
+  // Explore: the real Earth with its landscapes named. Tap a landscape tag
+  // to learn how that kind of land looks from space, a country to meet it,
+  // a kind in the legend to light up every place of that kind, or Spin!
   function globeExplore(o) {
+    const LS = window.GEO_LANDSCAPES;
+    let tintsOn = false;
+    try { tintsOn = localStorage.getItem(GLOBE_TINTS) === "1"; } catch (e) {}
     $("#globe-top").innerHTML = `
-      <p class="muted" style="margin:0 0 6px">Drag to spin. Tap any country to meet it.</p>
-      <div class="atlas-legend">
+      ${LS ? `<div class="scape-legend" role="group" aria-label="Kinds of land">${Object.entries(LS.TYPES).map(([id, t]) =>
+        `<button class="scape-chip" data-t="${id}" aria-pressed="false" style="--tc:${t.color}"><i>${t.i}</i>${esc(t.name)}</button>`).join("")}</div>` : ""}
+      <div class="globe-actions">
+        <button class="big green spin-btn" id="g-spin"><span>🌀</span> Spin!</button>
+        <button class="globe-switch" id="g-tints" aria-pressed="${tintsOn}">🎨 What I know</button>
+      </div>
+      <div class="atlas-legend" id="g-legend" ${tintsOn ? "" : "hidden"}>
         <span><i class="atl-chip atl-unseen"></i> not met yet</span>
         <span><i class="atl-chip atl-learning"></i> learning</span>
         <span><i class="atl-chip atl-known"></i> known</span>
@@ -791,16 +802,187 @@
       </div>`;
     const g = (globeView = window.Globe.create($("#globe"), {
       hover: true,
+      landscapes: !!LS,
       fillClass: (n) => (countryOf(n) ? GLOBE_CLASS[globeLevel(n)] : ""),
       onTap: (n) => globeCard(g, n, true),
+      onLandscape: (r) => scapeCard(g, r, true),
+    }));
+    g.setTints(tintsOn);
+    globeTools(g);
+    $("#g-tints").onclick = (e) => {
+      tintsOn = !tintsOn; g.setTints(tintsOn);
+      e.currentTarget.setAttribute("aria-pressed", tintsOn);
+      $("#g-legend").hidden = !tintsOn;
+      try { localStorage.setItem(GLOBE_TINTS, tintsOn ? "1" : "0"); } catch (err) {}
+    };
+    let litType = null;
+    document.querySelectorAll(".scape-chip").forEach((b) => (b.onclick = () => {
+      const t = b.dataset.t;
+      litType = litType === t ? null : t;
+      document.querySelectorAll(".scape-chip").forEach((x) => x.setAttribute("aria-pressed", x.dataset.t === litType));
+      g.lightType(litType);
+      if (!litType) { g.ring(null); return; }
+      // visit the biggest one of that kind and tell him how to spot it
+      const r = LS.REGIONS.find((x) => x.type === t);
+      g.flyToPoint([r.at[1], r.at[0]], 1.3, 1000);
+      g.ring(null);
+      typeCard(t);
+      speak(LS.TYPES[t].about);
+    }));
+    // Spin! whirls the globe and lands on a landscape or a country he hasn't met
+    const spinBtn = $("#g-spin");
+    spinBtn.onclick = () => {
+      spinBtn.classList.remove("whirl"); void spinBtn.offsetWidth; spinBtn.classList.add("whirl");
+      const fresh = window.GEO_DATA.COUNTRIES.filter((c) => Q.byId["wm:" + c.n] && globeLevel(c.n) === 0 && g.has(c.n));
+      const pickScape = LS && Math.random() < 0.45;
+      if (pickScape) {
+        const r = LS.REGIONS[Math.floor(Math.random() * LS.REGIONS.length)];
+        g.ring(null); g.select(null);
+        g.flyToPoint([r.at[1], r.at[0]], 1.4, 2200, { spins: 1, done: () => scapeCard(g, r, true) });
+      } else {
+        const pool = fresh.length ? fresh : window.GEO_DATA.COUNTRIES.filter((c) => g.has(c.n));
+        const c = pool[Math.floor(Math.random() * pool.length)];
+        g.ring(null); g.select(null);
+        g.flyTo(c.n, 2200, { spins: 1, done: () => globeCard(g, c.n, true) });
+      }
+    };
+    $("#globe-info").innerHTML = `<p class="muted globe-hint">👆 Tap a land tag like <b>🏜️ Sahara Desert</b> to see what it is, or tap a country to meet it. Flick the globe to make it spin!</p>`;
+    if (o.focus && countryOf(o.focus)) { g.flyTo(o.focus, 1200); globeCard(g, o.focus, false); }
+  }
+  function typeCard(t) {
+    const T = window.GEO_LANDSCAPES.TYPES[t];
+    const regs = window.GEO_LANDSCAPES.REGIONS.filter((r) => r.type === t);
+    $("#globe-info").innerHTML = `
+      <div class="globe-info-card scape-card" style="--tc:${T.color}">
+        <div class="gi-emoji">${T.i}</div>
+        <div class="gi-body">
+          <h2>${esc(T.name)}</h2>
+          <span class="looks">From space: ${esc(T.looks)}</span>
+          <p>${esc(T.about)}</p>
+          <p class="muted">Lit up on the globe: ${regs.map((r) => esc(r.name)).join(", ")}.</p>
+          <button class="icon-btn small" id="gi-say">🔊 Read it</button>
+        </div>
+      </div>`;
+    $("#gi-say").onclick = () => forceSpeak(T.about);
+    infoIntoView();
+  }
+  function scapeCard(g, r, say) {
+    const T = window.GEO_LANDSCAPES.TYPES[r.type];
+    g.select(null); g.ring(r, "hint");
+    const said = `${r.name}. ${T.name}. ${r.note}`;
+    $("#globe-info").innerHTML = `
+      <div class="globe-info-card scape-card" style="--tc:${T.color}">
+        <div class="gi-emoji">${T.i}</div>
+        <div class="gi-body">
+          <h2>${esc(r.name)}</h2>
+          <span class="looks">${esc(T.name)} · looks ${esc(T.looks)}</span>
+          <p>${esc(r.note)}</p>
+          <p class="muted">${esc(T.about)}</p>
+          <button class="icon-btn small" id="gi-say">🔊 Read it</button>
+        </div>
+      </div>`;
+    $("#gi-say").onclick = () => forceSpeak(said + " " + T.about);
+    if (say) speak(said);
+    infoIntoView();
+  }
+
+  // Landscape hunt: "Tap the biggest rainforest!" He spins the real Earth and
+  // taps the land itself, so he learns what each kind of land looks like.
+  // A miss names what he tapped instead; after two misses the globe turns to
+  // show it. Stars: 3 first try, 2 second, 1 shown. Play only: no fact records.
+  const HUNT_LEN = 8;
+  function globeHunt() {
+    const LS = window.GEO_LANDSCAPES;
+    if (!LS) return globeExplore({});
+    const order = LS.REGIONS.slice().sort(() => Math.random() - 0.5).slice(0, HUNT_LEN);
+    const run = { i: -1, stars: 0, cur: null, tries: 0, done: false };
+    const near = (ll, r) => r.pts.some(([la, lo, rad]) => window.d3.geoDistance(ll, [lo, la]) * 180 / Math.PI <= rad + 1.5);
+    const g = (globeView = window.Globe.create($("#globe"), {
+      landscapes: false,
+      fillClass: () => "",
+      tappable: () => false,
+      onPoint: (ll) => { tap(ll); return true; },
     }));
     globeTools(g);
-    $("#globe-info").innerHTML = `<p class="muted globe-hint">👆 Tap a country to see its name, capital and flag.</p>`;
-    if (o.focus && countryOf(o.focus)) { g.flyTo(o.focus, 1200); globeCard(g, o.focus, false); }
+    function clue(r) {
+      const T = LS.TYPES[r.type];
+      return `Find the <b>${esc(r.name)}</b>! It's ${T.i} ${esc(T.name.toLowerCase())}, so look for land that is <b>${esc(T.looks)}</b>.`;
+    }
+    function ask() {
+      run.i++;
+      if (run.i >= order.length) return end();
+      const r = (run.cur = order[run.i]); run.tries = 0; run.done = false;
+      g.ring(null); g.reset();
+      $("#globe-top").innerHTML = `
+        <div class="find-ask"><span class="stat">${run.i + 1} / ${order.length}</span>
+          <span class="find-name">${LS.TYPES[r.type].i} Find the <b>${esc(r.name)}</b>!</span>
+          <button class="icon-btn small" id="find-say" aria-label="Say it again">🔊</button>
+          <span class="stat hunt-stars">⭐ ${run.stars}</span></div>`;
+      $("#find-say").onclick = () => forceSpeak("Find the " + r.name);
+      $("#globe-info").innerHTML = `<p class="globe-hint">${clue(r)} Spin the globe and tap right on it.</p>`;
+      speak("Find the " + r.name + "!");
+    }
+    function whatIsAt(ll) {
+      const hit = LS.REGIONS.find((x) => x !== run.cur && near(ll, x));
+      return hit ? hit.name : null;
+    }
+    function tap(ll) {
+      const r = run.cur;
+      if (!r || run.done) return;
+      if (near(ll, r)) {
+        run.done = true;
+        const s = run.tries === 0 ? 3 : 2;
+        run.stars += s;
+        g.ring(r, "good");
+        sndGood();
+        if (run.tries === 0) confetti(14);
+        $("#globe-info").innerHTML = `<div class="feedback good"><b>${run.tries === 0 ? "🎉 You found it!" : "✅ There it is!"}</b> ${"⭐".repeat(s)}<br>${esc(r.note)}
+          <div class="row" style="margin-top:8px"><button class="big green" id="find-next">${run.i + 1 >= order.length ? "See my stars 🏁" : "Next ▶"}</button></div></div>`;
+        $("#find-next").onclick = ask;
+        speak((run.tries === 0 ? "You found it! " : "There it is! ") + r.note);
+        infoIntoView();
+        return;
+      }
+      run.tries++;
+      sndBad();
+      const other = whatIsAt(ll), T = LS.TYPES[r.type];
+      if (run.tries === 1) {
+        $("#globe-info").innerHTML = `<div class="feedback"><b>${other ? "That's the " + esc(other) + "." : "Not quite."}</b> Try again! Look for land that is <b>${esc(T.looks)}</b>.</div>`;
+        speak((other ? "That's the " + other + ". " : "Not quite. ") + "Try again! Look for land that is " + T.looks + ".");
+        return;
+      }
+      run.done = true;
+      run.stars += 1;
+      g.ring(r, "good");
+      g.flyToPoint([r.at[1], r.at[0]], 1.4, 1100);
+      $("#globe-info").innerHTML = `<div class="feedback"><b>Here's the ${esc(r.name)}.</b> ⭐ See how it looks ${esc(T.looks)}? ${esc(r.note)}
+        <div class="row" style="margin-top:8px"><button class="big green" id="find-next">${run.i + 1 >= order.length ? "See my stars 🏁" : "Next ▶"}</button></div></div>`;
+      $("#find-next").onclick = ask;
+      speak("Here's the " + r.name + ".");
+      infoIntoView();
+    }
+    function end() {
+      g.ring(null); g.reset();
+      const max = order.length * 3;
+      if (run.stars >= max * 0.75) { confetti(26); sndLevel(); }
+      $("#globe-top").innerHTML = "";
+      $("#globe-info").innerHTML = `<div class="globe-info-card" style="display:block;text-align:center">
+        <h2>⭐ ${run.stars} of ${max} stars!</h2>
+        <p class="muted">${run.stars >= max * 0.75 ? "You can read the land like a real explorer." : "Every landscape you find makes the next one easier to spot."}</p>
+        <div class="row" style="gap:10px;justify-content:center">
+          <button class="big green" id="find-again">Play again ▶</button>
+          <button class="big ghost" id="find-explore">Explore 🌍</button>
+        </div></div>`;
+      $("#find-again").onclick = () => renderGlobe({ mode: "hunt", back: $("#btn-back").onclick });
+      $("#find-explore").onclick = () => renderGlobe({ mode: "explore", back: $("#btn-back").onclick });
+      speak("You got " + run.stars + " stars!");
+    }
+    ask();
   }
   function globeCard(g, n, tapped) {
     const c = countryOf(n);
     if (!c) return;
+    if (g.ring) g.ring(null);
     g.select(null); g.select(n, "sel");
     if (Q.byId["wm:" + n]) { E.noteSeen(S, "wm:" + n); save(); }
     const page = learnBook("worldmap").pages.findIndex((pg) => pg.fact && pg.fact.id === "wm:" + n);
