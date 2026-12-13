@@ -8767,5 +8767,104 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "Mount Kosciuszko, the highest point on mainland Australia, is about 7,310 feet tall, so strong walkers can hike to the top in a day.",
   "redset": ""
+ },
+ {
+  "id": "world-atoll",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "The English name for this kind of island comes from a word in Dhivehi, the language of the Maldives, a country built almost entirely of them.",
+   "Charles Darwin guessed that each one starts as a volcano ringed by coral; the volcano slowly sinks while the coral keeps growing upward.",
+   "Bikini and Majuro in the Marshall Islands are famous examples.",
+   "For the point, name this kind of ring-shaped coral island that circles a lagoon."
+  ],
+  "a": "atoll",
+  "alt": [
+   "atoll",
+   "an atoll",
+   "atolls",
+   "coral atoll"
+  ],
+  "prompt": [
+   "coral reef",
+   "reef",
+   "island"
+  ],
+  "t": 3,
+  "x": "Almost every island in Kiribati and the Marshall Islands is an atoll, so most of their land sits only a few feet above the sea.",
+  "redset": ""
+ },
+ {
+  "id": "world-tundra",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "The name of this kind of land came into English through Russian, from the Sami people of the far north of Europe.",
+   "Its summers are short and cool, and under its mosses and lichens lies permafrost, ground that stays frozen all year.",
+   "Caribou, Arctic foxes, and snowy owls roam this land across northern Canada, Alaska, and Siberia.",
+   "For the point, name this cold, treeless land around the Arctic."
+  ],
+  "a": "tundra",
+  "alt": [
+   "tundra",
+   "the tundra",
+   "arctic tundra"
+  ],
+  "prompt": [
+   "arctic",
+   "permafrost"
+  ],
+  "t": 3,
+  "x": "Tundra is also found on top of high mountains, above the tree line, where it is too cold and windy for trees to grow.",
+  "redset": ""
+ },
+ {
+  "id": "africa-horn-of-africa",
+  "region": "africa",
+  "cat": "region",
+  "clues": [
+   "Ras Hafun, a rocky point on this land, is the farthest east you can stand on the mainland of its continent.",
+   "Ethiopia, Eritrea, and Djibouti are part of this region, and the Gulf of Aden washes its northern shore.",
+   "For the point, name this pointy peninsula of East Africa, shaped like a rhinoceros horn, where Somalia juts out toward the Arabian Sea."
+  ],
+  "a": "Horn of Africa",
+  "alt": [
+   "horn of africa",
+   "the horn of africa",
+   "the horn",
+   "somali peninsula"
+  ],
+  "prompt": [
+   "somalia",
+   "east africa"
+  ],
+  "t": 3,
+  "x": "Ethiopia, in the Horn of Africa, is where people first found coffee plants growing wild.",
+  "redset": ""
+ },
+ {
+  "id": "latam-pampas",
+  "region": "latam",
+  "cat": "region",
+  "clues": [
+   "The name of this land comes from a Quechua word for a flat, open plain.",
+   "Shady ombu plants dot this grassland, where cowboys called gauchos herded cattle on horseback.",
+   "It covers parts of Argentina and Uruguay and the southern tip of Brazil, all around the city of Buenos Aires.",
+   "For the point, name these rich, flat grasslands of Argentina."
+  ],
+  "a": "Pampas",
+  "alt": [
+   "pampas",
+   "the pampas",
+   "pampa",
+   "la pampa"
+  ],
+  "prompt": [
+   "grassland",
+   "plains"
+  ],
+  "t": 4,
+  "x": "The Pampas' rich soil and grass help make Argentina one of the world's great beef-producing countries.",
+  "redset": ""
  }
 ];

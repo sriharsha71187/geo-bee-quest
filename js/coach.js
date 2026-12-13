@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-11",
+  updated: "2026-12-12",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -33,5 +33,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Back on 12/11: 31 answers at 94%, and his first buzzer play since the regional (Friday's quest was the Final Round). He started 7 finals but 4 ended after one wrong buzz at -2, so the coach lowered the buzzer level one step for now (finals now read at level 4, not 5) to rebuild confidence; it goes back up once finals feel good. Tip: in a final it is fine to let a hard question go by, since a wrong early buzz costs 2. US buzzer questions (40 of 74) now come up more. New tossups: Missouri River, Sierra Nevada, Florida Keys (Orlando's state), Great Dividing Range.",
+  note: "Great Saturday (12/12): 143 answers at 93%, and two full buzzer rounds reaching 5 in 6 questions each. But all 5 finals he started again stopped right after one wrong buzz (-2), even at the easier level, so it looks like a feeling, not the questions. Could you sit with him for one final and help him keep going past a wrong buzz? A final runs up to 20 questions, so -2 is easy to win back. The buzzer level stays one step easier for now. New tossups: atoll, tundra, Horn of Africa, the Pampas (land words and regions are his weakest buzzer categories).",
 };
