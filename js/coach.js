@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-12",
+  updated: "2026-12-13",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -33,5 +33,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Great Saturday (12/12): 143 answers at 93%, and two full buzzer rounds reaching 5 in 6 questions each. But all 5 finals he started again stopped right after one wrong buzz (-2), even at the easier level, so it looks like a feeling, not the questions. Could you sit with him for one final and help him keep going past a wrong buzz? A final runs up to 20 questions, so -2 is easy to win back. The buzzer level stays one step easier for now. New tossups: atoll, tundra, Horn of Africa, the Pampas (land words and regions are his weakest buzzer categories).",
+  note: "Steady Sunday (12/13): 51 answers at 90% plus an oral round at 14 of 15; that is 6 of the last 7 days, and the last 3 practice days were 94/93/90%. No finals since Saturday, so the one we hope for is still a final he plays through a wrong buzz; sitting with him for one would help most. Levels stay where they are (buzzer one step easier, daily quest unchanged); the quest may get harder around 12/16 if he stays near 90%. New tossups for his weakest buzzer spots: the Great Rift Valley, the Canadian Shield, the word isthmus, the Aral Sea, and Aoraki / Mount Cook. The Lewis and Clark question now says they traveled west.",
 };

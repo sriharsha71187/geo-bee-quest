@@ -8866,5 +8866,127 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "The Pampas' rich soil and grass help make Argentina one of the world's great beef-producing countries.",
   "redset": ""
+ },
+ {
+  "id": "africa-great-rift-valley",
+  "region": "africa",
+  "cat": "region",
+  "clues": [
+   "Near its northern end, in the Afar area of Ethiopia, scientists in 1974 dug up the bones of Lucy, an early human relative about 3.2 million years old.",
+   "Long, deep lakes such as Lake Turkana and Lake Tanganyika fill cracks along it, because the land here is very slowly pulling apart.",
+   "It runs south from near the Red Sea through Ethiopia, Kenya, and Tanzania.",
+   "For the point, name this giant crack in the land of East Africa, a long, deep valley where the continent is splitting."
+  ],
+  "a": "Great Rift Valley",
+  "alt": [
+   "great rift valley",
+   "the great rift valley",
+   "rift valley",
+   "the rift valley",
+   "east african rift",
+   "east african rift valley"
+  ],
+  "prompt": [
+   "valley",
+   "rift"
+  ],
+  "t": 3,
+  "x": "Lucy's scientific name, afarensis, comes from the Afar area of Ethiopia where she was found.",
+  "redset": ""
+ },
+ {
+  "id": "canada-canadian-shield",
+  "region": "canada",
+  "cat": "region",
+  "clues": [
+   "Some of the oldest rocks on Earth, about 4 billion years old, have been found in it north of Yellowknife.",
+   "Shaped a bit like a giant horseshoe, it wraps around Hudson Bay, from Labrador across Quebec and Ontario to the far north.",
+   "Glaciers scraped it down to bare rock, leaving thin soil and thousands and thousands of lakes.",
+   "For the point, name this huge area of very old rock that covers about half of Canada."
+  ],
+  "a": "Canadian Shield",
+  "alt": [
+   "canadian shield",
+   "the canadian shield",
+   "laurentian shield",
+   "laurentian plateau"
+  ],
+  "prompt": [
+   "shield"
+  ],
+  "t": 4,
+  "x": "If you count the parts that reach into the northern United States and Greenland, it is even bigger.",
+  "redset": ""
+ },
+ {
+  "id": "world-isthmus",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "This word comes from a Greek word meaning 'neck,' and a canal in Greece cuts across one near the old city of Corinth.",
+   "The Suez Canal was dug across one of these, the one that joins Africa to Asia.",
+   "Panama is one of these: a skinny bridge of land joining North America and South America.",
+   "For the point, name this kind of narrow strip of land that connects two bigger pieces of land."
+  ],
+  "a": "isthmus",
+  "alt": [
+   "isthmus",
+   "an isthmus",
+   "isthmuses",
+   "isthmi"
+  ],
+  "prompt": [
+   "land bridge"
+  ],
+  "t": 3,
+  "x": "An isthmus is skinny land joining two lands. A strait is the opposite: skinny water joining two seas.",
+  "redset": ""
+ },
+ {
+  "id": "asia-aral-sea",
+  "region": "asia",
+  "cat": "lake",
+  "clues": [
+   "Rusting fishing boats now sit on dry sand near the town of Muynak, which used to be a busy port on its shore.",
+   "Starting in the 1960s, farmers took so much water from the rivers that fed it, like the Amu Darya, to grow cotton that it lost about 90 percent of its size.",
+   "It was once one of the four biggest lakes on Earth, between Kazakhstan and Uzbekistan.",
+   "For the point, name this shrinking salty lake in Central Asia whose name ends with the word Sea."
+  ],
+  "a": "Aral Sea",
+  "alt": [
+   "aral sea",
+   "the aral sea",
+   "aral"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Its dried-up lake bed has become a very young desert called the Aralkum.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-aoraki-mount-cook",
+  "region": "oceania",
+  "cat": "mountain",
+  "clues": [
+   "Before he climbed Everest in 1953, Edmund Hillary sharpened his climbing skills on this peak.",
+   "The Tasman Glacier, the biggest glacier in its country, lies along its eastern side.",
+   "The Ngai Tahu people honor it as a sacred ancestor, and since 1998 its official name has had a Maori part and an English part.",
+   "For the point, name the highest mountain in New Zealand, in the Southern Alps, named in English after Captain James Cook."
+  ],
+  "a": "Aoraki / Mount Cook",
+  "alt": [
+   "aoraki",
+   "mount cook",
+   "mt cook",
+   "mt. cook",
+   "aoraki mount cook",
+   "aoraki/mount cook",
+   "cook",
+   "aorangi"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "It is 3,724 meters tall, about 12,218 feet.",
+  "redset": ""
  }
 ];
