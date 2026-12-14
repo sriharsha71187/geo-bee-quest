@@ -951,6 +951,59 @@ body[data-screen="screen-home"] .sb-play { display: none; } /* home's mission ca
   .nav-banner h2 { font-size: .95rem; }
 }
 
+/* ---- the Navigator takes the whole screen: top bar with the layer chips, then globe to the edges ---- */
+body.nav-full { overflow: hidden; }
+body.nav-full #screen-learn.active {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; animation: none;
+  background: radial-gradient(120% 90% at 50% 0%, #4a2f18 0%, #2a1a0e 55%, #180e06 100%);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+body.nav-full .quiz-top.nav-top {
+  position: static; flex: none; flex-wrap: wrap; margin: 0; padding: 8px 10px 6px; gap: 6px 10px;
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+body.nav-full .nav-top .stat { display: none; }  /* the gold frame says where we are */
+body.nav-full .nav-top .nav-res {
+  --gold: #c9a24a; --gold-hi: #f3d98b; --parch: #f3e4c0;
+  flex: 1 1 0; min-width: 0; margin: 0; font-family: "Cinzel", "Palatino Linotype", Palatino, Georgia, serif;
+}
+body.nav-full .nav-top .nav-chip { min-height: 40px; padding: 4px 9px; }
+body.nav-full #navigator > .nav-frame { min-width: 0; }
+body.nav-full #navigator { flex: 1; min-height: 0; display: flex; padding: 0 8px 8px; }
+.nav-frame.fill { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px; border-radius: 14px; }
+.nav-frame.fill::before, .nav-frame.fill::after, .nav-frame.fill .nav-banner { display: none; }
+.nav-frame.fill .nav-stage { flex: 1; min-height: 0; }
+.nav-frame.fill .nav-globe { position: absolute; inset: 0; display: block; }
+.nav-frame.fill .nav-svg { max-width: none; }
+.nav-frame.fill .nav-foot {
+  position: absolute; left: 50%; bottom: 16px; translate: -50% 0; z-index: 4; margin: 0; flex-wrap: nowrap; white-space: nowrap;
+  padding: 6px 12px; border-radius: 10px; border: 1.5px solid #6b4c22; background: rgb(24 14 6 / 0.82); box-shadow: 0 4px 14px rgba(0,0,0,.5);
+}
+.nav-frame.fill .nav-card.dock {
+  position: absolute; left: 6px !important; right: 6px; top: auto !important; bottom: 6px; width: auto; margin: 0;
+  max-height: 58%; overflow-y: auto; overscroll-behavior: contain;
+}
+.nav-fs svg { width: 18px; height: 18px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 700px) {
+  body.nav-full .nav-top .nav-res { order: 3; flex-basis: 100%; }
+  body.nav-full #navigator { padding: 0 4px 4px; }
+  .nav-frame.fill { padding: 4px; border-radius: 10px; }
+  .nav-frame.fill .nav-foot { position: static; translate: none; flex-wrap: wrap; white-space: normal; justify-content: center; gap: 4px 10px; margin-top: 4px; padding: 4px; border: none; background: none; box-shadow: none; }
+  body.nav-full .nav-top .nav-res { gap: 4px; }
+  body.nav-full .nav-top .nav-chip { min-height: 36px; padding: 3px 7px; }
+  .nav-fs svg { width: 14px; height: 14px; }
+}
+@media (max-height: 500px) {
+  body.nav-full .nav-chip small { display: none; }
+  body.nav-full .quiz-top.nav-top { padding-top: 4px; padding-bottom: 4px; }
+  /* short landscape phones: smaller tools, no compass, no score, so nothing sits on the ball */
+  .nav-frame.fill .nav-compass, .nav-frame.fill .nav-score { display: none; }
+  .nav-frame.fill .nav-tools { gap: 4px; right: 6px; bottom: 6px; }
+  .nav-frame.fill .nav-btn { width: 34px; height: 34px; min-height: 0; padding: 0; font-size: .85rem; }
+  .nav-frame.fill .nav-mini svg { width: 120px; height: 62px; }
+  .nav-frame.fill .nav-foot { bottom: 8px; padding: 4px 8px; }
+}
+
 /* ---------- family login ---------- */
 .login-form { text-align: left; margin-top: 14px; }
 .login-form .big { width: 100%; margin-top: 8px; }

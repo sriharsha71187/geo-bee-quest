@@ -6,6 +6,7 @@
   let S = null;          // learner state
   let PID = null;        // active profile id
   let act = null;        // current activity {kind, sess|plan, q, answered}
+  let navView = null;    // the open World Navigator, if any
   // The Quest map UI (js/quest.js) sits on top of these screens; "classic"
   // in Settings turns it off on this device.
   const QUEST = () => !!(window.QuestUI && window.QuestUI.on());
@@ -19,6 +20,8 @@
     // Re-rendering the screen already showing (every quiz question) gets a
     // short settle instead of the full entrance, and doesn't replay it.
     const again = document.body.dataset.screen === id.slice(1);
+    if (navView) { navView.destroy(); navView = null; }
+    document.body.classList.remove("nav-full");
     document.querySelectorAll(".screen").forEach((el) => {
       el.classList.remove("active", "again");
       if ("#" + el.id !== id) el.innerHTML = "";
@@ -693,11 +696,11 @@
       pages: out,
     };
   }
-  let navView = null;
   function renderNavigator(o) {
     o = o || {};
     if (!window.Navigator || !window.GEO_PLACES) return renderGlobe(o);
     show("#screen-learn");
+    document.body.classList.add("nav-full");   // the Navigator takes the whole screen
     $("#screen-learn").innerHTML = `
       <div class="quiz-top nav-top">
         <button class="icon-btn" id="btn-back">← Back</button>
@@ -716,7 +719,10 @@
       onRead: (topic, page) => { atlasReturn = "nav"; renderLearnDeck(topic, page); },
       speak: (t) => forceSpeak(t),
       notePlace: (inf) => { inf.ids.slice(0, 3).forEach((id) => E.noteSeen(S, id)); save(); },
+      fill: true,
     });
+    // the layer chips ride in the top bar, so the globe gets every other pixel
+    $(".nav-top").insertBefore($("#navigator .nav-res"), $("#btn-nav-globe"));
     if (o.focus) navView.flyToPlace(o.focus);
   }
 
