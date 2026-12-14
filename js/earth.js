@@ -118,19 +118,22 @@ window.Earth = (function () {
       if (first) readyFns.splice(0).forEach((f) => Promise.resolve().then(f));
     });
 
-    function draw(size, cssSize, scale, rot) {
-      last = [size, cssSize, scale, rot];
+    // size × size (or size × sizeH) drawing units shown at cssSize × cssH css pixels
+    function draw(size, cssSize, scale, rot, sizeH, cssH) {
+      last = [size, cssSize, scale, rot, sizeH, cssH];
       if (lost) return;
+      if (sizeH == null) sizeH = size;
+      if (cssH == null) cssH = cssSize * sizeH / size;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const px = Math.round(cssSize * dpr);
-      if (canvas.width !== px) { canvas.width = px; canvas.height = px; }
-      canvas.style.width = cssSize + "px"; canvas.style.height = cssSize + "px";
-      gl.viewport(0, 0, px, px);
+      const px = Math.round(cssSize * dpr), py = Math.round(cssH * dpr);
+      if (canvas.width !== px || canvas.height !== py) { canvas.width = px; canvas.height = py; }
+      canvas.style.width = cssSize + "px"; canvas.style.height = cssH + "px";
+      gl.viewport(0, 0, px, py);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       if (!ready) return;
       const f = px / size, kpx = scale * f;   // ball radius in device pixels
       gl.uniform1i(U.tex, 0);
-      gl.uniform2f(U.c, px / 2, px / 2);
+      gl.uniform2f(U.c, px / 2, py / 2);
       gl.uniform1f(U.k, kpx);
       gl.uniform2f(U.r, rot[0] * Math.PI / 180, rot[1] * Math.PI / 180);
       // texels per screen pixel across the middle of the ball

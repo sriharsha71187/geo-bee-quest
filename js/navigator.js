@@ -14,6 +14,8 @@
  *     flagHTML(country) → html
  *     onRead(topic, page)     open a Learn page
  *     speak(text)
+ *     fill            true: the globe fills .nav-stage, whatever its shape (the
+ *                     full-screen Navigator); otherwise a square up to 720px
  *   }
  */
 window.Navigator = (function () {
@@ -96,6 +98,8 @@ window.Navigator = (function () {
             <button class="nav-btn" data-z="out" aria-label="Zoom out">－</button>
             <button class="nav-btn" data-z="home" aria-label="Fly home">🏰</button>
             <button class="nav-btn" data-z="all" aria-label="Whole world">🌍</button>
+            <button class="nav-btn nav-fs" data-fs aria-label="Full screen" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
           </div>
           <div class="nav-card" hidden></div>
         </div>
@@ -211,7 +215,9 @@ window.Navigator = (function () {
     }
 
     // ---------- projection & drawing ----------
-    let size = 0, R0 = 0, zoom = 1, rot = [100, -20, 0], spinning = true, raf = 0, anim = null;
+    const fill = !!api.fill;
+    if (fill) frame.classList.add("fill");
+    let W = 0, H = 0, R0 = 0, zoom = 1, rot = [100, -20, 0], spinning = true, raf = 0, anim = null;
     const projection = d3.geoOrthographic().clipAngle(90).precision(0.5);
     const path = d3.geoPath(projection);
     const graticule = d3.geoGraticule10();
@@ -234,28 +240,34 @@ window.Navigator = (function () {
     let placeEarth = true;
     function layout() {
       placeEarth = true;
-      const w = host.clientWidth || 340;
-      size = Math.max(280, Math.min(w, 720, (window.innerHeight || 820) - 120));
-      svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
-      svg.style.width = size + "px"; svg.style.height = size + "px";
-      R0 = size / 2 - 14;
+      if (fill) {
+        // the whole stage is sea and sky: the ball as big as its short side
+        W = Math.max(200, Math.floor(stage.clientWidth)); H = Math.max(200, Math.floor(stage.clientHeight));
+        R0 = Math.min(W, H) / 2 - 10;
+      } else {
+        const w = host.clientWidth || 340;
+        W = H = Math.max(280, Math.min(w, 720, (window.innerHeight || 820) - 120));
+        R0 = W / 2 - 14;
+      }
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.style.width = W + "px"; svg.style.height = H + "px";
       draw();
     }
     function draw() {
-      projection.scale(R0 * zoom).translate([size / 2, size / 2]).rotate(rot);
+      projection.scale(R0 * zoom).translate([W / 2, H / 2]).rotate(rot);
       if (earth) {
-        earth.draw(size, size, R0 * zoom, rot);
+        earth.draw(W, W, R0 * zoom, rot, H, H);
         const cv = host.querySelector(".earth-canvas");
         if (cv && placeEarth) { placeEarth = false; const a = svg.getBoundingClientRect(), b = host.getBoundingClientRect(); cv.style.left = (a.left - b.left) + "px"; cv.style.top = (a.top - b.top) + "px"; }
       }
       const sph = path({ type: "Sphere" });
       sea.setAttribute("d", sph); waves.setAttribute("d", sph); paper.setAttribute("d", sph); shade.setAttribute("d", sph);
-      gGlow.setAttribute("cx", size / 2); gGlow.setAttribute("cy", size / 2); gGlow.setAttribute("r", Math.min(R0 * zoom + 14, size));
+      gGlow.setAttribute("cx", W / 2); gGlow.setAttribute("cy", H / 2); gGlow.setAttribute("r", Math.min(R0 * zoom + 14, Math.max(W, H)));
       grid.setAttribute("d", path(graticule) || "");
       paths.forEach((p, i) => p.setAttribute("d", path(feats[i]) || ""));
       const center = [-rot[0], -rot[1]];
       const showCapLab = zoom >= 2.6, showLab = zoom >= 1.9;
-      const fit = Math.max(0.62, Math.min(1, size / 620));
+      const fit = Math.max(0.62, Math.min(1, Math.min(W, H) / 620));
       const s = Math.min(1.25, 0.8 + zoom * 0.12) * fit;
       const cand = [];
       pins.forEach((g) => {
@@ -392,15 +404,19 @@ window.Navigator = (function () {
       if (window.innerWidth < 700 && pinned) {
         card.style.left = ""; card.style.top = "";
         if (!card.classList.contains("dock")) {
-          card.classList.add("dock"); frame.insertBefore(card, el.querySelector(".nav-foot"));
-          setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+          card.classList.add("dock");
+          if (fill) stage.appendChild(card);   // a sheet over the bottom of the globe
+          else {
+            frame.insertBefore(card, el.querySelector(".nav-foot"));
+            setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+          }
         }
         return;
       }
       if (card.classList.contains("dock")) { card.classList.remove("dock"); stage.appendChild(card); }
       let x = lastXY[0], y = lastXY[1];
       if (pinned && (sel.pin)) {
-        const sr = svg.getBoundingClientRect(), k = sr.width / size;
+        const sr = svg.getBoundingClientRect(), k = sr.width / W;
         const pt = projection(sel.pin.c);
         if (pt) { x = sr.left - sb.left + pt[0] * k; y = sr.top - sb.top + pt[1] * k; }
       }
@@ -475,7 +491,7 @@ window.Navigator = (function () {
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (!down.moved && Math.abs(dx) + Math.abs(dy) > 6) { down.moved = true; try { svg.setPointerCapture(e.pointerId); } catch (err) {} if (!pinned) card.hidden = true; }
       if (!down.moved) return;
-      const k = 180 / (Math.PI * R0 * zoom) * (size / (svg.getBoundingClientRect().width || size));
+      const k = 180 / (Math.PI * R0 * zoom) * (W / (svg.getBoundingClientRect().width || W));
       rot = [down.rot[0] + dx * k, Math.max(-85, Math.min(85, down.rot[1] - dy * k)), 0];
       trail.push([performance.now(), rot[0], rot[1]]); if (trail.length > 6) trail.shift();
       kick();
@@ -512,9 +528,34 @@ window.Navigator = (function () {
       else if (z === "home") { const h = places.find((p) => p.k === "home"); flyTo(h.c, 4.5); pinCard({ type: "place", p: h }); }
       else flyTo([-rot[0], -rot[1]], 1, 700);
     }));
-    const onResize = () => layout();
+    // ---------- full screen (the browser's own, where it has one) ----------
+    const fsBtn = el.querySelector("[data-fs]"), de = document.documentElement;
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const exitFs = () => { const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(() => {}); };
+    if (fill && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      fsBtn.hidden = false;
+      fsBtn.onclick = () => {
+        if (fsEl()) exitFs();
+        else { const r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de); if (r && r.catch) r.catch(() => {}); }
+      };
+    }
+    const onFs = () => { const f = !!fsEl(); fsBtn.setAttribute("aria-pressed", f); fsBtn.setAttribute("aria-label", f ? "Leave full screen" : "Full screen"); };
+    document.addEventListener("fullscreenchange", onFs);
+    document.addEventListener("webkitfullscreenchange", onFs);
+
+    let resizeRaf = 0;
+    const onResize = () => { if (!resizeRaf) resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; layout(); placeCard(); }); };
     window.addEventListener("resize", onResize);
-    function destroy() { if (raf) cancelAnimationFrame(raf); raf = 0; spinning = false; anim = null; coast = null; window.removeEventListener("resize", onResize); if (earth) earth.destroy(); }
+    const ro = fill && window.ResizeObserver ? new ResizeObserver(onResize) : null;
+    if (ro) ro.observe(stage);
+    function destroy() {
+      if (raf) cancelAnimationFrame(raf); raf = 0; spinning = false; anim = null; coast = null;
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      window.removeEventListener("resize", onResize); if (ro) ro.disconnect();
+      document.removeEventListener("fullscreenchange", onFs); document.removeEventListener("webkitfullscreenchange", onFs);
+      if (fsEl()) exitFs();
+      if (earth) earth.destroy();
+    }
 
     classes(); layout(); score(); kick();
     return { flyToPlace: (n) => { const p = places.find((x) => x.n === n); if (p) { flyToPlace(p); pinCard({ type: "place", p }); } }, destroy, refresh: () => { info.clear(); classes(); score(); } };
