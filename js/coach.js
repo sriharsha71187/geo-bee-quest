@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-13",
+  updated: "2026-12-14",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -33,5 +33,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Steady Sunday (12/13): 51 answers at 90% plus an oral round at 14 of 15; that is 6 of the last 7 days, and the last 3 practice days were 94/93/90%. No finals since Saturday, so the one we hope for is still a final he plays through a wrong buzz; sitting with him for one would help most. Levels stay where they are (buzzer one step easier, daily quest unchanged); the quest may get harder around 12/16 if he stays near 90%. New tossups for his weakest buzzer spots: the Great Rift Valley, the Canadian Shield, the word isthmus, the Aral Sea, and Aoraki / Mount Cook. The Lewis and Clark question now says they traveled west.",
+  note: "No practice had synced for Monday (12/14) by the evening, after a good weekend (93% Saturday, 90% Sunday). One day off is fine. About 528 reviews are waiting, so a 15-minute review session is the best way to start Tuesday, then one buzzer round. We still hope to see a final he plays through a wrong buzz; sitting with him for one would help. Levels stay where they are. New tossups: the word archipelago, Vancouver Island, Zanzibar, and Queensland.",
 };

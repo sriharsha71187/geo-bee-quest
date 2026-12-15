@@ -8988,5 +8988,93 @@ window.GEO_TOSSUPS = [
   "t": 4,
   "x": "It is 3,724 meters tall, about 12,218 feet.",
   "redset": ""
+ },
+ {
+  "id": "world-archipelago",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "This word comes from an Italian word that means 'chief sea,' and it was first used as a name for the Aegean Sea near Greece.",
+   "Sailors later used it for any sea dotted with lots of land, and then for the pieces of land themselves.",
+   "Japan, Hawaii, the Philippines, and Indonesia are all examples of one.",
+   "For the point, name this word for a big group or chain of islands."
+  ],
+  "a": "archipelago",
+  "alt": [
+   "archipelago",
+   "an archipelago",
+   "archipelagos",
+   "archipelagoes"
+  ],
+  "prompt": [
+   "islands",
+   "island chain"
+  ],
+  "t": 3,
+  "x": "Indonesia is an archipelago with more than 17,000 islands.",
+  "redset": ""
+ },
+ {
+  "id": "canada-vancouver-island",
+  "region": "canada",
+  "cat": "island",
+  "clues": [
+   "In 1792 a Spanish captain named Quadra and a British captain became friends here, and for a while it was named after both of them.",
+   "Hikers walk the West Coast Trail through the rainforest of its Pacific Rim National Park.",
+   "Surrounded by water, it is the largest place of its kind along the whole Pacific coast of the Americas.",
+   "For the point, name this large island in British Columbia that has the city of Victoria at its southern end."
+  ],
+  "a": "Vancouver Island",
+  "alt": [
+   "vancouver island",
+   "vancouver"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Watch out for the trick: the big city of Vancouver is NOT on Vancouver Island. It is across the water on the mainland.",
+  "redset": ""
+ },
+ {
+  "id": "africa-zanzibar",
+  "region": "africa",
+  "cat": "island",
+  "clues": [
+   "Freddie Mercury, the singer of the rock band Queen, was born here in 1946.",
+   "Its old trading center, called Stone Town, is a UNESCO World Heritage Site on the island of Unguja.",
+   "In 1964 it joined with Tanganyika, and parts of both names were put together to name the new country.",
+   "For the point, name these spice islands in the Indian Ocean that belong to Tanzania."
+  ],
+  "a": "Zanzibar",
+  "alt": [
+   "zanzibar",
+   "zanzibar islands",
+   "zanzibar archipelago"
+  ],
+  "prompt": [
+   "unguja",
+   "stone town"
+  ],
+  "t": 3,
+  "x": "Say it slowly: TAN from Tanganyika plus ZAN from Zanzibar makes Tanzania.",
+  "redset": ""
+ },
+ {
+  "id": "oceania-queensland",
+  "region": "oceania",
+  "cat": "province",
+  "clues": [
+   "This place split away from New South Wales in 1859, and its people celebrate that every year on June 6.",
+   "Cape York, the northernmost point of the Australian mainland, is at the tip of its long, pointy peninsula.",
+   "The Daintree Rainforest grows here, close to the Great Barrier Reef.",
+   "For the point, name this state in the northeast of Australia that has Brisbane as its capital."
+  ],
+  "a": "Queensland",
+  "alt": [
+   "queensland"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "It became its own colony while Queen Victoria ruled, and she signed the papers herself.",
+  "redset": ""
  }
 ];
