@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-14",
+  updated: "2026-12-15",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -33,5 +33,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "No practice had synced for Monday (12/14) by the evening, after a good weekend (93% Saturday, 90% Sunday). One day off is fine. About 528 reviews are waiting, so a 15-minute review session is the best way to start Tuesday, then one buzzer round. We still hope to see a final he plays through a wrong buzz; sitting with him for one would help. Levels stay where they are. New tossups: the word archipelago, Vancouver Island, Zanzibar, and Queensland.",
+  note: "He was back on Tuesday (12/15): 29 answers, 24 right (83%), plus an oral round at 9 of 12. That is a short day and a little below his weekend scores, so levels stay where they are. About 528 reviews are still waiting, and 15 minutes of them a day is the most useful thing he can do this week. After that, one buzzer round (none since Saturday). New tossups: Andalusia, Manitoba, the Continental Divide, and savanna.",
 };

@@ -9076,5 +9076,100 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "It became its own colony while Queen Victoria ruled, and she signed the papers herself.",
   "redset": ""
+ },
+ {
+  "id": "europe-andalusia",
+  "region": "europe",
+  "cat": "region",
+  "clues": [
+   "The Guadalquivir River runs through this region, whose name comes from Al-Andalus, the Arabic name for the lands Muslim rulers once held here.",
+   "In the city of Granada, visitors can walk through the Alhambra, a palace with carved walls and quiet fountains.",
+   "The stamping, clapping dance called flamenco grew up here.",
+   "For the point, name this sunny region in the south of Spain that has Seville as its capital."
+  ],
+  "a": "Andalusia",
+  "alt": [
+   "andalusia",
+   "andalucia",
+   "andalucía"
+  ],
+  "prompt": [
+   "spain"
+  ],
+  "t": 3,
+  "x": "Remember it as one bundle: flamenco, Seville, and the Alhambra all belong to southern Spain.",
+  "redset": ""
+ },
+ {
+  "id": "canada-manitoba",
+  "region": "canada",
+  "cat": "province",
+  "clues": [
+   "Louis Riel, a leader of the Métis people, helped bring this place into Canada in 1870.",
+   "It started out so small and square that people joked it was the size of a postage stamp.",
+   "Each fall, visitors ride big-wheeled buggies near the town of Churchill to watch polar bears wait for Hudson Bay to freeze.",
+   "For the point, name this Canadian prairie province that has Winnipeg as its capital."
+  ],
+  "a": "Manitoba",
+  "alt": [
+   "manitoba"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Polar bears live in the far north, near the North Pole side of the world. Churchill is one of the easiest places to see them.",
+  "redset": ""
+ },
+ {
+  "id": "us-continental-divide",
+  "region": "us",
+  "cat": "concept",
+  "clues": [
+   "Isa Lake in Yellowstone sits right on top of this line, so its water can flow toward two different oceans.",
+   "At Glacier National Park in Montana it runs over a peak whose melting snow heads three different ways.",
+   "Follow it south and it keeps to the high crest of the Rocky Mountains.",
+   "For the point, name this imaginary line that separates rivers flowing to the Pacific from rivers flowing toward the Atlantic."
+  ],
+  "a": "Continental Divide",
+  "alt": [
+   "continental divide",
+   "the continental divide",
+   "great divide",
+   "the great divide",
+   "continental divide of the americas"
+  ],
+  "prompt": [
+   "divide",
+   "rocky mountains",
+   "rockies"
+  ],
+  "t": 3,
+  "x": "Think of the roof of a house: rain on one side runs down one way, and rain on the other side runs down the other way.",
+  "redset": ""
+ },
+ {
+  "id": "world-savanna",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "The name of this kind of land came into English through Spanish, from the Taíno people of the Caribbean.",
+   "Brazil has a huge one called the Cerrado, and it has just two main seasons, one wet and one dry.",
+   "Tanzania's Serengeti is a famous example, where lions, zebras, and giraffes live.",
+   "For the point, name this warm grassland with scattered trees."
+  ],
+  "a": "savanna",
+  "alt": [
+   "savanna",
+   "savannah",
+   "a savanna",
+   "savannas",
+   "tropical savanna"
+  ],
+  "prompt": [
+   "grassland",
+   "grasslands"
+  ],
+  "t": 3,
+  "x": "Do not mix it up with Savannah with an H at the end, which is a city in Georgia.",
+  "redset": ""
  }
 ];
