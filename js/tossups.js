@@ -9171,5 +9171,68 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "Do not mix it up with Savannah with an H at the end, which is a city in Georgia.",
   "redset": ""
+ },
+ {
+  "id": "us-ohio-river",
+  "region": "us",
+  "cat": "river",
+  "clues": [
+   "Before the Civil War, many people escaping slavery in Kentucky crossed this water to reach free land on the other side.",
+   "It starts in Pittsburgh, where the Allegheny and Monongahela Rivers join together.",
+   "It flows past the cities of Cincinnati and Louisville on its way west.",
+   "For the point, name this river that joins the Mississippi at Cairo, Illinois, and shares its name with the state whose capital is Columbus."
+  ],
+  "a": "Ohio River",
+  "alt": [
+   "ohio river",
+   "the ohio river",
+   "ohio"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "It is about 981 miles long, and it touches six states: Pennsylvania, Ohio, West Virginia, Kentucky, Indiana, and Illinois.",
+  "redset": ""
+ },
+ {
+  "id": "africa-mount-kenya",
+  "region": "africa",
+  "cat": "mountain",
+  "clues": [
+   "Its three main peaks, Batian, Nelion, and Lenana, are named after Maasai leaders.",
+   "This old volcano stopped erupting millions of years ago, and its small glaciers are melting fast even though it stands very close to the equator.",
+   "Only Kilimanjaro is taller on its continent.",
+   "For the point, name this second-highest mountain in Africa, which gave its name to the country whose capital is Nairobi."
+  ],
+  "a": "Mount Kenya",
+  "alt": [
+   "mount kenya",
+   "mt kenya",
+   "mt. kenya",
+   "kenya",
+   "kirinyaga"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The country was named after the mountain, not the other way around. The Kikuyu people call it Kirinyaga.",
+  "redset": ""
+ },
+ {
+  "id": "canada-saskatchewan",
+  "region": "canada",
+  "cat": "province",
+  "clues": [
+   "Every new Mountie trains at a police academy in this place, at a site used since 1885.",
+   "It is the only one of its kind in its country whose borders are all lines drawn by people, with no river, coast, or mountain range to mark them.",
+   "Its name comes from Cree words for a swiftly flowing river.",
+   "For the point, name this Canadian prairie province between Alberta and Manitoba that has Regina as its capital."
+  ],
+  "a": "Saskatchewan",
+  "alt": [
+   "saskatchewan"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The three prairie provinces from west to east are Alberta, Saskatchewan, and Manitoba. Saskatchewan is the one in the middle.",
+  "redset": ""
  }
 ];
