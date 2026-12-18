@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-16",
+  updated: "2026-12-17",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -28,10 +28,10 @@ window.GBQ_COACH = {
   // finals Sun May 30; aim at the first possible prelim day.
   target: { date: "2027-05-28", name: "Nationals in Orlando" },
   mockShift: 1,
-  quest: { stretchTier: 4, clueMin: 4 },
+  quest: { stretchTier: 5, clueMin: 4 },
   focusTopics: ["capitals", "worldphys", "worldmap", "regions", "landmarks"],
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "No practice had synced for Wednesday (12/16) by the evening check, so levels stay where they are. His last day was Tuesday: 29 answers, 24 right (83%). The review pile has grown to about 558, so the best plan for Thursday is 15 minutes of reviews, then one buzzer round (none since Saturday). New tossups: the Ohio River, Mount Kenya, and Saskatchewan.",
+  note: "Big night on Thursday (12/17): 33 answers at 91%, and he played two full Final Rounds, keeping going after wrong buzzes. One reached 53 points (13 right, 3 powers). Adventure stretch questions now go up one level, since he has stayed near 88%. Buzzer level stays put until one more good final. The review pile is about 547: 15 minutes of reviews a day still helps most. New tossups: Lake Taupō, Tonlé Sap, Inle Lake, and Tuvalu.",
 };

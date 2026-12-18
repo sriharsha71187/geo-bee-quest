@@ -9234,5 +9234,90 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "The three prairie provinces from west to east are Alberta, Saskatchewan, and Manitoba. Saskatchewan is the one in the middle.",
   "redset": ""
- }
+ },
+{
+ "id": "oceania-lake-taupo",
+ "region": "oceania",
+ "cat": "lake",
+ "clues": [
+  "The Waikato, its country's longest river, flows out of this lake's northern end and soon squeezes through the narrow rock chasm of Huka Falls.",
+  "This lake fills a giant hole called a caldera, left behind by huge volcanic eruptions, including a supereruption about 25,000 years ago.",
+  "It is the largest lake in its whole country.",
+  "For the point, name this big lake in the middle of New Zealand's North Island."
+ ],
+ "a": "Lake Taupō",
+ "alt": [
+  "lake taupo",
+  "taupo",
+  "lake taupō",
+  "taupō",
+  "taupo lake"
+ ],
+ "prompt": [],
+ "t": 4,
+ "x": "The volcano under Lake Taupō is not dead. Scientists watch it closely, but it has been quiet for about 1,800 years.",
+ "redset": ""
+},
+{
+ "id": "asia-tonle-sap",
+ "region": "asia",
+ "cat": "lake",
+ "clues": [
+  "Each fall, a country's biggest festival, the Water Festival, with long-boat races, marks the time when the river that drains this lake turns back around.",
+  "In the rainy season, the flooding Mekong pushes water backward up a river into this lake, so it grows several times bigger.",
+  "The town of Siem Reap, gateway to the temples of Angkor Wat, lies just north of it.",
+  "For the point, name this lake in the middle of Cambodia, the largest freshwater lake in Southeast Asia."
+ ],
+ "a": "Tonlé Sap",
+ "alt": [
+  "tonle sap",
+  "tonlé sap",
+  "tonle sap lake",
+  "lake tonle sap",
+  "tonlesap"
+ ],
+ "prompt": [],
+ "t": 4,
+ "x": "It is like a giant sponge: it soaks up the Mekong's extra water in the rainy season and lets it out again in the dry season.",
+ "redset": ""
+},
+{
+ "id": "asia-inle-lake",
+ "region": "asia",
+ "cat": "lake",
+ "clues": [
+  "Farmers on this lake grow tomatoes and flowers on long floating gardens held in place with bamboo poles.",
+  "Its Intha fishermen stand on one leg at the back of their boats and wrap the other leg around the oar to row, leaving their hands free for nets.",
+  "For the point, name this shallow lake in the Shan hills of Myanmar."
+ ],
+ "a": "Inle Lake",
+ "alt": [
+  "inle",
+  "inle lake",
+  "lake inle"
+ ],
+ "prompt": [],
+ "t": 4,
+ "x": "Rowing with a leg lets the fishermen stand up tall and see over the floating weeds while they paddle.",
+ "redset": ""
+},
+{
+ "id": "oceania-tuvalu",
+ "region": "oceania",
+ "cat": "country",
+ "clues": [
+  "When Britain ruled it, this group of islands was called the Ellice Islands.",
+  "Its name means 'eight standing together,' but the nine stars on its flag stand for its nine islands.",
+  "This country earns money by letting websites end their addresses with its two letters, T V, which TV and video sites love.",
+  "For the point, name this tiny, low-lying Pacific island country whose capital is Funafuti."
+ ],
+ "a": "Tuvalu",
+ "alt": [
+  "tuvalu"
+ ],
+ "prompt": [],
+ "t": 4,
+ "x": "Tuvalu's highest point is only about 15 feet above the sea, so rising seas are a big worry there.",
+ "redset": ""
+}
 ];
