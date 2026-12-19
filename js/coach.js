@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -32,6 +32,6 @@ window.GBQ_COACH = {
   focusTopics: ["capitals", "worldphys", "worldmap", "regions", "landmarks"],
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
-  buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.3, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Big night on Thursday (12/17): 33 answers at 91%, and he played two full Final Rounds, keeping going after wrong buzzes. One reached 53 points (13 right, 3 powers). Adventure stretch questions now go up one level, since he has stayed near 88%. Buzzer level stays put until one more good final. The review pile is about 547: 15 minutes of reviews a day still helps most. New tossups: Lake Taupō, Tonlé Sap, Inle Lake, and Tuvalu.",
+  buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.5, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
+  note: "Friday (12/18): 23 answers, 20 right (87%), two days in a row. He opened five Final Rounds but left each one after 1 or 2 questions, unlike the two full finals the day before. One finished final is worth more than five starts, so try sitting with him for one this weekend. All levels stay put. The review pile is 564: 15 minutes of reviews a day still helps most. New tossups: Crete, Cyprus, Mount Etna, and the Arabian Sea.",
 };

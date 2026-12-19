@@ -9319,5 +9319,90 @@ window.GEO_TOSSUPS = [
  "t": 4,
  "x": "Tuvalu's highest point is only about 15 feet above the sea, so rising seas are a big worry there.",
  "redset": ""
+},
+{
+ "id": "europe-crete",
+ "region": "europe",
+ "cat": "island",
+ "clues": [
+  "Old coins from the city of Knossos on this island show a maze.",
+  "In Greek myth, King Minos kept the Minotaur, a monster that was half man and half bull, in a labyrinth here.",
+  "The Minoans built great palaces on this long, mountainous island more than 3,000 years ago.",
+  "For the point, name this largest island of Greece."
+ ],
+ "a": "Crete",
+ "alt": [
+  "crete",
+  "kriti"
+ ],
+ "prompt": [],
+ "t": 3,
+ "x": "Crete is the fifth-largest island in the Mediterranean Sea.",
+ "redset": ""
+},
+{
+ "id": "europe-cyprus",
+ "region": "europe",
+ "cat": "island",
+ "clues": [
+  "The word copper is linked to the name of this island, where people mined the metal long ago.",
+  "Its white flag shows a map of the island above two olive branches.",
+  "A buffer zone called the Green Line, watched by United Nations peacekeepers, cuts through its capital, Nicosia.",
+  "For the point, name this island country in the eastern Mediterranean, south of Turkey."
+ ],
+ "a": "Cyprus",
+ "alt": [
+  "cyprus",
+  "republic of cyprus"
+ ],
+ "prompt": [],
+ "t": 3,
+ "x": "Cyprus and Kosovo are the only two countries with a map of themselves on their flags.",
+ "redset": ""
+},
+{
+ "id": "europe-mount-etna",
+ "region": "europe",
+ "cat": "mountain",
+ "clues": [
+  "This mountain sometimes puffs giant smoke rings into the sky, and it blows more of them than any other volcano.",
+  "People have written about its eruptions for thousands of years, and its height changes as lava piles up and the crater rim falls in.",
+  "It rises near the city of Catania.",
+  "For the point, name this very active volcano on the Italian island of Sicily."
+ ],
+ "a": "Mount Etna",
+ "alt": [
+  "etna",
+  "mount etna",
+  "mt etna",
+  "mt. etna"
+ ],
+ "prompt": [],
+ "t": 3,
+ "x": "Etna became a UNESCO World Heritage Site in 2013.",
+ "redset": ""
+},
+{
+ "id": "asia-arabian-sea",
+ "region": "asia",
+ "cat": "water",
+ "clues": [
+  "Socotra is the largest island in this body of water, and the coral islands of Lakshadweep lie in it too.",
+  "Winds here switch direction with the seasons, and in summer they carry heavy monsoon rain to South Asia.",
+  "The Indus River empties into it near Karachi.",
+  "For the point, name this sea on the west side of India, with Mumbai on its shore."
+ ],
+ "a": "Arabian Sea",
+ "alt": [
+  "arabian sea",
+  "the arabian sea",
+  "arabian"
+ ],
+ "prompt": [
+  "indian ocean"
+ ],
+ "t": 3,
+ "x": "India has a different sea on each side: the Arabian Sea on the WEST and the Bay of Bengal on the EAST.",
+ "redset": ""
 }
 ];
