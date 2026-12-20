@@ -9404,5 +9404,88 @@ window.GEO_TOSSUPS = [
  "t": 3,
  "x": "India has a different sea on each side: the Arabian Sea on the WEST and the Bay of Bengal on the EAST.",
  "redset": ""
+},
+{
+ "id": "europe-mount-vesuvius",
+ "region": "europe",
+ "cat": "mountain",
+ "clues": [
+  "Pliny the Younger wrote letters describing an eruption of this mountain that killed his uncle.",
+  "Its last eruption was in 1944, during World War II.",
+  "In the year 79, it buried the Roman towns of Pompeii and Herculaneum.",
+  "For the point, name this volcano that rises beside the Bay of Naples in Italy."
+ ],
+ "a": "Mount Vesuvius",
+ "alt": [
+  "vesuvius",
+  "mount vesuvius",
+  "mt vesuvius",
+  "mt. vesuvius"
+ ],
+ "prompt": [],
+ "t": 3,
+ "x": "Vesuvius is on the mainland near Naples. Etna is on the island of Sicily.",
+ "redset": ""
+},
+{
+ "id": "europe-corsica",
+ "region": "europe",
+ "cat": "island",
+ "clues": [
+  "The long GR20 hiking trail crosses the mountains of this island.",
+  "The Strait of Bonifacio separates it from Sardinia, its neighbor to the south.",
+  "Napoleon was born here in 1769, in the city of Ajaccio.",
+  "For the point, name this Mediterranean island that belongs to France."
+ ],
+ "a": "Corsica",
+ "alt": [
+  "corsica",
+  "corse"
+ ],
+ "prompt": [],
+ "t": 3,
+ "x": "Corsica became French only about a year before Napoleon was born.",
+ "redset": ""
+},
+{
+ "id": "europe-lake-como",
+ "region": "europe",
+ "cat": "lake",
+ "clues": [
+  "The Adda River flows through this lake, which a glacier carved out long ago.",
+  "The town of Bellagio sits on the point of land where its two southern arms split apart.",
+  "It lies in the region of Lombardy, north of Milan, in the foothills of the Alps.",
+  "For the point, name this deep Italian lake shaped like an upside-down letter Y."
+ ],
+ "a": "Lake Como",
+ "alt": [
+  "como",
+  "lake como",
+  "lago di como",
+  "lario"
+ ],
+ "prompt": [],
+ "t": 3,
+ "x": "Lake Como is so deep that its bottom is far below the level of the sea.",
+ "redset": ""
+},
+{
+ "id": "africa-nairobi",
+ "region": "africa",
+ "cat": "city",
+ "clues": [
+  "This city's name comes from Maasai words for cool water.",
+  "It began in 1899 as a supply camp for workers building a railway inland from the port of Mombasa.",
+  "Lions and rhinos live in a national park at its edge, with tall buildings in view.",
+  "For the point, name this largest city and capital of Kenya."
+ ],
+ "a": "Nairobi",
+ "alt": [
+  "nairobi"
+ ],
+ "prompt": [],
+ "t": 3,
+ "x": "Nairobi is more than a mile above sea level, so it stays cooler than many places near the equator.",
+ "redset": ""
 }
 ];
