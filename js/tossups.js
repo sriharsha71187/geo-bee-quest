@@ -9487,5 +9487,95 @@ window.GEO_TOSSUPS = [
  "t": 3,
  "x": "Nairobi is more than a mile above sea level, so it stays cooler than many places near the equator.",
  "redset": ""
+},
+{
+  "id": "asia-lake-toba",
+  "region": "asia",
+  "cat": "lake",
+  "clues": [
+   "The Batak people build houses with boat-shaped roofs on Samosir, a large island in the middle of this lake.",
+   "It fills the hole left by a gigantic eruption about 74,000 years ago.",
+   "It is the largest volcanic lake in the world.",
+   "For the point, name this lake on the Indonesian island of Sumatra."
+  ],
+  "a": "Lake Toba",
+  "alt": [
+   "toba",
+   "lake toba",
+   "danau toba"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Samosir Island was once at the bottom of the lake. Melted rock below slowly pushed it up.",
+  "redset": ""
+},
+{
+  "id": "europe-pyrenees",
+  "region": "europe",
+  "cat": "mountain",
+  "clues": [
+   "The highest peak in this mountain range is called Aneto.",
+   "Riders in the Tour de France have been climbing its Tourmalet pass since 1910.",
+   "The Basque people live near its western end, and the tiny country of Andorra is tucked between its peaks.",
+   "For the point, name these mountains that form the border between France and Spain."
+  ],
+  "a": "Pyrenees",
+  "alt": [
+   "pyrenees",
+   "the pyrenees",
+   "pyrenees mountains"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "The first Tour de France rider over the Tourmalet, Octave Lapize, had to walk his bike up much of the dirt road.",
+  "redset": ""
+},
+{
+  "id": "world-permafrost",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+   "In 2022, gold miners in Canada's Yukon found a baby woolly mammoth that this had preserved for more than 30,000 years.",
+   "In the Russian city of Yakutsk, many buildings stand on stilts so that their heat does not melt it.",
+   "It lies under much of Siberia and northern Alaska.",
+   "For the point, name this ground that stays frozen all year long."
+  ],
+  "a": "permafrost",
+  "alt": [
+   "permafrost",
+   "the permafrost",
+   "frozen ground"
+  ],
+  "prompt": [
+   "ice",
+   "tundra"
+  ],
+  "t": 3,
+  "x": "The baby mammoth was named Nun cho ga, which means 'big baby animal' in the Hän language.",
+  "redset": ""
+},
+{
+  "id": "oceania-polynesia",
+  "region": "oceania",
+  "cat": "region",
+  "clues": [
+   "Sailors here crossed huge stretches of ocean in canoes, finding their way by the stars, the waves, and the birds.",
+   "Samoa, Tonga, and Tahiti are all part of this region.",
+   "On a map it makes a giant triangle, with Hawaii, New Zealand, and Easter Island at the corners.",
+   "For the point, name this part of the Pacific Ocean whose name means 'many islands.'"
+  ],
+  "a": "Polynesia",
+  "alt": [
+   "polynesia",
+   "polynesian triangle",
+   "the polynesian triangle"
+  ],
+  "prompt": [
+   "oceania",
+   "pacific islands"
+  ],
+  "t": 3,
+  "x": "Its neighbors are Micronesia, which means 'small islands,' and Melanesia, which means 'black islands.'",
+  "redset": ""
 }
 ];

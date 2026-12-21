@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-19",
+  updated: "2026-12-20",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -33,5 +33,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.5, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Saturday (12/19): 28 answers, 22 right (79%), his third day in a row, and he finished a buzzer round with 5 right out of 5. Accuracy dipped a little for one day, so all levels stay put. Misses this week were mostly lakes, faraway places, and capitals. The review pile is 574: 15 minutes of reviews comes first, then one Final Round played to the end if he is up for it. New tossups: Mount Vesuvius, Corsica, Lake Como, and Nairobi.",
+  note: "Sunday (12/20): no practice has synced yet, after three days in a row (Thursday to Saturday). With nothing new to judge, all levels stay put. The review pile is 592, so on Monday start with 15 minutes of reviews, then play one buzzer round or one Final Round to the end. New tossups in his weaker areas: Lake Toba, the Pyrenees, permafrost, and Polynesia.",
 };
