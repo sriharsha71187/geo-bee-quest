@@ -9577,5 +9577,90 @@ window.GEO_TOSSUPS = [
   "t": 3,
   "x": "Its neighbors are Micronesia, which means 'small islands,' and Melanesia, which means 'black islands.'",
   "redset": ""
+},
+{
+  "id": "africa-suez-canal",
+  "region": "africa",
+  "cat": "water",
+  "clues": [
+  "In 2021, a cargo ship longer than three football fields got stuck sideways here and blocked it for six days.",
+  "It opened in 1869, and it needs no locks because the water at both ends is at nearly the same level.",
+  "Ships use it to go between Europe and Asia without sailing all the way around Africa.",
+  "For the point, name this waterway in Egypt that joins the Mediterranean Sea to the Red Sea."
+ ],
+  "a": "Suez Canal",
+  "alt": [
+  "suez",
+  "suez canal",
+  "the suez canal"
+ ],
+  "prompt": [
+  "canal"
+ ],
+  "t": 3,
+  "x": "The stuck ship was the Ever Given. Hundreds of other ships had to wait in line behind it.",
+  "redset": ""
+},
+{
+  "id": "africa-red-sea",
+  "region": "africa",
+  "cat": "water",
+  "clues": [
+  "This body of water is slowly getting wider, because Africa and Arabia are pulling apart.",
+  "It is one of the saltiest parts of the ocean, since the hot sun dries up so much of its water.",
+  "The Bab-el-Mandeb strait is at its south end, and the Suez Canal is at its north end.",
+  "For the point, name this sea with a color in its name that separates Egypt from Saudi Arabia."
+ ],
+  "a": "Red Sea",
+  "alt": [
+  "red sea",
+  "the red sea"
+ ],
+  "prompt": [],
+  "t": 3,
+  "x": "The water is usually blue. One idea is that the name comes from tiny algae that can turn it reddish, but nobody knows for sure.",
+  "redset": ""
+},
+{
+  "id": "africa-asmara",
+  "region": "africa",
+  "cat": "city",
+  "clues": [
+  "A famous old gas station in this city is shaped like an airplane, with long concrete wings.",
+  "Italy ruled here when many of its buildings went up in the 1930s, and UNESCO put the city on its World Heritage List in 2017.",
+  "Its country lies on the Red Sea, just north of Ethiopia.",
+  "For the point, name this capital of Eritrea."
+ ],
+  "a": "Asmara",
+  "alt": [
+  "asmara"
+ ],
+  "prompt": [],
+  "t": 4,
+  "x": "The airplane building is called the Fiat Tagliero. Its wings stretch out with no posts holding them up.",
+  "redset": ""
+},
+{
+  "id": "world-glacier",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+  "Together with giant ice sheets, these hold more than two-thirds of all the fresh water on Earth.",
+  "Long ago, they helped carve the Great Lakes and the fjords of Norway.",
+  "When a chunk of one breaks off into the ocean, it becomes an iceberg.",
+  "For the point, name this huge, slow-moving river of ice."
+ ],
+  "a": "glacier",
+  "alt": [
+  "glacier",
+  "a glacier",
+  "glaciers"
+ ],
+  "prompt": [
+  "ice"
+ ],
+  "t": 2,
+  "x": "Glaciers move so slowly that you usually cannot see it happen, but they are strong enough to grind down mountains.",
+  "redset": ""
 }
 ];

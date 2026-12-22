@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-20",
+  updated: "2026-12-21",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -32,6 +32,6 @@ window.GBQ_COACH = {
   focusTopics: ["capitals", "worldphys", "worldmap", "regions", "landmarks"],
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
-  buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.5, canada: 1.4, world: 1.0, africa: 1.5, latam: 1.4 } },
-  note: "Sunday (12/20): no practice has synced yet, after three days in a row (Thursday to Saturday). With nothing new to judge, all levels stay put. The review pile is 592, so on Monday start with 15 minutes of reviews, then play one buzzer round or one Final Round to the end. New tossups in his weaker areas: Lake Toba, the Pyrenees, permafrost, and Polynesia.",
+  buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.5, canada: 1.4, world: 1.2, africa: 1.5, latam: 1.4 } },
+  note: "Monday (12/21): no practice has synced since Saturday (12/19), so that is two days off and all levels stay put. The review pile is 610. On Tuesday, start with 15 minutes of reviews, then play one buzzer round or one Final Round to the end. New tossups: the Suez Canal, the Red Sea, Asmara (a capital he missed last week), and glaciers.",
 };
