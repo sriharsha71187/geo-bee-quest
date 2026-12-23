@@ -9662,5 +9662,92 @@ window.GEO_TOSSUPS = [
   "t": 2,
   "x": "Glaciers move so slowly that you usually cannot see it happen, but they are strong enough to grind down mountains.",
   "redset": ""
+},
+{
+  "id": "us-outer-banks",
+  "region": "us",
+  "cat": "island",
+  "clues": [
+    "So many ships have sunk off these sandy islands that the water nearby is called the Graveyard of the Atlantic.",
+    "In 1999, a tall striped lighthouse here at Cape Hatteras was moved back from the sea to save it from the waves.",
+    "The Wright brothers made their first airplane flight here, at Kitty Hawk.",
+    "For the point, name this long, thin chain of islands along the coast of North Carolina."
+  ],
+  "a": "Outer Banks",
+  "alt": [
+    "outer banks",
+    "the outer banks"
+  ],
+  "prompt": [
+    "cape hatteras",
+    "kitty hawk"
+  ],
+  "t": 3,
+  "x": "Wild horses still roam the beaches near the town of Corolla.",
+  "redset": ""
+},
+{
+  "id": "africa-comoros",
+  "region": "africa",
+  "cat": "country",
+  "clues": [
+    "In 1952, a fisherman near these islands caught a coelacanth, a fish once thought to have died out with the dinosaurs.",
+    "Farmers here grow much of the world's ylang-ylang, a yellow flower used in perfume.",
+    "An active volcano, Mount Karthala, rises above its capital, Moroni.",
+    "For the point, name this small African island country between Mozambique and Madagascar."
+  ],
+  "a": "Comoros",
+  "alt": [
+    "comoros",
+    "the comoros",
+    "comoro islands",
+    "comoros islands"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Say it KOM-uh-rohz. Say coelacanth SEE-luh-kanth. Some people call the Comoros the Perfume Islands.",
+  "redset": ""
+},
+{
+  "id": "latam-machu-picchu",
+  "region": "latam",
+  "cat": "landmark",
+  "clues": [
+    "Its name is often translated as 'old mountain' in the Quechua language.",
+    "Its builders cut stones to fit together so well that they needed no mortar, and shaped the steep hillsides into farming steps called terraces.",
+    "Hiram Bingham made it famous around the world after he was led there in 1911.",
+    "For the point, name this Inca city high in the Andes of Peru."
+  ],
+  "a": "Machu Picchu",
+  "alt": [
+    "machu picchu",
+    "machu pichu",
+    "macchu picchu"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Many experts think it was built as a royal retreat for the Inca ruler Pachacuti.",
+  "redset": ""
+},
+{
+  "id": "world-peninsula",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+    "The word for this kind of land comes from Latin words that mean 'almost an island.'",
+    "Spain and Portugal share one called Iberia, and North and South Korea share another.",
+    "Italy is a famous one shaped like a boot, and most of Florida is one too.",
+    "For the point, name this kind of land with water on three sides."
+  ],
+  "a": "peninsula",
+  "alt": [
+    "peninsula",
+    "a peninsula",
+    "peninsulas"
+  ],
+  "prompt": [],
+  "t": 2,
+  "x": "An island has water all the way around. A peninsula is still joined to the mainland on one side.",
+  "redset": ""
 }
 ];
