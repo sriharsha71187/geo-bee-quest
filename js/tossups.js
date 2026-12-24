@@ -9749,5 +9749,97 @@ window.GEO_TOSSUPS = [
   "t": 2,
   "x": "An island has water all the way around. A peninsula is still joined to the mainland on one side.",
   "redset": ""
+},
+{
+  "id": "africa-serengeti",
+  "region": "africa",
+  "cat": "region",
+  "clues": [
+    "The name of this place is often said to come from Maasai words for land that runs on forever.",
+    "More than a million wildebeest walk in a giant loop here each year, looking for fresh grass.",
+    "On the way, the herds must cross the Mara River, where hungry crocodiles wait.",
+    "For the point, name this huge grassy plain in Tanzania, famous for its lions."
+  ],
+  "a": "Serengeti",
+  "alt": [
+    "serengeti",
+    "the serengeti",
+    "serengeti plain",
+    "serengeti plains",
+    "serengeti national park"
+  ],
+  "prompt": [
+    "savanna",
+    "maasai mara"
+  ],
+  "t": 3,
+  "x": "The herds travel about 500 miles. When they cross into Kenya, they reach a reserve called the Maasai Mara.",
+  "redset": ""
+},
+{
+  "id": "oceania-auckland",
+  "region": "oceania",
+  "cat": "city",
+  "clues": [
+    "This city is built on top of about 50 small volcanoes. The youngest one, Rangitoto, is an island that erupted about 600 years ago.",
+    "It sits on a narrow strip of land between two harbors, and so many people own boats that it is nicknamed the City of Sails.",
+    "It is on the North Island, but it is not the capital. That is Wellington.",
+    "For the point, name this largest city in New Zealand."
+  ],
+  "a": "Auckland",
+  "alt": [
+    "auckland"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Its two harbors are called Waitemata and Manukau. One opens to the Pacific Ocean and the other to the Tasman Sea.",
+  "redset": ""
+},
+{
+  "id": "asia-angkor-wat",
+  "region": "asia",
+  "cat": "landmark",
+  "clues": [
+    "Five towers at the center of this place stand for the peaks of Mount Meru, a holy mountain in Hindu stories.",
+    "A Khmer king named Suryavarman the Second had it built in the 1100s, with a wide moat all around it.",
+    "It began as a Hindu temple and later became a Buddhist one.",
+    "For the point, name this giant stone temple shown on the flag of Cambodia."
+  ],
+  "a": "Angkor Wat",
+  "alt": [
+    "angkor wat",
+    "ankor wat",
+    "angkor vat"
+  ],
+  "prompt": [
+    "angkor"
+  ],
+  "t": 3,
+  "x": "Most Khmer temples face east, but this one faces west. Experts still discuss why.",
+  "redset": ""
+},
+{
+  "id": "world-strait",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+    "This kind of water can be a shortcut for ships, and it often separates two pieces of land that are close together.",
+    "One named Bering lies between Alaska and Russia.",
+    "One named Gibraltar lies between Spain and Morocco.",
+    "For the point, name this narrow waterway that joins two larger bodies of water."
+  ],
+  "a": "strait",
+  "alt": [
+    "strait",
+    "a strait",
+    "straits",
+    "straight"
+  ],
+  "prompt": [
+    "channel"
+  ],
+  "t": 2,
+  "x": "An isthmus is the opposite: a narrow strip of land that joins two bigger pieces of land.",
+  "redset": ""
 }
 ];
