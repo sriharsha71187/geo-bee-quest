@@ -9841,5 +9841,92 @@ window.GEO_TOSSUPS = [
   "t": 2,
   "x": "An isthmus is the opposite: a narrow strip of land that joins two bigger pieces of land.",
   "redset": ""
+},
+{
+  "id": "world-prime-meridian",
+  "region": "world",
+  "cat": "concept",
+  "clues": [
+    "In 1884, people from 25 countries met in Washington, D.C., and most of them voted on where this should go.",
+    "Every place on it has the same longitude. It runs from the North Pole to the South Pole through England, France, Spain, and West Africa.",
+    "It splits the world into an eastern half and a western half.",
+    "For the point, name this imaginary line at zero degrees longitude that passes through Greenwich, England."
+  ],
+  "a": "Prime Meridian",
+  "alt": [
+    "prime meridian",
+    "the prime meridian",
+    "greenwich meridian"
+  ],
+  "prompt": [
+    "meridian"
+  ],
+  "t": 3,
+  "x": "Don't mix it up with the equator! The equator goes around the middle and is zero degrees latitude.",
+  "redset": ""
+},
+{
+  "id": "oceania-mariana-trench",
+  "region": "oceania",
+  "cat": "water",
+  "clues": [
+    "In 1960, Jacques Piccard and Don Walsh rode down into this place in a small craft named the Trieste.",
+    "It lies near the island of Guam, where one plate of Earth's crust slides under another.",
+    "Its lowest spot is called Challenger Deep. If Mount Everest stood there, its top would still be more than a mile underwater.",
+    "For the point, name this deepest place in all the oceans."
+  ],
+  "a": "Mariana Trench",
+  "alt": [
+    "mariana trench",
+    "marianas trench",
+    "the mariana trench",
+    "challenger deep"
+  ],
+  "prompt": [
+    "pacific ocean",
+    "trench"
+  ],
+  "t": 3,
+  "x": "It is nearly 7 miles deep. A trench is a long, narrow, very deep valley in the ocean floor.",
+  "redset": ""
+},
+{
+  "id": "canada-nova-scotia",
+  "region": "canada",
+  "cat": "province",
+  "clues": [
+    "King James gave this land to Sir William Alexander in 1621. The French called the area Acadia, and the Mi'kmaq people lived there long before.",
+    "Its northeastern part is Cape Breton Island, and the giant tides of the Bay of Fundy wash its other side.",
+    "Its capital is the port city of Halifax.",
+    "For the point, name this Canadian province whose name is Latin for 'New Scotland.'"
+  ],
+  "a": "Nova Scotia",
+  "alt": [
+    "nova scotia"
+  ],
+  "prompt": [],
+  "t": 3,
+  "x": "Nova means new, and Scotia means Scotland. A star that suddenly looks new and bright is called a nova, too.",
+  "redset": ""
+},
+{
+  "id": "latam-grenada",
+  "region": "latam",
+  "cat": "country",
+  "clues": [
+    "Divers here can swim around statues in an underwater sculpture park that opened in 2006.",
+    "Its flag has seven gold stars for its seven parishes, plus a picture of a nutmeg.",
+    "Its capital is St. George's, and it grows so many spices that it is nicknamed the Isle of Spice.",
+    "For the point, name this Caribbean island country whose name sounds a lot like a city in Spain."
+  ],
+  "a": "Grenada",
+  "alt": [
+    "grenada",
+    "grenayda"
+  ],
+  "prompt": [],
+  "t": 4,
+  "x": "Say it gruh-NAY-duh. Granada, with an A, is the city in Spain.",
+  "redset": ""
 }
 ];

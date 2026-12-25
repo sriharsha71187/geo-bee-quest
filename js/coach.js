@@ -19,7 +19,7 @@
  *   note         one line for the parent, shown nowhere in the kid's UI
  */
 window.GBQ_COACH = {
-  updated: "2026-12-23",
+  updated: "2026-12-24",
   // Seattle regional (Dec 5): 2nd place in Third Grade & Younger, qualified for
   // Nationals and the 2028 International Geography Championships. Nationals:
   // May 27-31, 2027, Hyatt Regency Orlando. IAC's posted schedule puts the
@@ -33,5 +33,5 @@ window.GBQ_COACH = {
   tierFloor: { states: 4, usmap: 4, capitals: 2, worldmap: 2 },
   tierCap: {},
   buzz: { targetTier: 3, regions: { us: 1.4, oceania: 1.6, asia: 1.4, europe: 1.5, canada: 1.4, world: 1.2, africa: 1.5, latam: 1.4 } },
-  note: "Wednesday (12/23): no practice has synced yet, after Tuesday's 93 of 97 right (96%). About 636 reviews are due. On Thursday, do 15 minutes of reviews, then play one Final Round all the way to the end, even after a wrong buzz. New tossups: the Serengeti, Auckland, Angkor Wat, and strait.",
+  note: "Christmas Eve (12/24): nothing has synced since Tuesday's 93 of 97 right (96%), and a holiday break is fine. About 665 reviews are waiting, so don't try to clear them at once. When he's ready, do 15 minutes of reviews, then one Final Round played to the end. New tossups: the Prime Meridian, the Mariana Trench, Nova Scotia, and Grenada.",
 };
